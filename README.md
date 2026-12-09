@@ -1,0 +1,77 @@
+# Qwen4-35B-A3B на 8 GB VRAM (RTX 5060 + 48 GB RAM)
+
+> [English version: README_EN.md](README_EN.md)
+
+Лабораторный журнал с замерами, скриптами запуска, разбором ошибок и агентными тестами модели Qwen4-35B-A3B (`Unsloth UD-IQ4_XS`) на домашнем ПК с видеокартой на 8 ГБ.
+
+Здесь собрано то, что проверено руками на одном стенде: переход с `llama.cpp` и HDD на движок [Strata](https://github.com/Niko1221/Strata) и NVMe, подбор параметров под 8 ГБ видеопамяти и 48 ГБ ОЗУ, настройка агентской среды `pi` на 128K контекста и результаты реальных кодовых задач.
+
+## Стенд
+
+| Компонент | Конфигурация |
+|---|---|
+| GPU | NVIDIA GeForce RTX 5060 (8151 MiB VRAM, Blackwell `sm_120`, драйвер `621.24`) |
+| CPU | AMD Ryzen 5 5600 (6 ядер / 12 потоков, AVX2) |
+| RAM | 48 GB DDR4 (47.93 GiB доступно ОС) |
+| Накопитель | NVMe SSD 1 TB (до переноса модель лежала на SATA HDD) |
+| ОС | Windows 11 |
+| Модель | `Qwen4-35B-A3B-UD-IQ4_XS` (Unsloth GGUF, 2 шарда, ~32 ГБ) |
+| Движки | Strata `0.2.29` (Terminal `0.1.78`, `strata-q4-lite 0.1.77` CUDA 13) и `llama.cpp` `b12995` |
+| Агент | `pi` (`@earendil-works/pi-coding-agent`, OpenAI API `http://127.0.0.1:8080/v1`) |
+
+## Что изменилось после перехода на Strata и NVMe
+
+| Метрика | `llama.cpp` (HDD) | Strata (NVMe + тюнинг) |
+|---|---|---|
+| Генерация на коротких запросах | ~38-42 tok/s | 101.7-106.2 tok/s |
+| Генерация при контексте 38.6K | n/a (лимит 32K) | 103.2 tok/s (`128K`, `int8`) |
+| Рабочий контекст | 32K | 128K (спецрежим до 256K) |
+| Холодный старт сервера | ~3.5 мин | ~46 с (полная загрузка в RAM) |
+| Агентный прогон на 125 ходов | не влезал в 32K | медиана 85.5 tok/s, пик 124 307 токенов, 99.87% cache reuse, 81.5% MTP accept |
+
+Две вещи дали основной прирост. Первая: параметр `STRATA_RAM_KEEP_GIB=4`. При дефолтном резерве 8 GiB движок не загружал 10.7 GiB PLE-таблицу в оперативную память и читал её с SSD, из-за чего скорость держалась около 74.5 tok/s. После снижения резерва до 4 GiB в RAM поместились и 16.25 GiB экспертов, и 10.7 GiB PLE-таблица (`--ple-io ram`), скорость выросла до 93.5-106.2 tok/s, а свободными остались 6-7 ГБ ОЗУ.
+
+Вторая: на 8-12 ГБ VRAM для Strata выгоднее использовать GGUF `UD-IQ4_XS`, а не нативные пакеты `.strata`. Пакет `Compact` (~2.13 бита на вес) теряет около 4-5% качества на тестах и тратит примерно вдвое больше токенов на рассуждения. Пакет `Balanced` (22.6 ГБ) рассчитан на карты от 24 ГБ VRAM, а при выгрузке экспертов в RAM на 12 ГБ карте падает до 27-38 tok/s. Сборка `UD-IQ4_XS` через `strata` + `iq_pack` сохраняет 4-битное качество (`top-1 97.05%`, `KL 0.0207` по замерам в репозитории Strata) и выдаёт на RTX 5060 90-106 tok/s.
+
+## Содержание репозитория
+
+Документация:
+- [docs/hardware-and-setup.md](docs/hardware-and-setup.md): выбор квантизации, раскладка на NVMe, установка Strata на второй диск через `STRATA_DATA_DIR`, подключение `pi` на 128K и мониторинг.
+- [docs/llama-vs-strata-benchmarks.md](docs/llama-vs-strata-benchmarks.md): полные таблицы серий `F1-F5` и `A1-A5`, влияние `STRATA_RAM_KEEP_GIB`, `kv-grow`, `kv-resident`, `int8` против `q4_0` и `MTP` против отключения `MTP`.
+- [docs/troubleshooting.md](docs/troubleshooting.md): ошибки, которые реально вылезли при настройке (`strata models import`, `--prefill-head-alias`, скачивание MTP, компакция в `pi`, UTF-8 BOM в PowerShell 5.1), и способы их обхода.
+
+Скрипты и конфиги:
+- [configs/launchers/qwen4-strata-agent.ps1](configs/launchers/qwen4-strata-agent.ps1): агентный профиль (128K, `kv=int8`, `kv-resident=32768`, `MTP on`, `STRATA_RAM_KEEP_GIB=4`). Поддерживает флаги `-Context 256k -KV q4_0`, `-NoMtp`, `-Effort`, `-Tui`.
+- [configs/launchers/qwen4-strata-fast.ps1](configs/launchers/qwen4-strata-fast.ps1): быстрый профиль для коротких вопросов по коду (32K, `kv=q4_0`, `kv-grow=on`, `MTP on`, `STRATA_RAM_KEEP_GIB=4`).
+- [configs/launchers/qwen4-llamacpp-go.ps1](configs/launchers/qwen4-llamacpp-go.ps1): запасной лаунчер под `llama.cpp` (32K, ~40-42 tok/s).
+- [configs/launchers/setup-strata-ssd.ps1](configs/launchers/setup-strata-ssd.ps1): скрипт переноса GGUF на NVMe с сохранением бэкапа, установки Strata и первого запуска с загрузкой CUDA 13 движка и MTP-драфтера.
+- [configs/pi/](configs/pi/): примеры `models.json` и `settings.json` для `pi`.
+- [configs/prompts/go-system-prompt.md](configs/prompts/go-system-prompt.md): системный промпт под Go 1.22+.
+
+Отчёты по тестам:
+- [tests/01-go-single-turn/REPORT.md](tests/01-go-single-turn/REPORT.md): одиночные вопросы по Go с проверкой `go build`, `go vet`, подсчётом китайских символов и сравнением `effort=low (2048)` против `effort=high (4096)`.
+- [tests/02-agent-wavelab-128k/REPORT.md](tests/02-agent-wavelab-128k/REPORT.md): агентный стресс-тест на 128K, в котором `pi` + Qwen4 с нуля собрали веб-симулятор WaveLab (React 19, TypeScript, Vite, Vitest, HTML5 Canvas, Web Audio API: 42 файла, 82 теста), а затем правили найденные в браузере баги по пользовательскому описанию без подсказок по коду. Исходники лежат в [tests/02-agent-wavelab-128k/app/](tests/02-agent-wavelab-128k/app/).
+
+Сырые данные бенчмарков:
+- [data/bench-fast-f1-f5.json](data/bench-fast-f1-f5.json)
+- [data/bench-agent-a1-a5.json](data/bench-agent-a1-a5.json)
+- [data/bench-go-effort.json](data/bench-go-effort.json)
+
+## Быстрый запуск
+
+```powershell
+# 1. Поднять агентный 128K сервер с живым монитором Strata
+.\configs\launchers\qwen4-strata-agent.ps1 -ModelDir "G:\models\Qwen4-35B-A3B-UD-IQ4_XS" -StrataDataDir "G:\Strata" -Tui
+
+# 2. Подключить pi (или скопировать configs/pi/models.example.json в ~/.pi/agent/models.json)
+strata connect pi --write --url http://127.0.0.1:8080 --model qwen4-35b-a3b-ud-iq4_xs --context 128k
+
+# 3. Запустить агента
+pi --model strata/qwen4-35b-a3b-ud-iq4_xs
+```
+
+## Что планирую протестировать дальше
+
+- `03-go-backend-bugfix-race`: отладка чужой Go-кодовой базы с зашитыми data race, утечками горутин и сломанным graceful shutdown (`go test -race ./...`).
+- `04-fullstack-go-strata-monitor`: Go-бэкенд (SSE + опрос `nvidia-smi`) и веб-дашборд для мониторинга локального Strata-сервера.
+- `05-context-256k-stress`: проверка деградации внимания на 150K-200K токенах в режиме `256K q4_0`.

@@ -1,0 +1,84 @@
+{
+  "config": "A3_128k_int8_res32k_MTP (STRATA_RAM_KEEP_GIB=4)",
+  "sampling": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0.01,
+    "max_tokens": 6144
+  },
+  "results": [
+    {
+      "mode": "low_b2048",
+      "case": "r01_json_logging",
+      "wall_sec": 27.3,
+      "decode_tps": 92.1,
+      "completion_tokens": 2423,
+      "reasoning_chars": 3890,
+      "cjk_count": 0,
+      "go_build": "FAIL",
+      "go_vet": "FAIL",
+      "error": "cannot use logger (*slog.Logger) as slog.Handler in slog.NewLogLogger"
+    },
+    {
+      "mode": "low_b2048",
+      "case": "r03_parallel_urls",
+      "wall_sec": 27.4,
+      "decode_tps": 90.8,
+      "completion_tokens": 2399,
+      "reasoning_chars": 3610,
+      "cjk_count": 0,
+      "go_build": "FAIL",
+      "go_vet": "FAIL",
+      "error": "unused import \"errors\""
+    },
+    {
+      "mode": "low_b2048",
+      "case": "r05_http_json_errors",
+      "wall_sec": 37.2,
+      "decode_tps": 99.8,
+      "completion_tokens": 3389,
+      "reasoning_chars": 7863,
+      "cjk_count": 0,
+      "go_build": "FAIL",
+      "go_vet": "FAIL",
+      "error": "undefined: context"
+    },
+    {
+      "mode": "high_b4096",
+      "case": "r01_json_logging",
+      "wall_sec": 61.9,
+      "decode_tps": 89.6,
+      "completion_tokens": 5457,
+      "reasoning_chars": 13738,
+      "cjk_count": 0,
+      "go_build": "PASS",
+      "go_vet": "PASS",
+      "error": ""
+    },
+    {
+      "mode": "high_b4096",
+      "case": "r03_parallel_urls",
+      "wall_sec": 33.0,
+      "decode_tps": 94.5,
+      "completion_tokens": 3026,
+      "reasoning_chars": 6596,
+      "cjk_count": 0,
+      "go_build": "PASS",
+      "go_vet": "PASS",
+      "error": ""
+    },
+    {
+      "mode": "high_b4096",
+      "case": "r05_http_json_errors",
+      "wall_sec": 72.9,
+      "decode_tps": 86.8,
+      "completion_tokens": 5716,
+      "reasoning_chars": 15459,
+      "cjk_count": 0,
+      "go_build": "FAIL",
+      "go_vet": "FAIL",
+      "error": "unused import \"context\""
+    }
+  ]
+}

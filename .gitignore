@@ -1,0 +1,10 @@
+node_modules/
+dist/
+*.exe
+*.log
+*.gguf
+*.strata
+*.bin
+.DS_Store
+Thumbs.db
+tests/01-go-single-turn/results/

@@ -1,0 +1,8 @@
+{
+  "id": "r01_json_logging",
+  "title": "Короткий вопрос: JSON-логирование HTTP запросов",
+  "category": "coding_web",
+  "verify_go": true,
+  "package_name": "main",
+  "prompt": "пишу веб сервис на go, мне нужно логирование всех запросов в json формате, как сделать нормально?"
+}

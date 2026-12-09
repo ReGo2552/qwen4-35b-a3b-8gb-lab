@@ -1,0 +1,102 @@
+{
+  "hardware": {
+    "gpu": "NVIDIA GeForce RTX 5060 (8151 MiB VRAM, Blackwell sm_120)",
+    "cpu": "AMD Ryzen 5 5600 (6C/12T)",
+    "ram_gb": 47.93,
+    "storage": "NVMe SSD (1 TB)",
+    "os": "Windows 11",
+    "driver": "621.24"
+  },
+  "software": {
+    "engine": "Strata 0.2.29 (Terminal 0.1.78, strata-q4-lite 0.1.77 CUDA 13)",
+    "model": "Unsloth Qwen4-35B-A3B-UD-IQ4_XS (GGUF)"
+  },
+  "probe_method": "temperature=0.0, thinking=off, short prompt (~98 tok -> 256 tok decode), long prompt (~38605 tok -> 160 tok decode)",
+  "results": [
+    {
+      "name": "A1_128k_int8_res16k_MTP",
+      "context": "128k",
+      "kv": "int8",
+      "kv_resident": 16384,
+      "mtp": true,
+      "ram_keep_gib": 4,
+      "vram_expert_slots": 1050,
+      "vram_expert_gib": 1.67,
+      "free_ram_gb": 6.0,
+      "short_decode_tps": 99.9,
+      "short_cache_hit_pct": 69.3,
+      "long_prompt_tokens": 38606,
+      "long_prefill_tps": 1701.4,
+      "long_decode_tps": 89.8,
+      "long_wall_sec": 24.5
+    },
+    {
+      "name": "A2_128k_q4_res16k_MTP",
+      "context": "128k",
+      "kv": "q4_0",
+      "kv_resident": 16384,
+      "mtp": true,
+      "ram_keep_gib": 4,
+      "vram_expert_slots": 1105,
+      "vram_expert_gib": 1.75,
+      "free_ram_gb": 6.6,
+      "short_decode_tps": 106.2,
+      "short_cache_hit_pct": 69.9,
+      "long_prompt_tokens": 38605,
+      "long_prefill_tps": 1557.6,
+      "long_decode_tps": 96.3,
+      "long_wall_sec": 26.48
+    },
+    {
+      "name": "A3_128k_int8_res32k_MTP",
+      "context": "128k",
+      "kv": "int8",
+      "kv_resident": 32768,
+      "mtp": true,
+      "ram_keep_gib": 4,
+      "vram_expert_slots": 949,
+      "vram_expert_gib": 1.51,
+      "free_ram_gb": 6.0,
+      "short_decode_tps": 101.7,
+      "short_cache_hit_pct": 67.7,
+      "long_prompt_tokens": 38606,
+      "long_prefill_tps": 1693.9,
+      "long_decode_tps": 103.2,
+      "long_wall_sec": 24.37
+    },
+    {
+      "name": "A4_128k_int8_res16k_noMTP",
+      "context": "128k",
+      "kv": "int8",
+      "kv_resident": 16384,
+      "mtp": false,
+      "ram_keep_gib": 4,
+      "vram_expert_slots": 1637,
+      "vram_expert_gib": 2.6,
+      "free_ram_gb": 6.3,
+      "short_decode_tps": 69.1,
+      "short_cache_hit_pct": 75.5,
+      "long_prompt_tokens": 38602,
+      "long_prefill_tps": 2685.3,
+      "long_decode_tps": 95.7,
+      "long_wall_sec": 16.08
+    },
+    {
+      "name": "A5_256k_q4_res16k_MTP",
+      "context": "256k",
+      "kv": "q4_0",
+      "kv_resident": 16384,
+      "mtp": true,
+      "ram_keep_gib": 4,
+      "vram_expert_slots": 950,
+      "vram_expert_gib": 1.51,
+      "free_ram_gb": 5.9,
+      "short_decode_tps": 80.0,
+      "short_cache_hit_pct": 70.8,
+      "long_prompt_tokens": 38606,
+      "long_prefill_tps": 1493.3,
+      "long_decode_tps": 92.4,
+      "long_wall_sec": 27.62
+    }
+  ]
+}

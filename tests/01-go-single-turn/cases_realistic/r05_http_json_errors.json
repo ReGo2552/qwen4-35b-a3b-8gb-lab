@@ -1,0 +1,8 @@
+{
+  "id": "r05_http_json_errors",
+  "title": "Короткий вопрос: роутинг и JSON-ошибки в HTTP API",
+  "category": "coding_web",
+  "verify_go": true,
+  "package_name": "main",
+  "prompt": "пишу rest api на стандартном net/http в go, покажи как нормально сделать роутинг с параметрами в пути типа /users/{id} и отдавать ошибки клиенту в json, а не обычным текстом"
+}
