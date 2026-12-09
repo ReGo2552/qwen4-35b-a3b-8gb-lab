@@ -1,6 +1,6 @@
 # Qwen4-35B-A3B on 8 GB VRAM (RTX 5060 + 48 GB RAM)
 
-> [Full Russian version: README.md](README.md)
+> [Full Russian version: README.md](README.md) | [Live interactive showcase (built & deployed by Qwen4 itself under antislop rules): rego2552.github.io/qwen4-showcase](https://rego2552.github.io/qwen4-showcase/)
 
 Reproducible benchmarks, launcher scripts, troubleshooting notes, and agentic coding tests for **Qwen4-35B-A3B (`Unsloth UD-IQ4_XS`)** on an 8 GB VRAM desktop GPU (NVIDIA RTX 5060 8 GB, Ryzen 5 5600, 48 GB DDR4, 1 TB NVMe SSD, Windows 11).
 
@@ -45,3 +45,4 @@ Full reports (Russian):
 - [`tests/02-agent-wavelab-128k/REPORT.md`](tests/02-agent-wavelab-128k/REPORT.md) (generated app source in [`tests/02-agent-wavelab-128k/app/`](tests/02-agent-wavelab-128k/app/))
 - [`tests/03-devops-private-repo/REPORT.md`](tests/03-devops-private-repo/REPORT.md) (everyday DevOps packaging into a private GitHub repo + architecture review, 16 turns, 82.0 tok/s median, plus notes on Russian multilingual token leaks without `min_p`)
 - [`tests/04-kuzbass-smog-ml-go/REPORT.md`](tests/04-kuzbass-smog-ml-go/REPORT.md) (100% offline Python LightGBM + stdlib Go 418-tree inference server + embedded web dashboard on 137,280 real hourly Kuzbass air quality & weather observations; 107 turns, 117.4K peak context, 92.5 tok/s median, `< 1e-4` Python-vs-Go parity on 25 test vectors, 5/5 blind browser bugfix pass; source and artifacts in [`tests/04-kuzbass-smog-ml-go/app/`](tests/04-kuzbass-smog-ml-go/app/))
+- [`tests/05-frontend-antislop-showcase/REPORT.md`](tests/05-frontend-antislop-showcase/REPORT.md) (frontend self-presentation under `antislop` skills + autonomous GitHub Pages deployment; 87 turns, 122.9K peak context, 89.5 tok/s median, 100% pass across 1440/820/390px in light & dark themes; live at [rego2552.github.io/qwen4-showcase](https://rego2552.github.io/qwen4-showcase/) and [ReGo2552/qwen4-showcase](https://github.com/ReGo2552/qwen4-showcase))
