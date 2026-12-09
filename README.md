@@ -52,6 +52,7 @@
 - [tests/01-go-single-turn/REPORT.md](tests/01-go-single-turn/REPORT.md): одиночные вопросы по Go с проверкой `go build`, `go vet`, подсчётом китайских символов и сравнением `effort=low (2048)` против `effort=high (4096)`.
 - [tests/02-agent-wavelab-128k/REPORT.md](tests/02-agent-wavelab-128k/REPORT.md): агентный стресс-тест на 128K, в котором `pi` + Qwen4 с нуля собрали веб-симулятор WaveLab (React 19, TypeScript, Vite, Vitest, HTML5 Canvas, Web Audio API: 42 файла, 82 теста), а затем правили найденные в браузере баги по пользовательскому описанию без подсказок по коду. Исходники лежат в [tests/02-agent-wavelab-128k/app/](tests/02-agent-wavelab-128k/app/).
 - [tests/03-devops-private-repo/REPORT.md](tests/03-devops-private-repo/REPORT.md): повседневная DevOps-задача (упаковка 647-строчного `.cmd`/PowerShell/Node.js-скрипта с рабочего стола в чистый приватный репозиторий GitHub + `.gitattributes` + README за 15 ходов / 82 с) и инженерное код-ревью с разбором сильных сторон и утечки иноязычных токенов в русской прозе.
+- [tests/04-kuzbass-smog-ml-go/REPORT.md](tests/04-kuzbass-smog-ml-go/REPORT.md): оффлайновая сквозная система «Чёрное небо Кузбасса» (Python ML + Go инференс 418 деревьев LightGBM на stdlib + встроенный Web UI) на 137 280 реальных почасовых наблюдениях по 4 городам Кузбасса за 2023-2026 годы. 107 ходов, пик 117 352 токена, медиана 92.5 tok/s, bit-parity Go vs Python `< 1e-4` на 25 векторах и 5/5 слепое исправление браузерных багов с первого прохода. Исходники и артефакты лежат в [tests/04-kuzbass-smog-ml-go/app/](tests/04-kuzbass-smog-ml-go/app/).
 
 Сырые данные бенчмарков:
 - [data/bench-fast-f1-f5.json](data/bench-fast-f1-f5.json)
@@ -73,6 +74,6 @@ pi --model strata/qwen4-35b-a3b-ud-iq4_xs
 
 ## Что планирую протестировать дальше
 
-- `04-go-backend-bugfix-race`: отладка чужой Go-кодовой базы с зашитыми data race, утечками горутин и сломанным graceful shutdown (`go test -race ./...`).
-- `05-fullstack-go-strata-monitor`: Go-бэкенд (SSE + опрос `nvidia-smi`) и веб-дашборд для мониторинга локального Strata-сервера.
-- `06-context-256k-stress`: проверка деградации внимания на 150K-200K токенах в режиме `256K q4_0`.
+- `05-go-backend-bugfix-race`: отладка чужой Go-кодовой базы с зашитыми data race, утечками горутин и сломанным graceful shutdown (`go test -race ./...`).
+- `06-fullstack-go-strata-monitor`: Go-бэкенд (SSE + опрос `nvidia-smi`) и веб-дашборд для мониторинга локального Strata-сервера.
+- `07-context-256k-stress`: проверка деградации внимания на 150K-200K токенах в режиме `256K q4_0`.

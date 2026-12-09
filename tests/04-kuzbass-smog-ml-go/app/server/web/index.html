@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Кузбасс · мониторинг загрязнения воздуха</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <div class="brand">
+    <h1>Чёрное небо Кузбасса</h1>
+    <p>ML-анализ PM2.5 · Кемерово · Новокузнецк · Прокопьевск · Белово · 2023–2026</p>
+  </div>
+  <nav id="tabs" aria-label="Разделы">
+    <button data-tab="overview" class="active">Обзор и качество ML</button>
+    <button data-tab="eda">EDA и роза ветров</button>
+    <button data-tab="backtest">Бэктест 2026</button>
+    <button data-tab="simulator">Живой симулятор</button>
+  </nav>
+</header>
+
+<main>
+  <section id="tab-overview" class="tab active">
+    <div id="city-cards" class="cards"></div>
+    <div class="panel">
+      <div class="panel-head">
+        <h2>Сравнение подходов на тесте 2026</h2>
+        <div class="head-controls">
+          <div class="seg" id="metric-horizon" role="group" aria-label="Горизонт">
+            <button data-h="6" class="active">+6 ч</button><button data-h="24">+24 ч</button>
+          </div>
+          <div class="seg" id="metric-mode" role="group" aria-label="Задача">
+            <button data-m="reg" class="active">PM2.5</button><button data-m="nmu">Риск НМУ</button>
+          </div>
+        </div>
+      </div>
+      <div id="metrics-table" class="table-wrap"></div>
+      <div id="metrics-note" class="note"></div>
+    </div>
+    <div class="grid-2">
+      <div class="panel">
+        <h2>Топ-15 признаков · важность gain</h2>
+        <div class="canvas-box tall"><canvas id="importance-chart"></canvas></div>
+      </div>
+      <div class="panel">
+        <h2>Матрица ошибок НМУ · LightGBM</h2>
+        <div class="canvas-box"><canvas id="cm-chart"></canvas></div>
+        <div id="cm-note" class="note"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-eda" class="tab">
+    <div class="panel-head">
+      <h2>Разведочный анализ загрязнения</h2>
+      <select id="eda-city" aria-label="Город"></select>
+    </div>
+    <div id="eda-summary" class="cards small"></div>
+    <div class="grid-2">
+      <div class="panel">
+        <h3>Роза ветров загрязнения · PM2.5</h3>
+        <div class="canvas-box tall"><canvas id="rose-chart"></canvas></div>
+        <div id="rose-calm" class="note"></div>
+      </div>
+      <div class="panel">
+        <h3>Сезонность PM2.5 по месяцам</h3>
+        <div class="canvas-box tall"><canvas id="season-chart"></canvas></div>
+      </div>
+    </div>
+    <div class="panel">
+      <h3>Средний суточный ход PM2.5</h3>
+      <div class="canvas-box"><canvas id="diurnal-chart"></canvas></div>
+    </div>
+    <div class="panel">
+      <h3>Топ-10 эпизодов смога, 2023–2026</h3>
+      <div id="episodes-table" class="table-wrap"></div>
+    </div>
+  </section>
+
+  <section id="tab-backtest" class="tab">
+    <div class="panel-head">
+      <h2>Бэктест: прогноз против факта, 2026</h2>
+      <div class="head-controls">
+        <select id="bt-city" aria-label="Город"></select>
+        <div class="seg" id="bt-horizon" role="group" aria-label="Горизонт">
+          <button data-h="6" class="active">+6 ч</button><button data-h="24">+24 ч</button>
+        </div>
+        <div class="seg" id="bt-preset" role="group" aria-label="Период">
+          <button data-p="winter" class="active">Зима</button>
+          <button data-p="spring">Весна</button>
+          <button data-p="summer">Лето</button>
+          <button data-p="autumn">Осень</button>
+          <button data-p="all">Весь 2026</button>
+        </div>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="canvas-box wide"><canvas id="bt-chart"></canvas></div>
+      <div id="bt-stats" class="note"></div>
+    </div>
+  </section>
+
+  <section id="tab-simulator" class="tab">
+    <div class="grid-sim">
+      <div class="panel">
+        <h3>Условия в городе</h3>
+        <select id="sim-city" aria-label="Город"></select>
+        <div id="sim-presets" class="presets" role="group" aria-label="Пресеты"></div>
+        <div id="sim-sliders"></div>
+      </div>
+      <div class="panel">
+        <h3>Прогноз · инференс в Go</h3>
+        <div id="sim-result" class="sim-result"><p class="note">Двигайте ползунки — сервер посчитает прогноз в реальном времени.</p></div>
+        <div class="wind-compass">
+          <canvas id="wind-arrow" width="120" height="120" aria-hidden="true"></canvas>
+          <span id="wind-label"></span>
+        </div>
+      </div>
+    </div>
+    <div class="panel">
+      <h3>Вклад факторов в прогноз PM2.5 +6 ч</h3>
+      <div class="canvas-box tall"><canvas id="sim-factors"></canvas></div>
+      <div class="note">Положительные значения — текущее состояние поднимает прогноз относительно базовой медианы города; отрицательные — фактор сейчас помогает рассеивать смог.</div>
+    </div>
+  </section>
+</main>
+
+<div id="tooltip" class="tooltip hidden" role="status"></div>
+<div id="global-error" class="global-error hidden"></div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
