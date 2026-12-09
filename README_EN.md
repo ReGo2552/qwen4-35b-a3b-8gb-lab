@@ -43,3 +43,4 @@ After testing the app in a browser, we sent a plain user-facing bug report (no f
 Full reports (Russian):
 - [`tests/01-go-single-turn/REPORT.md`](tests/01-go-single-turn/REPORT.md)
 - [`tests/02-agent-wavelab-128k/REPORT.md`](tests/02-agent-wavelab-128k/REPORT.md) (generated app source in [`tests/02-agent-wavelab-128k/app/`](tests/02-agent-wavelab-128k/app/))
+- [`tests/03-devops-private-repo/REPORT.md`](tests/03-devops-private-repo/REPORT.md) (everyday DevOps packaging into a private GitHub repo + architecture review, 16 turns, 82.0 tok/s median, plus notes on Russian multilingual token leaks without `min_p`)
