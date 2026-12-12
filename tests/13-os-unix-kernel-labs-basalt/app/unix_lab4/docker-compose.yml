@@ -1,0 +1,26 @@
+services:
+  # Central component: load balancer (lab requirement: balancer over replicas)
+  nginx:
+    image: nginx:1.27-alpine
+    ports:
+      - "8090:80"
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - worker
+    restart: unless-stopped
+
+  # Replicated worker containers built from one common image.
+  # Scale horizontally with: docker compose up -d --scale worker=N
+  worker:
+    build: .
+    environment:
+      REDIS_HOST: broker
+    depends_on:
+      - broker
+    restart: unless-stopped
+
+  # Message broker (Redis)
+  broker:
+    image: redis:7-alpine
+    restart: unless-stopped
