@@ -5,7 +5,7 @@
 **Движок и модель:** Basalt `v0.7.3` (`Qwen4-35B-A3B-NVFP4.basalt`, профиль `B5`: 256K, `--kv nvfp4`, `--kv-resident 20480`, `--drafter dflash2`, `--ple-io ram`)  
 **Агент:** `pi 1.9.0` в автономном неинтерактивном режиме (`pi -p --thinking medium`, без vision), 4 независимые свежие сессии через последовательный bash-раннер (`timeout 35m` на задачу)  
 **Среда исполнения:** изолированное `.venv` на Python 3.13 (`pandas 3.0.6`, `numpy 2.5.3`, `scipy 1.18.1`, `scikit-learn 1.9.1`, `catboost 1.2.10`, `matplotlib 3.11.2`, `seaborn 0.13.2`, `plotly 7.1.0`, `nbconvert 7.18.0`)  
-**Задания:** 4 типовые университетские лабораторные по курсу интеллектуального анализа данных (EDA, предобработка и PCA, кластеризация геоданных, бинарная классификация 7 моделями с `GridSearchCV`). Промпты: [prompts/lab1.md](prompts/lab1.md), [prompts/lab2.md](prompts/lab2.md), [prompts/lab3.md](prompts/lab3.md), [prompts/lab4.md](prompts/lab4.md).
+**Задания:** 4 типовые университетские лабораторные по курсу интеллектуального анализа данных (EDA, предобработка и PCA, кластеризация геоданных, бинарная классификация 7 моделями с `GridSearchCV`). Промпты: [prompts/lab1.md](prompts/lab1.md), [prompts/lab2.md](prompts/lab2.md), [prompts/lab3.md](prompts/lab3.md), [prompts/lab4.md](prompts/lab4.md). Очищенные от выводов ноутбуки модели: [notebooks/](notebooks/) ([lab1.ipynb](notebooks/lab1.ipynb), [lab2.ipynb](notebooks/lab2.ipynb), [lab3.ipynb](notebooks/lab3.ipynb), [lab4.ipynb](notebooks/lab4.ipynb)).
 
 ---
 
