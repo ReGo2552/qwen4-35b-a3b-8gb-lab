@@ -99,14 +99,15 @@ for _ in range(180):
         req = urllib.request.Request('$url', data=data, headers={'Content-Type':'application/json'}, method='POST')
         with urllib.request.urlopen(req, timeout=10) as r:
             body = r.read().decode()
-            print(f'\n[launcher] LoRA ready: {body}', flush=True)
+            print('\n[launcher] LoRA ready: ' + body, flush=True)
             print('[launcher] Send "lora": "$Adapter" in POST http://${HostAddr}:${Port}/v1/chat/completions', flush=True)
             raise SystemExit(0)
     except Exception:
         time.sleep(1)
 print('[launcher] Warning: timed out registering adapter $Adapter', flush=True)
 "@
-    $loaderProc = Start-Process -FilePath $pyExe -ArgumentList "-c", $pyCode -NoNewWindow -PassThru
+    $b64 = [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes($pyCode))
+    $loaderProc = Start-Process -FilePath $pyExe -ArgumentList "-c", "import base64;exec(base64.b64decode('$b64').decode())" -NoNewWindow -PassThru
 }
 
 Write-Host "[launcher] Starting native Windows Basalt LoRA: ctx=$Context drafter=$Drafter spec=$spec ple-io=$PleIO lora-vram-mib=$LoraVramMiB adapter=$Adapter"

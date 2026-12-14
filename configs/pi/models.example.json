@@ -33,6 +33,28 @@
             "supportsDeveloperRole": false,
             "supportsReasoningEffort": true
           }
+        },
+        {
+          "id": "qwen4-35b-a3b-nvfp4@OpenUncensored",
+          "name": "Qwen4-35B-A3B NVFP4 + OpenUncensored (Basalt 256K)",
+          "reasoning": true,
+          "contextWindow": 262144,
+          "maxTokens": 16384,
+          "compat": {
+            "supportsDeveloperRole": false,
+            "supportsReasoningEffort": true
+          }
+        },
+        {
+          "id": "qwen4-35b-a3b-nvfp4@nchapman",
+          "name": "Qwen4-35B-A3B NVFP4 + nchapman Heretic (Basalt 256K)",
+          "reasoning": true,
+          "contextWindow": 262144,
+          "maxTokens": 16384,
+          "compat": {
+            "supportsDeveloperRole": false,
+            "supportsReasoningEffort": true
+          }
         }
       ]
     }
