@@ -1,16 +1,17 @@
 # Qwen4-35B-A3B на 8 GB VRAM (RTX 5060 + 48 GB RAM)
 
-> [English version: README_EN.md](README_EN.md) | [Глобальные выводы по всем 14 тестам: docs/conclusions.md](docs/conclusions.md) | [Живая веб-презентация модели (создана самой Qwen4 по правилам antislop): rego2552.github.io/qwen4-showcase](https://rego2552.github.io/qwen4-showcase/)
+> [English version: README_EN.md](README_EN.md) | [Глобальные выводы по всем 16 тестам: docs/conclusions.md](docs/conclusions.md) | [Форк Basalt с runtime LoRA: basalt-qwen4-lora](https://github.com/ReGo2552/basalt-qwen4-lora) | [Живая веб-презентация модели (создана самой Qwen4 по правилам antislop): rego2552.github.io/qwen4-showcase](https://rego2552.github.io/qwen4-showcase/)
 
 Лабораторный журнал с замерами, скриптами запуска, разбором ошибок и агентными тестами модели Qwen4-35B-A3B (`Unsloth UD-IQ4_XS` и `NVFP4`) на домашнем ПК с видеокартой на 8 ГБ.
 
 Здесь собрано то, что проверено руками на одном стенде: переход с `llama.cpp` и HDD на движки [Strata](https://github.com/Niko1221/Strata) и [Basalt](https://github.com/jesdga95/basalt) на NVMe, подбор параметров под 8 ГБ видеопамяти и 48 ГБ ОЗУ, настройка агентской среды `pi` на 128K и 256K контекста и результаты реальных кодовых задач.
 
-## Главные выводы по 14 тестам (TL;DR)
+## Главные выводы по 16 тестам (TL;DR)
 
 Подробный разбор паттернов и чек-лист настройки вынесены в [docs/conclusions.md](docs/conclusions.md). Коротко:
 
 - **Рабочая связка на 8 ГБ VRAM + 48 ГБ RAM:** `Basalt v0.7.3` (`B5`: 256K, `NVFP4`, `DFlash 2`, `--ple-io ram`) + `pi 1.9.0` + LSP (`gopls`/`rust-analyzer`) + `thinking: medium`. Дает стабильные `78-87 tok/s` до `180K+` контекста, `26 с` холодный старт и `3 600-5 780 tok/s` prefill (главный драйвер скорости на 8 ГБ VRAM не длина контекста `r = -0.0689`, а принятие `DFlash 2` `r = 0.7991`). Для короткой русской прозы и чуть более быстрого decode на длинном коде остается `Strata A5` (`86.5 tok/s`).
+- **Runtime LoRA на 8 ГБ VRAM (форк [basalt-qwen4-lora](https://github.com/ReGo2552/basalt-qwen4-lora), Тест 16):** на профиле `128K + --drafter mtp --spec 4 --prompt-cache 6` в WSL2 адаптер `OpenUncensored` (`r=2`, 26 routed-слоёв) держит `0` экспертов на SSD, выдаёт `73.8-86.6 tok/s` на коротких запросах и `82.4-113.5 tok/s` на 32.5K диалоге с `TTFT 0.36-0.40 с` (кэш префикса изолирован по generation). Переход на `256K` в WSL2 (23 GiB RAM) выталкивает `905` экспертов на SSD и стоит `25-30%` скорости (`58-89 tok/s`).
 - **Где локальная Qwen4-35B-A3B реально заменяет облако:** greenfield и brownfield разработка до ~20K LOC на Go, Rust, TypeScript, C, Python и Docker Compose, когда у агента есть компилятор, линтер, юнит-тесты и живой запуск (переход с `OpenCode 128K high` на `pi 256K + gopls + medium` ускорил brownfield в 4x при 4.5x большем объеме кода).
 - **Где нужна обязательная проверка человеком:** статистика и Data Science без vision (тихие логические баги без исключений вроде `fillna(-1) <= 3`, тавтология теста FL, парадокс Симпсона), непроверяемый в рантайме код (модуль `blk-mq` без `insmod` в QEMU -> kernel panic) и визуализация графиков без vision (`nan` в heatmap, наезды легенд, пустые силуэты).
 - **Главное практическое правило для аналитики:** заставляйте модель генерировать `REPORT.md` программно из `output/metrics/` (Тест 14) и проверять инварианты через `assert`. Ручные markdown-выводы после `exit 0` модель склонна писать "из памяти", противореча собственным таблицам (Тесты 11 и 12).
@@ -47,13 +48,14 @@
 ## Содержание репозитория
 
 Документация:
-- [docs/conclusions.md](docs/conclusions.md): глобальные выводы по всем 14 тестам, матрица сильных/слабых сторон и практический чек-лист работы с локальной моделью.
+- [docs/conclusions.md](docs/conclusions.md): глобальные выводы по всем 16 тестам, матрица сильных/слабых сторон и практический чек-лист работы с локальной моделью.
 - [docs/hardware-and-setup.md](docs/hardware-and-setup.md): выбор квантизации, раскладка на NVMe, установка Strata на второй диск через `STRATA_DATA_DIR`, подключение `pi` на 128K и мониторинг.
 - [docs/llama-vs-strata-benchmarks.md](docs/llama-vs-strata-benchmarks.md): полные таблицы серий `F1-F5` и `A1-A5`, влияние `STRATA_RAM_KEEP_GIB`, `kv-grow`, `kv-resident`, `int8` против `q4_0` и `MTP` против отключения `MTP`.
 - [docs/troubleshooting.md](docs/troubleshooting.md): ошибки, которые реально вылезли при настройке (`strata models import`, `--prefill-head-alias`, скачивание MTP, компакция в `pi`, UTF-8 BOM в PowerShell 5.1), и способы их обхода.
 
 Скрипты и конфиги:
 - [configs/launchers/qwen4-basalt.ps1](configs/launchers/qwen4-basalt.ps1): лаунчер для Basalt `v0.7.3` (по умолчанию профиль `B5`: 256K, `kv=nvfp4`, `kv-resident=20480`, `DFlash 2`, PLE в RAM, автоподключение CUDA 13 DLL из `.venv`).
+- [configs/launchers/qwen4-basalt-lora.sh](configs/launchers/qwen4-basalt-lora.sh): WSL2-лаунчер для форка `basalt-qwen4-lora` с автозагрузкой адаптера (`OpenUncensored` / `nchapman` / `trial-14`), 128K/256K и `MTP`/`DFlash 2`.
 - [configs/launchers/qwen4-strata-agent.ps1](configs/launchers/qwen4-strata-agent.ps1): агентный профиль Strata (128K, `kv=int8`, `kv-resident=32768`, `MTP on`, `STRATA_RAM_KEEP_GIB=4`). Поддерживает флаги `-Context 256k -KV q4_0`, `-NoMtp`, `-Effort`, `-Tui`.
 - [configs/launchers/qwen4-strata-fast.ps1](configs/launchers/qwen4-strata-fast.ps1): быстрый профиль Strata для коротких вопросов по коду (32K, `kv=q4_0`, `kv-grow=on`, `MTP on`, `STRATA_RAM_KEEP_GIB=4`).
 - [configs/launchers/qwen4-llamacpp-go.ps1](configs/launchers/qwen4-llamacpp-go.ps1): запасной лаунчер под `llama.cpp` (32K, ~40-42 tok/s).
@@ -61,7 +63,7 @@
 - [configs/pi/](configs/pi/): примеры `models.example.json` (Strata + Basalt на 256K) и `settings.example.json` для `pi`.
 - [configs/prompts/go-system-prompt.md](configs/prompts/go-system-prompt.md): системный промпт под Go 1.22+.
 
-## Сводка всех 14 тестов
+## Сводка всех 16 тестов
 
 | № | Отчет и артефакты | Движок / агент | GPU время | Пик контекста | Медиана decode | Короткий вердикт |
 |---|---|---|---:|---:|---:|---|
@@ -79,12 +81,15 @@
 | 12 | [4 ML-ноутбука ИАД](tests/12-iad-ml-labs-basalt/REPORT.md) ([notebooks](tests/12-iad-ml-labs-basalt/notebooks/)) | Basalt `B5` / `pi -p` (4 сессии) | 20.61 мин | 62.2K (0 комп.) | 86.5 tok/s | 4/4 `nbconvert` OK, но слепой markdown, `fillna(-1) <= 3` и пустые силуэты |
 | 13 | [3 модуля ядра + Docker](tests/13-os-unix-kernel-labs-basalt/REPORT.md) ([app](tests/13-os-unix-kernel-labs-basalt/app/)) | Basalt `B5` / `pi -p` (4 сессии) | 11.66 мин | 40.9K (0 комп.) | 85.4 tok/s | 3/4 готовы, rootless `.ko` build, но 0/3 QEMU -> panic в `lab5` + `md5sum /dev/zero` |
 | 14 | [Анализ своих логов](tests/14-lab-logs-analytics-basalt/REPORT.md) ([app](tests/14-lab-logs-analytics-basalt/app/)) | Basalt `B5` / `pi -p` (без vision) | 12.36 мин | 103.8K (0 комп.) | 78.5 tok/s | Лучший DS-прогон: 748/748 запросов, авто-отчет за 4.6 с, 9-10/12 чистых PNG |
+| 15 | [Basalt routed LoRA (`aa33b0f`)](tests/15-basalt-routed-lora-8gb/REPORT.md) | `basalt-qwen4-lora` (WSL2, без кэша) | bench | 8K / 45K / 81K | 76-90 tok/s (8K) | Первые замеры routed LoRA на 8 ГБ; зафиксирован штраф без prefix cache (`7.28 с` TTFT) |
+| 16 | [LoRA + prefix cache 128K vs 256K](tests/16-basalt-lora-prefix-cache-8gb/REPORT.md) | `basalt-qwen4-lora` `main` (`a8128f7`, WSL2) | bench | 128K / 256K (33K warm) | 82-114 tok/s (128K MTP) | `OpenUncensored` на 128K MTP: 0 экспертов на SSD, TTFT `0.36-0.40 с`; 256K в WSL2 теряет 25-30% |
 
 Сырые данные бенчмарков:
 - [data/bench-fast-f1-f5.json](data/bench-fast-f1-f5.json)
 - [data/bench-agent-a1-a5.json](data/bench-agent-a1-a5.json)
 - [data/bench-go-effort.json](data/bench-go-effort.json)
 - [data/bench-basalt-vs-strata.json](data/bench-basalt-vs-strata.json)
+- [data/bench-basalt-lora-prefix-cache.json](data/bench-basalt-lora-prefix-cache.json)
 
 ## Быстрый запуск
 
@@ -102,7 +107,13 @@ pi --model strata/qwen4-35b-a3b-ud-iq4_xs
 pi --model basalt/qwen4-35b-a3b-nvfp4
 ```
 
+На форке `basalt-qwen4-lora` в WSL2 с анцензурным адаптером (128K + `MTP`, 0 экспертов на SSD, 74-114 tok/s):
+
+```bash
+./configs/launchers/qwen4-basalt-lora.sh --context 128k --adapter OpenUncensored
+```
+
 ## Что планирую протестировать дальше
 
-- `15-basalt-vision-multimodal`: проверка встроенного `--vision dynamic` в Basalt `v0.7.3` (скорость и точность самопроверки графиков и скриншотов интерфейса на 8 ГБ VRAM).
-- `16-fullstack-go-strata-monitor`: Go-бэкенд (SSE + опрос `nvidia-smi`) и веб-дашборд для мониторинга локального Strata/Basalt-сервера.
+- `17-uncensored-lora-pi`: практическая проверка адаптеров (`OpenUncensored`, `nchapman`, `trial-14`) против базы в `pi` (отказы/цензура + сохранение качества кодинга и tool calling).
+- `18-basalt-vision-multimodal`: проверка встроенного `--vision dynamic` в Basalt `v0.7.3` (скорость и точность самопроверки графиков и скриншотов интерфейса на 8 ГБ VRAM).
