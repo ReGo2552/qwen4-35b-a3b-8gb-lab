@@ -48,6 +48,7 @@
 ## Содержание репозитория
 
 Документация:
+- [docs/uncensored-quickstart.md](docs/uncensored-quickstart.md): короткая памятка по локальному запуску Qwen4 с анцензурным LoRA (`OpenUncensored` / `nchapman`) на Windows и подключению к `pi`.
 - [docs/conclusions.md](docs/conclusions.md): глобальные выводы по всем 16 тестам, матрица сильных/слабых сторон и практический чек-лист работы с локальной моделью.
 - [docs/hardware-and-setup.md](docs/hardware-and-setup.md): выбор квантизации, раскладка на NVMe, установка Strata на второй диск через `STRATA_DATA_DIR`, подключение `pi` на 128K и мониторинг.
 - [docs/llama-vs-strata-benchmarks.md](docs/llama-vs-strata-benchmarks.md): полные таблицы серий `F1-F5` и `A1-A5`, влияние `STRATA_RAM_KEEP_GIB`, `kv-grow`, `kv-resident`, `int8` против `q4_0` и `MTP` против отключения `MTP`.
