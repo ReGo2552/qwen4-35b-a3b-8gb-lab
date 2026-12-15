@@ -107,7 +107,7 @@ for _ in range(180):
 print('[launcher] Warning: timed out registering adapter $Adapter', flush=True)
 "@
     $b64 = [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes($pyCode))
-    $loaderProc = Start-Process -FilePath $pyExe -ArgumentList "-c", "import base64;exec(base64.b64decode('$b64').decode())" -NoNewWindow -PassThru
+    $loaderProc = Start-Process -FilePath $pyExe -ArgumentList "-c", "exec(__import__('base64').b64decode('$b64').decode())" -NoNewWindow -PassThru
 }
 
 Write-Host "[launcher] Starting native Windows Basalt LoRA: ctx=$Context drafter=$Drafter spec=$spec ple-io=$PleIO lora-vram-mib=$LoraVramMiB adapter=$Adapter"
