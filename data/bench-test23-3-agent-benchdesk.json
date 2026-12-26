@@ -1,0 +1,102 @@
+{
+  "test": "23-benchdesk-3-agent-team",
+  "date": "2026-12-26",
+  "hardware": "RTX 5060 8 GB VRAM (sm_120), Ryzen 5 5600, 48 GB DDR4, 1 TB NVMe, Windows 11 + WSL2 Ubuntu 24.04",
+  "server": {
+    "engine": "upstream Basalt 55b688b (Windows native)",
+    "profile": "configs/daily/multi.json",
+    "model": "qwen4-local",
+    "ctx": 262144,
+    "kv": "nvfp4",
+    "ple_io": "direct",
+    "drafter": "mtp (spec=4)",
+    "max_running": 4,
+    "prompt_cache": 8,
+    "temperature": 0.6,
+    "min_p": 0.01,
+    "vision": "dynamic"
+  },
+  "agents": {
+    "client": "pi 1.9.0 (--thinking medium)",
+    "parallel_workers": 3,
+    "roles": ["backend (Go stdlib)", "frontend (Vanilla SPA + Chromium Vision)", "qa (Blind black-box Go tests + Mock OpenAI SSE)"]
+  },
+  "phase1_blind_build": {
+    "wall_clock_min_approx": 22,
+    "turns": 118,
+    "generated_tokens": 136638,
+    "median_turn_decode_tps": 45.5,
+    "max_turn_decode_tps": 138.5,
+    "peak_live_aggregate_tps_3_slots": 156,
+    "live_active_slot_samples": {"1": 74, "2": 102, "3": 387},
+    "simultaneous_3_slot_share_pct": 68.7,
+    "median_mtp_acceptance_pct": 87.5,
+    "median_vram_hit_pct": 50.8,
+    "max_pcie_spill_pct": 0.0,
+    "peak_context_tokens": 97179,
+    "vision_turns": 24,
+    "max_images_in_context": 12,
+    "max_image_tokens": 18784,
+    "compactions": 0,
+    "preemptions": 0,
+    "server_errors": 0,
+    "windows_commit_charge_warnings": 7,
+    "slots": {
+      "s1": {"turns": 43, "tg": 54248, "peak_pp": 67501, "med_tps": 51.2, "max_tps": 138.5},
+      "s2": {"turns": 8, "tg": 2199, "peak_pp": 59498, "med_tps": 99.2, "max_tps": 126.1},
+      "s3": {"turns": 35, "tg": 35609, "peak_pp": 97179, "med_tps": 36.0, "max_tps": 91.8},
+      "s4": {"turns": 32, "tg": 44582, "peak_pp": 57796, "med_tps": 48.2, "max_tps": 128.1}
+    }
+  },
+  "phase2_warm_bugfix": {
+    "agents_updated": ["backend", "qa"],
+    "turns": 9,
+    "generated_tokens": 3015,
+    "median_turn_decode_tps": 70.1,
+    "max_turn_decode_tps": 109.3,
+    "peak_live_aggregate_tps_2_slots": 114,
+    "kv_cache_hit_pct_approx": 99.8,
+    "prefill_sec_range": [0.3, 0.5],
+    "peak_context_tokens": 70914,
+    "slots": {
+      "s1": {"turns": 5, "tg": 2352, "peak_pp": 70914, "med_tps": 97.7, "max_tps": 109.3},
+      "s4": {"turns": 4, "tg": 663, "peak_pp": 61493, "med_tps": 59.8, "max_tps": 88.3}
+    }
+  },
+  "combined_agent_totals": {
+    "turns": 127,
+    "generated_tokens": 139653,
+    "source_files": 24,
+    "source_loc": 6992,
+    "loc_by_module": {
+      "backend": {"files": 12, "loc": 2672},
+      "frontend": {"files": 3, "loc": 1819},
+      "qa": {"files": 9, "loc": 2501}
+    }
+  },
+  "verification": {
+    "round1_blind_qa_pass": 16,
+    "round1_blind_qa_total": 18,
+    "round1_failures": [
+      "TestStaticRouting: backend returned Go default text/plain 404 on GET /api/does-not-exist instead of JSON error",
+      "TestConcurrencyLimit: qa hardcoded duplicate case ID 'conc_case' across 6 cases; backend correctly rejected with 400"
+    ],
+    "round2_blind_qa_pass": 18,
+    "round2_blind_qa_total": 18,
+    "round2_qa_race_duration_sec": 13.37,
+    "live_3tier_e2e": {
+      "runs_executed_against_basalt_8091": 2,
+      "run_a_label": "qwen4_t06_2slot",
+      "run_a_pass": "2/2",
+      "run_a_ttft_p50_ms": 895.3,
+      "run_a_decode_tps_p50": 29.8,
+      "run_b_label": "qwen4_t02_1slot",
+      "run_b_pass": "2/2",
+      "run_b_ttft_p50_ms": 625.4,
+      "run_b_decode_tps_p50": 65.1,
+      "chromium_console_errors": 0,
+      "chromium_uncaught_exceptions": 0,
+      "chromium_failed_api_requests": 0
+    }
+  }
+}

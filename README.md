@@ -1,16 +1,16 @@
 # Qwen4-35B-A3B на 8 GB VRAM (RTX 5060 + 48 GB RAM)
 
-> [English: README_EN.md](README_EN.md) | [Выводы и чек-лист (22 теста): docs/conclusions.md](docs/conclusions.md) | [Быстрый старт LoRA + Vision: docs/uncensored-quickstart.md](docs/uncensored-quickstart.md) | [Форк с runtime LoRA: basalt-qwen4-lora](https://github.com/ReGo2552/basalt-qwen4-lora) | [Веб-презентация Qwen4](https://rego2552.github.io/qwen4-showcase/)
+> [English: README_EN.md](README_EN.md) | [Выводы и чек-лист (23 теста): docs/conclusions.md](docs/conclusions.md) | [Быстрый старт LoRA + Vision: docs/uncensored-quickstart.md](docs/uncensored-quickstart.md) | [Форк с runtime LoRA: basalt-qwen4-lora](https://github.com/ReGo2552/basalt-qwen4-lora) | [Веб-презентация Qwen4](https://rego2552.github.io/qwen4-showcase/)
 
 Лабораторный журнал с замерами, конфигами и реальными агентными тестами `Qwen4-35B-A3B` (`NVFP4` и `UD-IQ4_XS`) на домашнем ПК с видеокартой 8 ГБ. Все цифры получены на одном стенде.
 
-## Итоги 22 тестов
+## Итоги 23 тестов
 
 Подробный разбор паттернов, граблей и практический чек-лист вынесены в [docs/conclusions.md](docs/conclusions.md).
 
 - Актуальная повседневная связка: нативный Windows-билд upstream [Basalt `55b688b`](https://github.com/jesdga95/basalt/commit/55b688be42847ea093d9b9391d045b1561162508) (профиль [daily](configs/daily/daily.json): чистая база `qwen4-local`, `256K`, `MTP spec=4`, `kv=nvfp4`, `ple-io=direct`, `vision=dynamic`, `temperature=0.6`, `min-p=0.01` на `127.0.0.1:8091`) + `pi 1.9.0` (`--thinking medium`). Старт ~21 с, ~16,3 ГиБ свободной RAM, 100% точность на метках + PNG вплоть до `227,8K` ([Тест 19](tests/19-windows-daily-profiles/REPORT.md)). Адаптер `OpenUncensored` вынесен в профиль [lora](configs/daily/lora.json) и включается по требованию.
 - Выбор модели и сэмплинга ([Тест 17](tests/17-lora-sampling-ab/REPORT.md), 70 прогонов; [Тест 21](tests/21-f1-vision-rematch/REPORT.md), реванш F1): чистая база с `temp=0.6, min_p=0.01` заметно точнее `OpenUncensored` в аналитике и коде без автотестов (`14/14` против `10/14`, 0 критичных ошибок и `10-11/12` чистых PNG на 245K-контексте против 4 багов и `6/12` PNG у `OpenUncensored` на `temp=1.0`), быстрее на 20% и не даёт ложных отказов на defensive-security (`4/4`). `OpenUncensored` держит паритет в многошаговых задачах с автотестами (`2/6` на `eval_hard`).
-- Несколько агентов на одной 8 ГБ карте ([Тест 22](tests/22-multi-agent-8gb/REPORT.md), профиль [multi](configs/daily/multi.json)): оптимум на RTX 5060 8 ГБ + 48 ГБ RAM это `3-4` параллельных слота (`max-running=3..4`, `prompt-cache=8`). Простой слот не тормозит соло-работу (`95-98.5 tok/s`), суммарный throughput растёт до `134-136 tok/s` (`44-47 t/s` на каждого из 3 агентов или `32-35 t/s` на каждого из 4), выдерживает `4 x 52K = 209K` активного KV и 4 PNG одновременно с `0` preemption и `9.3 GiB` свободной RAM. Выше 4 слотов идти смысла нет (на 8 слотах начинается вытеснение на SSD `7.3%`).
+- Несколько агентов на одной 8 ГБ карте ([Тест 22](tests/22-multi-agent-8gb/REPORT.md), [Тест 23](tests/23-benchdesk-3-agent-team/REPORT.md), профиль [multi](configs/daily/multi.json)): оптимум на RTX 5060 8 ГБ + 48 ГБ RAM это `3-4` параллельных слота (`max-running=3..4`, `prompt-cache=8`). Простой слот не тормозит соло-работу (`95-98.5 tok/s`), суммарный throughput растёт до `134-136 tok/s` на синтетике и до `156 tok/s` на живой команде из 3 параллельных `pi`-агентов (Go backend + SPA frontend с 24 Vision-ходами + слепой Go QA): 6 992 LOC за ~22 мин, 68.7% времени в 3 активных слотах одновременно, `0` preemption и `18/18` PASS под `-race` после одного минутного раунда правок. Выше 4 слотов идти смысла нет (на 8 слотах начинается вытеснение на SSD `7.3%`).
 - В живом агентном прогоне с Vision ([Тест 20](tests/20-basalt-vision-dashboard/REPORT.md), 122 хода, 38 PNG в контексте, пик `136,9K`, `OpenUncensored`) модель держала медиану `110,2 tok/s` (пик `155,6 tok/s`, `0%` PCIe) и глазами по чек-листу нашла и починила 4 визуальных бага.
 - Локальная модель надёжно закрывает greenfield и brownfield до ~20K LOC на Go, Rust, TypeScript, C, Python и Docker, когда у агента есть компилятор, линтер, автотесты и LSP (`gopls` / `rust-analyzer`).
 - Без машинной проверки (статистика, графики без Vision, ядерный код без QEMU) она пропускает тихие логические ошибки при формальном `exit 0`. В аналитике помогает программная сборка `REPORT.md` из `output/metrics/` с `assert` ([Тест 14](tests/14-lab-logs-analytics-basalt/REPORT.md)), а в графиках и UI: проверка PNG через Vision по конкретному чек-листу ([Тест 18](tests/18-basalt-vision-multimodal/REPORT.md), [Тест 20](tests/20-basalt-vision-dashboard/REPORT.md)).
@@ -34,6 +34,7 @@
 ```powershell
 . .\configs\launchers\qwen-day.ps1
 qwen-day-start       # запуск сервера (профиль daily: чистая база, 256K, Vision)
+qwen-day-start multi # запуск сервера под 3-4 параллельных агента (max-running=4)
 qwen-day             # pi на чистой базе (автостарт daily)
 qwen-day-start lora  # запуск сервера с OpenUncensored (база + qwen4-open, Vision)
 qwen-day-lora        # pi на OpenUncensored (автостарт lora; внутри /day base -> база)
@@ -51,7 +52,7 @@ qwen-day-stop        # остановка сервера и освобожден
 - [configs/daily/](configs/daily/), [configs/launchers/qwen-day.ps1](configs/launchers/qwen-day.ps1), [configs/pi/qwen-day.ts](configs/pi/qwen-day.ts): актуальный конфиг сервера и расширение `pi`.
 - [configs/prompts/go-system-prompt.md](configs/prompts/go-system-prompt.md): системный промпт под Go 1.22+.
 
-## Сводка всех 22 тестов
+## Сводка всех 23 тестов
 
 Сырые JSON-замеры лежат в [data/](data/).
 
@@ -79,3 +80,4 @@ qwen-day-stop        # остановка сервера и освобожден
 | 20 | [Vision + LoRA дашборд](tests/20-basalt-vision-dashboard/REPORT.md) ([app](tests/20-basalt-vision-dashboard/app/)) | Upstream `daily` (`OpenUncensored`) / `pi` | 13.71 мин | 136.9K (38 PNG, 0 комп.) | 110.2 tok/s (пик 155.6) | Замкнутый Vision-QA в headless Chromium: нашла и починила 4 визуальных бага на `v1->v2`; остался скролл таблицы на `1440px` |
 | 21 | [Реванш F1 с Vision (`v1` vs `v2`)](tests/21-f1-vision-rematch/REPORT.md) ([app](tests/21-f1-vision-rematch/app/)) | Upstream `daily` (`open_t10` vs `base_t06`) / `pi` | 16.1 / 37.1 мин | 174.4K / 245.3K (0 комп.) | 109.7 / 94.8 tok/s (пик 160.8) | На `base_t06`: 0 критичных стат-багов, 0 CJK, 10-11/12 чистых PNG (починила 8 графиков глазами) против 4 багов и 6/12 у `open_t10` |
 | 22 | [Максимум одновременных агентов (1-8 слотов)](tests/22-multi-agent-8gb/REPORT.md) | Upstream `55b688b` (`slots=1..8`) / `pi-eval` | bench | 209.1K (`4x52K` KV) | 134-136 tok/s суммарно (`3-4` слота) | Оптимум `3-4` агента (`44-47` / `32-35 t/s` на слот, соло `95-98.5 t/s`, 4 PNG разом, `workers=3` `6/6` быстрее `w=1`); на `8` SSD `7.3%` |
+| 23 | [Команда из 3 агентов: BenchDesk](tests/23-benchdesk-3-agent-team/REPORT.md) ([app](tests/23-benchdesk-3-agent-team/app/)) | Upstream `multi` / 3x `pi` (Go + SPA Vision + QA) | ~22 мин (+1 мин фикс) | 97.2K (12 PNG, 0 комп.) | 45.9 tok/s на ход (пик 156 суммарно) | 6 992 LOC, 68.7% времени в 3 слотах, `0` preemption, слепой стык `16/18` -> `18/18` `-race` PASS, живой E2E на Basalt `0` JS-ошибок |

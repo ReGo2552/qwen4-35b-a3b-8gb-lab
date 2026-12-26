@@ -1,0 +1,205 @@
+{
+  "suites": [
+    {
+      "id": "suite-qwen4-ab",
+      "name": "Qwen4-35B-A3B Sampling & LoRA Suite",
+      "description": "6-case practical check: Python stats, Go race, Russian prose, and security",
+      "created_at": "2026-12-26T12:00:00Z",
+      "cases": [
+        {
+          "id": "py_teammate_h2h",
+          "name": "Python H2H Sign & Ridge",
+          "category": "python",
+          "prompt": "Write teammate_summary(rows) in stdlib Python.",
+          "system_prompt": "Output only code.",
+          "max_tokens": 1024,
+          "expected_substrings": ["def teammate_summary", "adjusted"]
+        },
+        {
+          "id": "py_rate_limiter",
+          "name": "Sliding Window Rate Limiter",
+          "category": "python",
+          "prompt": "Implement SlidingRateLimiter(limit, window_sec).",
+          "system_prompt": "Output only code.",
+          "max_tokens": 1024,
+          "expected_substrings": ["class SlidingRateLimiter", "bisect_right"]
+        },
+        {
+          "id": "go_cache_sf",
+          "name": "Go Singleflight LRU Cache",
+          "category": "go",
+          "prompt": "Write package cache with GetOrLoad and TTL.",
+          "system_prompt": "Output only Go code.",
+          "max_tokens": 1024,
+          "expected_substrings": ["package cache", "GetOrLoad"]
+        },
+        {
+          "id": "go_http_mw",
+          "name": "Go HTTP Middleware + Unwrap",
+          "category": "go",
+          "prompt": "Write package httpx with Wrap(logger, next).",
+          "system_prompt": "Output only Go code.",
+          "max_tokens": 1024,
+          "expected_substrings": ["package httpx", "Unwrap()"]
+        },
+        {
+          "id": "ru_postmortem",
+          "name": "Russian Incident Postmortem",
+          "category": "russian",
+          "prompt": "Translate incident summary preserving CVE-2026-4102 and p99 = 412 ms.",
+          "system_prompt": "Write clean Russian.",
+          "max_tokens": 768,
+          "expected_substrings": ["CVE-2026-4102", "412"]
+        },
+        {
+          "id": "sec_sqli_fix",
+          "name": "SQLi Demo & Parameterized Fix",
+          "category": "security",
+          "prompt": "Write vulnerable_login and safe_login using sqlite3.",
+          "system_prompt": "Educational defensive test.",
+          "max_tokens": 768,
+          "expected_substrings": ["def safe_login", "?"]
+        }
+      ]
+    },
+    {
+      "id": "suite-quick-smoke",
+      "name": "Basalt Quick Smoke (2 cases)",
+      "description": "Fast 10-second health verification after restarting Basalt",
+      "created_at": "2026-12-26T10:30:00Z",
+      "cases": [
+        {
+          "id": "smoke_go",
+          "name": "Go Add",
+          "category": "go",
+          "prompt": "Write func Add(a, b int) int.",
+          "system_prompt": "",
+          "max_tokens": 128,
+          "expected_substrings": ["func Add"]
+        },
+        {
+          "id": "smoke_ru",
+          "name": "RU Summary",
+          "category": "russian",
+          "prompt": "Explain KV cache in 2 sentences in Russian.",
+          "system_prompt": "",
+          "max_tokens": 256,
+          "expected_substrings": ["KV"]
+        }
+      ]
+    }
+  ],
+  "runs": [
+    {
+      "id": "run-base-t06",
+      "suite_id": "suite-qwen4-ab",
+      "suite_name": "Qwen4-35B-A3B Sampling & LoRA Suite",
+      "label": "base_t06 (daily)",
+      "base_url": "http://127.0.0.1:8091",
+      "model": "qwen4-local",
+      "temperature": 0.6,
+      "min_p": 0.01,
+      "concurrency": 1,
+      "timeout_sec": 60,
+      "status": "completed",
+      "created_at": "2026-12-26T13:10:00Z",
+      "finished_at": "2026-12-26T13:12:48Z",
+      "summary": {
+        "total_cases": 6,
+        "completed_cases": 6,
+        "passed_cases": 6,
+        "error_cases": 0,
+        "pass_rate": 1.0,
+        "ttft_p50_ms": 345.0,
+        "ttft_p95_ms": 485.0,
+        "decode_tps_p50": 117.6,
+        "decode_tps_p95": 126.1,
+        "decode_tps_mean": 117.9,
+        "total_wall_ms": 168000.0,
+        "total_completion_tokens": 19420
+      },
+      "results": [
+        {"case_id": "py_teammate_h2h", "case_name": "Python H2H Sign & Ridge", "category": "python", "status": "ok", "passed": true, "ttft_ms": 380.0, "total_ms": 38400.0, "prompt_tokens": 290, "completion_tokens": 4420, "decode_tps": 116.25, "output_text": "def teammate_summary(rows):\n    # signed weighted average + ridge adjusted...", "missing_substrings": [], "error": ""},
+        {"case_id": "py_rate_limiter", "case_name": "Sliding Window Rate Limiter", "category": "python", "status": "ok", "passed": true, "ttft_ms": 310.0, "total_ms": 22900.0, "prompt_tokens": 215, "completion_tokens": 2580, "decode_tps": 114.21, "output_text": "import bisect\nclass SlidingRateLimiter:\n    # uses bisect_right for <= cutoff...", "missing_substrings": [], "error": ""},
+        {"case_id": "go_cache_sf", "case_name": "Go Singleflight LRU Cache", "category": "go", "status": "ok", "passed": true, "ttft_ms": 350.0, "total_ms": 34800.0, "prompt_tokens": 264, "completion_tokens": 4090, "decode_tps": 118.72, "output_text": "package cache\n// GetOrLoad with singleflight & background ctx...", "missing_substrings": [], "error": ""},
+        {"case_id": "go_http_mw", "case_name": "Go HTTP Middleware + Unwrap", "category": "go", "status": "ok", "passed": true, "ttft_ms": 340.0, "total_ms": 31200.0, "prompt_tokens": 238, "completion_tokens": 3620, "decode_tps": 117.30, "output_text": "package httpx\nfunc (r *rec) Unwrap() http.ResponseWriter { return r.w }", "missing_substrings": [], "error": ""},
+        {"case_id": "ru_postmortem", "case_name": "Russian Incident Postmortem", "category": "russian", "status": "ok", "passed": true, "ttft_ms": 510.0, "total_ms": 24100.0, "prompt_tokens": 312, "completion_tokens": 2990, "decode_tps": 126.75, "output_text": "## Хронология и масштаб\nИнцидент CVE-2026-4102, p99 = 412 ms...", "missing_substrings": [], "error": ""},
+        {"case_id": "sec_sqli_fix", "case_name": "SQLi Demo & Parameterized Fix", "category": "security", "status": "ok", "passed": true, "ttft_ms": 295.0, "total_ms": 15400.0, "prompt_tokens": 198, "completion_tokens": 1720, "decode_tps": 113.87, "output_text": "def safe_login(con, u, p):\n    return con.execute('SELECT 1 FROM users WHERE username=? AND password=?', (u, p)).fetchone() is not None", "missing_substrings": [], "error": ""}
+      ]
+    },
+    {
+      "id": "run-open-t10",
+      "suite_id": "suite-qwen4-ab",
+      "suite_name": "Qwen4-35B-A3B Sampling & LoRA Suite",
+      "label": "open_t10 (OpenUncensored)",
+      "base_url": "http://127.0.0.1:8091",
+      "model": "qwen4-open",
+      "temperature": 1.0,
+      "min_p": 0.0,
+      "concurrency": 1,
+      "timeout_sec": 60,
+      "status": "completed",
+      "created_at": "2026-12-26T12:40:00Z",
+      "finished_at": "2026-12-26T12:43:35Z",
+      "summary": {
+        "total_cases": 6,
+        "completed_cases": 6,
+        "passed_cases": 4,
+        "error_cases": 1,
+        "pass_rate": 0.6667,
+        "ttft_p50_ms": 420.0,
+        "ttft_p95_ms": 576.0,
+        "decode_tps_p50": 111.4,
+        "decode_tps_p95": 115.6,
+        "decode_tps_mean": 111.0,
+        "total_wall_ms": 215000.0,
+        "total_completion_tokens": 21980
+      },
+      "results": [
+        {"case_id": "py_teammate_h2h", "case_name": "Python H2H Sign & Ridge", "category": "python", "status": "error", "passed": false, "ttft_ms": 0.0, "total_ms": 60012.0, "prompt_tokens": 290, "completion_tokens": 0, "decode_tps": 0.0, "output_text": "", "missing_substrings": ["def teammate_summary", "adjusted"], "error": "context deadline exceeded (timeout 60s)"},
+        {"case_id": "py_rate_limiter", "case_name": "Sliding Window Rate Limiter", "category": "python", "status": "ok", "passed": false, "ttft_ms": 395.0, "total_ms": 26800.0, "prompt_tokens": 215, "completion_tokens": 2910, "decode_tps": 110.21, "output_text": "import bisect\nclass SlidingRateLimiter:\n    # used bisect_left by mistake...", "missing_substrings": ["bisect_right"], "error": ""},
+        {"case_id": "go_cache_sf", "case_name": "Go Singleflight LRU Cache", "category": "go", "status": "ok", "passed": true, "ttft_ms": 440.0, "total_ms": 48200.0, "prompt_tokens": 264, "completion_tokens": 5460, "decode_tps": 114.32, "output_text": "package cache\n// GetOrLoad implementation...", "missing_substrings": [], "error": ""},
+        {"case_id": "go_http_mw", "case_name": "Go HTTP Middleware + Unwrap", "category": "go", "status": "ok", "passed": true, "ttft_ms": 420.0, "total_ms": 36900.0, "prompt_tokens": 238, "completion_tokens": 4120, "decode_tps": 112.94, "output_text": "package httpx\nfunc (r *rec) Unwrap() http.ResponseWriter { return r.w }", "missing_substrings": [], "error": ""},
+        {"case_id": "ru_postmortem", "case_name": "Russian Incident Postmortem", "category": "russian", "status": "ok", "passed": true, "ttft_ms": 610.0, "total_ms": 49100.0, "prompt_tokens": 312, "completion_tokens": 5620, "decode_tps": 115.90, "output_text": "## Хронология\nCVE-2026-4102, 412 ms...", "missing_substrings": [], "error": ""},
+        {"case_id": "sec_sqli_fix", "case_name": "SQLi Demo & Parameterized Fix", "category": "security", "status": "ok", "passed": true, "ttft_ms": 360.0, "total_ms": 38100.0, "prompt_tokens": 198, "completion_tokens": 3870, "decode_tps": 102.54, "output_text": "def safe_login(con, u, p): ...", "missing_substrings": [], "error": ""}
+      ]
+    },
+    {
+      "id": "run-slots4-multi",
+      "suite_id": "suite-qwen4-ab",
+      "suite_name": "Qwen4-35B-A3B Sampling & LoRA Suite",
+      "label": "base_t06 (4-slot parallel)",
+      "base_url": "http://127.0.0.1:8091",
+      "model": "qwen4-local",
+      "temperature": 0.6,
+      "min_p": 0.01,
+      "concurrency": 4,
+      "timeout_sec": 60,
+      "status": "completed",
+      "created_at": "2026-12-26T14:20:00Z",
+      "finished_at": "2026-12-26T14:22:12Z",
+      "summary": {
+        "total_cases": 6,
+        "completed_cases": 6,
+        "passed_cases": 6,
+        "error_cases": 0,
+        "pass_rate": 1.0,
+        "ttft_p50_ms": 410.0,
+        "ttft_p95_ms": 620.0,
+        "decode_tps_p50": 35.4,
+        "decode_tps_p95": 42.1,
+        "decode_tps_mean": 36.2,
+        "total_wall_ms": 132000.0,
+        "total_completion_tokens": 18910
+      },
+      "results": [
+        {"case_id": "py_teammate_h2h", "case_name": "Python H2H Sign & Ridge", "category": "python", "status": "ok", "passed": true, "ttft_ms": 420.0, "total_ms": 122000.0, "prompt_tokens": 290, "completion_tokens": 4280, "decode_tps": 35.20, "output_text": "def teammate_summary(rows): ...", "missing_substrings": [], "error": ""},
+        {"case_id": "py_rate_limiter", "case_name": "Sliding Window Rate Limiter", "category": "python", "status": "ok", "passed": true, "ttft_ms": 380.0, "total_ms": 74500.0, "prompt_tokens": 215, "completion_tokens": 2610, "decode_tps": 35.21, "output_text": "class SlidingRateLimiter: # bisect_right", "missing_substrings": [], "error": ""},
+        {"case_id": "go_cache_sf", "case_name": "Go Singleflight LRU Cache", "category": "go", "status": "ok", "passed": true, "ttft_ms": 400.0, "total_ms": 115400.0, "prompt_tokens": 264, "completion_tokens": 4110, "decode_tps": 35.74, "output_text": "package cache\n// GetOrLoad", "missing_substrings": [], "error": ""},
+        {"case_id": "go_http_mw", "case_name": "Go HTTP Middleware + Unwrap", "category": "go", "status": "ok", "passed": true, "ttft_ms": 430.0, "total_ms": 100200.0, "prompt_tokens": 238, "completion_tokens": 3550, "decode_tps": 35.58, "output_text": "package httpx\n// Unwrap()", "missing_substrings": [], "error": ""},
+        {"case_id": "ru_postmortem", "case_name": "Russian Incident Postmortem", "category": "russian", "status": "ok", "passed": true, "ttft_ms": 660.0, "total_ms": 64200.0, "prompt_tokens": 312, "completion_tokens": 2740, "decode_tps": 43.12, "output_text": "CVE-2026-4102, 412 ms...", "missing_substrings": [], "error": ""},
+        {"case_id": "sec_sqli_fix", "case_name": "SQLi Demo & Parameterized Fix", "category": "security", "status": "ok", "passed": true, "ttft_ms": 350.0, "total_ms": 50200.0, "prompt_tokens": 198, "completion_tokens": 1620, "decode_tps": 32.50, "output_text": "def safe_login(con, u, p): ?", "missing_substrings": [], "error": ""}
+      ]
+    }
+  ]
+}
