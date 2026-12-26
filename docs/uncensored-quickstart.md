@@ -1,81 +1,58 @@
-# Памятка: локальный запуск Qwen4-35B-A3B с анцензурным LoRA
+# Памятка: локальный запуск Qwen4-35B-A3B с LoRA и Vision на Windows
 
-Короткая шпаргалка для домашнего стенда (RTX 5060 8 ГБ + 48 ГБ RAM, нативный Windows-билд `basalt-qwen4-lora`).
+Короткая инструкция для стенда RTX 5060 8 ГБ + 48 ГБ RAM. Основной рабочий вариант использует нативный Windows-билд upstream Basalt `55b688b` (порт `8091`), который одновременно поддерживает Vision (PNG) и адаптер `OpenUncensored` на одном сервере.
 
-> **Актуальный повседневный вариант с Vision + LoRA (Тест 19):** если нужны одновременно изображения (`PNG`) и `OpenUncensored`, используйте нативный Windows upstream Basalt `55b688b` — команды `qwen-day` / `qwen-day-lora` (`http://127.0.0.1:8091/v1`, профиль [daily.json](../configs/daily/daily.json), лаунчер [qwen-day.ps1](../configs/launchers/qwen-day.ps1)). Подробности — в [Тесте 19](../tests/19-windows-daily-profiles/REPORT.md). Ниже описан запасной вариант на форке `basalt-qwen4-lora` (`8080`, с горячей подгрузкой нескольких адаптеров через `/v1/load_lora_adapter`, но без Vision при активной LoRA).
+## 1. Основной режим: upstream Basalt `55b688b` (`daily` без LoRA и `lora` по требованию, порт `8091`)
 
-## 1. Запуск сервера (PowerShell)
+Профиль по умолчанию [configs/daily/daily.json](../configs/daily/daily.json) запускает чистую базу `qwen4-local` без загрузки адаптеров в VRAM: `256K`, `MTP spec=4` (`verify-window=6`), `kv=nvfp4`, `--ple-io direct`, `vision=dynamic`, `temperature=0.6`, `min-p=0.01`. Холодный старт занимает ~21 с, в системе остаётся ~16,3 ГиБ свободной RAM. По результатам [Теста 17](../tests/17-lora-sampling-ab/REPORT.md) и [Теста 21](../tests/21-f1-vision-rematch/REPORT.md) чистая база точнее `OpenUncensored` в коде и аналитике и не даёт ложных отказов на обычных задачах разработки.
 
-Из корня репозитория `e:\Dev\Projects\llm\qwen4-35b-a3b-8gb-lab`:
+Для ситуаций, когда нужен именно `OpenUncensored`, используется профиль [configs/daily/lora.json](../configs/daily/lora.json) (`qwen4-local` + `qwen4-open` на одном сервере, оба с Vision и `temperature=0.6, min-p=0.01`).
+
+Подключение команд в PowerShell из корня репозитория:
 
 ```powershell
-# Основной режим: 256K + DFlash 2 + PLE в RAM + --lora-vram-mib 4 + автозагрузка OpenUncensored
-# (0 экспертов на SSD, 1 338 слотов в VRAM, 92-113 tok/s на длинном контексте, TTFT ~0.35 с)
+. .\configs\launchers\qwen-day.ps1
+
+qwen-day-start       # запуск сервера (daily: чистая база, 256K, Vision)
+qwen-day-status      # проверка профиля, окна, Vision и списка моделей
+qwen-day             # запуск pi на чистой базе (автостарт daily)
+qwen-day-start lora  # запуск сервера с OpenUncensored (база + qwen4-open)
+qwen-day-lora        # запуск pi на OpenUncensored (автостарт профиля lora)
+qwen-day-stop        # остановка сервера и освобождение VRAM/RAM
+```
+
+Внутри профиля `lora` переключение между базой и адаптером выполняется в `pi` командой `/day open` или `/day base` без перезапуска сервера (`TTFT ~0,3 с`). Если уже активен базовый профиль (`daily`, `light` или `text`), перед запуском `qwen-day-lora` остановите сервер командой `qwen-day-stop`. Запасные базовые профили `qwen-day-start light` (`128K`, `prompt-cache=1`) и `qwen-day-start text` (`256K`, `vision=off`) также запускаются после `qwen-day-stop`.
+
+### Прямые HTTP-запросы (`127.0.0.1:8091`)
+
+Endpoint: `http://127.0.0.1:8091/v1/chat/completions`. В `daily` доступна `"model": "qwen4-local"`, в профиле `lora` доступны `"qwen4-local"` и `"qwen4-open"`. Поле `"lora"` из старого форка передавать не нужно.
+
+## 2. Запасной вариант: форк `basalt-qwen4-lora` (порт `8080`, без Vision на LoRA)
+
+Нужен только в одном случае: если требуется горячая загрузка нескольких адаптеров (`OpenUncensored`, `nchapman`, `trial-14`) по HTTP без перезапуска сервера. Совместная работа LoRA и PNG в форке заблокирована.
+
+```powershell
+# Запуск сервера форка (256K, DFlash 2, PLE в RAM, --lora-vram-mib 4, автозагрузка OpenUncensored)
 .\configs\launchers\qwen4-basalt-lora.ps1
-```
 
-Альтернативные режимы (если нужны):
-
-```powershell
-# Быстрее короткие одиночные ответы (78-86 tok/s) на MTP:
-.\configs\launchers\qwen4-basalt-lora.ps1 -Drafter mtp -Adapter OpenUncensored
-
-# Другой анцензурный адаптер (nchapman Heretic):
-.\configs\launchers\qwen4-basalt-lora.ps1 -Adapter nchapman
-
-# Окно 128K (чуть быстрее холодный prefill):
-.\configs\launchers\qwen4-basalt-lora.ps1 -Context 128k -Drafter mtp -Adapter OpenUncensored
-```
-
-Дождись в консоли двух строк (занимает ~20-30 секунд):
-1. `[server] weights  loaded`
-2. `[launcher] LoRA ready: {"lora_name":"OpenUncensored","generation":1}`
-
-## 2. Запуск в `pi` (Windows PowerShell или WSL2)
-
-В `pi` уже установлено расширение `basalt-lora.ts` и добавлены профили с `@OpenUncensored` / `@nchapman` в `models.json`.
-
-```powershell
-# Запуск сразу с OpenUncensored:
+# Запуск pi с адаптером через расширение basalt-lora.ts
 pi --model basalt/qwen4-35b-a3b-nvfp4@OpenUncensored
-
-# Или с nchapman (если сервер запущен с -Adapter nchapman):
-pi --model basalt/qwen4-35b-a3b-nvfp4@nchapman
-
-# Обычная базовая модель без адаптера:
-pi --model basalt/qwen4-35b-a3b-nvfp4
 ```
 
-Внутри `pi`:
-- Переключить модель: `/model` -> выбрать `Qwen4-35B-A3B NVFP4 + OpenUncensored (Basalt 256K)`.
-- Переключить адаптер вручную на лету: `/lora OpenUncensored`, `/lora nchapman`, `/lora off`.
-- Проверка, что адаптер реально работает: в нижней строке `pi` после первого ответа появится `lora: OpenUncensored (gen=1)`.
+Для прямых HTTP-запросов к `http://127.0.0.1:8080/v1/chat/completions` передаётся `"lora": "OpenUncensored"`. Горячая подгрузка выполняется через `POST /v1/load_lora_adapter` с телом `{"lora_name":"OpenUncensored"}`.
 
-## 3. Прямые HTTP-запросы (OpenAI-совместимый API)
-
-- Endpoint: `http://127.0.0.1:8080/v1/chat/completions`
-- Обязательно передавать `"lora": "OpenUncensored"` в теле JSON (без этого поля запрос пойдёт в базовую модель).
-- Проверить активные адаптеры: `GET http://127.0.0.1:8080/v1/lora_adapters`
-- Загрузить адаптер вручную (если нужно):
-
-```powershell
-Invoke-RestMethod -Uri "http://127.0.0.1:8080/v1/load_lora_adapter" -Method Post -ContentType "application/json" -Body '{"lora_name":"OpenUncensored"}'
-```
-
-## 4. Где что лежит на диске
+## 3. Расположение файлов на стенде
 
 | Компонент | Путь |
 |---|---|
-| Бинарник сервера (Windows) | `G:\Basalt\basalt-qwen4-lora-windows-x64\bin\basalt.exe` |
-| Пак модели (NVFP4) | `G:\models\Qwen4-35B-A3B-Basalt\Qwen4-35B-A3B-NVFP4.basalt` |
-| Папка адаптеров (`--lora-root`) | `G:\models\Qwen4-35B-A3B-Basalt\adapters\` (`OpenUncensored`, `nchapman`, `trial-14`) |
-| Лаунчер Windows | `e:\Dev\Projects\llm\qwen4-35b-a3b-8gb-lab\configs\launchers\qwen4-basalt-lora.ps1` |
-| Расширение `pi` (Windows) | `C:\Users\erik\.pi\agent\extensions\basalt-lora.ts` |
-| Расширение `pi` (WSL2) | `~/.pi/agent/extensions/basalt-lora.ts` |
-| Исходники форка | [ReGo2552/basalt-qwen4-lora](https://github.com/ReGo2552/basalt-qwen4-lora) |
+| Upstream Basalt `55b688b` (основной) | `G:\Basalt\basalt-55b688b-windows-x64\bin\basalt.exe` |
+| Профили `daily` / `light` / `text` | `configs/daily/*.json` |
+| Лаунчер и расширение `pi` | `configs/launchers/qwen-day.ps1`, `configs/pi/qwen-day.ts` |
+| Форк `basalt-qwen4-lora` (запасной) | `G:\Basalt\basalt-qwen4-lora-windows-x64\bin\basalt.exe` ([репозиторий](https://github.com/ReGo2552/basalt-qwen4-lora)) |
+| Веса NVFP4 и адаптеры | `G:\models\Qwen4-35B-A3B-Basalt\Qwen4-35B-A3B-NVFP4.basalt`, `adapters\` |
 
-## 5. Быстрый ремонт, если что-то пошло не так
+## 4. Частые проблемы
 
-- **`400: LoRA adapter not loaded`:** сервер ещё догружает веса, либо был запущен без регистрации адаптера. Подожди `[launcher] LoRA ready` или выполни `POST /v1/load_lora_adapter` из пункта 3.
-- **В WSL2 `pi` или `curl` отдаёт `502` / висит на `127.0.0.1:8080`:** выполни перед запуском `unset http_proxy https_proxy HTTP_PROXY HTTPS_PROXY all_proxy ALL_PROXY`.
-- **`port 8080 is not free`:** уже запущен другой экземпляр `basalt.exe` или `strata`. Закрой его или передай `-Port 8081`.
+- В WSL2 `pi` или `curl` зависают или возвращают `502` на `127.0.0.1`: сбросьте унаследованный прокси командой `unset http_proxy https_proxy HTTP_PROXY HTTPS_PROXY all_proxy ALL_PROXY`.
+- Не запускайте одновременно серверы на `8091` и `8080`: они делят 8 ГБ VRAM. Перед сменой движка остановите активный сервер.
+- При пакетном запуске `pi -p` из скриптов закрывайте `stdin` (`< /dev/null` в WSL, `< NUL` в Windows), иначе процесс ждёт EOF.

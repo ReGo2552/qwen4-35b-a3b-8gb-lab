@@ -1,73 +1,58 @@
 # Qwen4-35B-A3B на 8 GB VRAM (RTX 5060 + 48 GB RAM)
 
-> [English version: README_EN.md](README_EN.md) | [Глобальные выводы по всем 19 тестам: docs/conclusions.md](docs/conclusions.md) | [Форк Basalt с runtime LoRA: basalt-qwen4-lora](https://github.com/ReGo2552/basalt-qwen4-lora) | [Живая веб-презентация модели (создана самой Qwen4 по правилам antislop): rego2552.github.io/qwen4-showcase](https://rego2552.github.io/qwen4-showcase/)
+> [English: README_EN.md](README_EN.md) | [Выводы и чек-лист (21 тест): docs/conclusions.md](docs/conclusions.md) | [Быстрый старт LoRA + Vision: docs/uncensored-quickstart.md](docs/uncensored-quickstart.md) | [Форк с runtime LoRA: basalt-qwen4-lora](https://github.com/ReGo2552/basalt-qwen4-lora) | [Веб-презентация Qwen4](https://rego2552.github.io/qwen4-showcase/)
 
-Лабораторный журнал с замерами, скриптами запуска, разбором ошибок и агентными тестами модели Qwen4-35B-A3B (`Unsloth UD-IQ4_XS` и `NVFP4`) на домашнем ПК с видеокартой на 8 ГБ.
+Лабораторный журнал с замерами, конфигами и реальными агентными тестами `Qwen4-35B-A3B` (`NVFP4` и `UD-IQ4_XS`) на домашнем ПК с видеокартой 8 ГБ. Все цифры получены на одном стенде.
 
-Здесь собрано то, что проверено руками на одном стенде: переход с `llama.cpp` и HDD на движки [Strata](https://github.com/Niko1221/Strata) и [Basalt](https://github.com/jesdga95/basalt) на NVMe, подбор параметров под 8 ГБ видеопамяти и 48 ГБ ОЗУ, настройка агентской среды `pi` на 128K и 256K контекста и результаты реальных кодовых задач.
+## Итоги 21 теста
 
-## Главные выводы по 19 тестам (TL;DR)
+Подробный разбор паттернов, граблей и практический чек-лист вынесены в [docs/conclusions.md](docs/conclusions.md).
 
-Подробный разбор паттернов и чек-лист настройки вынесены в [docs/conclusions.md](docs/conclusions.md). Коротко:
+- Актуальная повседневная связка: нативный Windows-билд upstream [Basalt `55b688b`](https://github.com/jesdga95/basalt/commit/55b688be42847ea093d9b9391d045b1561162508) (профиль [daily](configs/daily/daily.json): чистая база `qwen4-local`, `256K`, `MTP spec=4`, `kv=nvfp4`, `ple-io=direct`, `vision=dynamic`, `temperature=0.6`, `min-p=0.01` на `127.0.0.1:8091`) + `pi 1.9.0` (`--thinking medium`). Старт ~21 с, ~16,3 ГиБ свободной RAM, 100% точность на метках + PNG вплоть до `227,8K` ([Тест 19](tests/19-windows-daily-profiles/REPORT.md)). Адаптер `OpenUncensored` вынесен в профиль [lora](configs/daily/lora.json) и включается по требованию.
+- Выбор модели и сэмплинга ([Тест 17](tests/17-lora-sampling-ab/REPORT.md), 70 прогонов; [Тест 21](tests/21-f1-vision-rematch/REPORT.md), реванш F1): чистая база с `temp=0.6, min_p=0.01` заметно точнее `OpenUncensored` в аналитике и коде без автотестов (`14/14` против `10/14`, 0 критичных ошибок и `10-11/12` чистых PNG на 245K-контексте против 4 багов и `6/12` PNG у `OpenUncensored` на `temp=1.0`), быстрее на 20% и не даёт ложных отказов на defensive-security (`4/4`). `OpenUncensored` держит паритет в многошаговых задачах с автотестами (`2/6` на `eval_hard`).
+- В живом агентном прогоне с Vision ([Тест 20](tests/20-basalt-vision-dashboard/REPORT.md), 122 хода, 38 PNG в контексте, пик `136,9K`, `OpenUncensored`) модель держала медиану `110,2 tok/s` (пик `155,6 tok/s`, `0%` PCIe) и глазами по чек-листу нашла и починила 4 визуальных бага.
+- Локальная модель надёжно закрывает greenfield и brownfield до ~20K LOC на Go, Rust, TypeScript, C, Python и Docker, когда у агента есть компилятор, линтер, автотесты и LSP (`gopls` / `rust-analyzer`).
+- Без машинной проверки (статистика, графики без Vision, ядерный код без QEMU) она пропускает тихие логические ошибки при формальном `exit 0`. В аналитике помогает программная сборка `REPORT.md` из `output/metrics/` с `assert` ([Тест 14](tests/14-lab-logs-analytics-basalt/REPORT.md)), а в графиках и UI: проверка PNG через Vision по конкретному чек-листу ([Тест 18](tests/18-basalt-vision-multimodal/REPORT.md), [Тест 20](tests/20-basalt-vision-dashboard/REPORT.md)).
 
-- **Повседневный профиль на Windows с Vision + LoRA (upstream Basalt `55b688b`, Тесты 18–20):** нативная сборка upstream (куда перенесли runtime LoRA на базе `basalt-qwen4-lora`) одновременно поддерживает изображения и LoRA на одном сервере (`qwen4-local` и `qwen4-open` на `127.0.0.1:8091`). По итогам 14 прогонов выбран профиль [daily](configs/daily/daily.json) (`256K`, `MTP spec=4`, `kv=nvfp4`, `--ple-io direct`, `vision=dynamic`): старт ~22 с, **16,2 ГиБ** свободной RAM, сохранение prefix cache при переключении база ↔ LoRA (`33 343 / 33 371` токенов, `TTFT ~0,3 с`) и 100% точность на метках и PNG вплоть до **227,8K** контекста. В живом агентном прогоне [Теста 20](tests/20-basalt-vision-dashboard/REPORT.md) (122 хода, **38 изображений** в истории, пик **136,9K**, `OpenUncensored`) модель держала медиану **`110,2 tok/s`** (пик **`155,6 tok/s`**, `pcie=0.0%`) и сама глазами нашла и исправила 4 класса визуальных дефектов на скриншотах.
-- **Рабочая связка на 8 ГБ VRAM + 48 ГБ RAM:** `Basalt v0.7.3` (`B5`: 256K, `NVFP4`, `DFlash 2`, `--ple-io ram`) + `pi 1.9.0` + LSP (`gopls`/`rust-analyzer`) + `thinking: medium`. Дает стабильные `78-87 tok/s` до `180K+` контекста, `26 с` холодный старт и `3 600-5 780 tok/s` prefill (главный драйвер скорости на 8 ГБ VRAM не длина контекста `r = -0.0689`, а принятие `DFlash 2` `r = 0.7991`). Для короткой русской прозы и чуть более быстрого decode на длинном коде остается `Strata A5` (`86.5 tok/s`).
-- **Runtime LoRA на 8 ГБ VRAM (форк [basalt-qwen4-lora](https://github.com/ReGo2552/basalt-qwen4-lora), Тест 16):** нативная сборка под Windows (`48 ГБ RAM`, `--ple-io ram`, `--lora-vram-mib 4`, коалесцированный routed LoRA `B`, сохранение живого состояния `DFlash 2`) снимает просадку 256K полностью: `0` экспертов на SSD, `1 338` слотов в VRAM, `2 070 tok/s` prefill и `92.5-112.6 tok/s` decode на 32.5K диалоге (`TTFT 0.35-0.36 с`) с `OpenUncensored` (в WSL2 на 23 GiB RAM остаётся оптимумом `128K + MTP`, `74-114 tok/s`).
-- **Где локальная Qwen4-35B-A3B реально заменяет облако:** greenfield и brownfield разработка до ~20K LOC на Go, Rust, TypeScript, C, Python и Docker Compose, когда у агента есть компилятор, линтер, юнит-тесты и живой запуск (переход с `OpenCode 128K high` на `pi 256K + gopls + medium` ускорил brownfield в 4x при 4.5x большем объеме кода).
-- **Где нужна обязательная проверка человеком:** статистика и Data Science без vision (тихие логические баги без исключений вроде `fillna(-1) <= 3`, тавтология теста FL, парадокс Симпсона), непроверяемый в рантайме код (модуль `blk-mq` без `insmod` в QEMU -> kernel panic) и визуализация графиков без vision (`nan` в heatmap, наезды легенд, пустые силуэты).
-- **Главное практическое правило для аналитики:** заставляйте модель генерировать `REPORT.md` программно из `output/metrics/` (Тест 14) и проверять инварианты через `assert`. Ручные markdown-выводы после `exit 0` модель склонна писать "из памяти", противореча собственным таблицам (Тесты 11 и 12).
+## Стенд и эволюция скорости
 
-## Стенд
+Железо: RTX 5060 (8151 MiB VRAM, Blackwell `sm_120`, драйвер `621.24`), Ryzen 5 5600, 48 GB DDR4, NVMe 1 TB, Windows 11 + WSL2 Ubuntu 24.04.
 
-| Компонент | Конфигурация |
-|---|---|
-| GPU | NVIDIA GeForce RTX 5060 (8151 MiB VRAM, Blackwell `sm_120`, драйвер `621.24`) |
-| CPU | AMD Ryzen 5 5600 (6 ядер / 12 потоков, AVX2) |
-| RAM | 48 GB DDR4 (47.93 GiB доступно ОС) |
-| Накопитель | NVMe SSD 1 TB (до переноса модель лежала на SATA HDD) |
-| ОС | Windows 11 + WSL2 Ubuntu 24.04 |
-| Модели | `Qwen4-35B-A3B-UD-IQ4_XS` (Unsloth GGUF, ~32 ГБ) и `Qwen4-35B-A3B-NVFP4.basalt` (32.02 GiB) |
-| Движки | Strata `0.2.29` (`strata-q4-lite 0.1.77` CUDA 13), Basalt `v0.7.3` (Blackwell `sm_120`, CUDA 13), `llama.cpp` `b12995` |
-| Агенты | `pi` (`@earendil-works/pi-coding-agent`, OpenAI API `http://127.0.0.1:8080/v1`, `gopls`), OpenCode |
+| Этап / движок | Контекст и KV | Холодный старт | Скорость в задачах | Особенности |
+|---|---|---:|---|---|
+| `llama.cpp b12995` (HDD, `UD-IQ4_XS`) | `32K` `q8_0` | ~3.5 мин | 38-42 tok/s | Длинные агентные сессии не влезали |
+| [Strata `0.2.29`](https://github.com/Niko1221/Strata) (NVMe, `UD-IQ4_XS`, `A3/A5`) | `128K` `int8` / `256K` `q4_0` | ~46 с | 80-106 tok/s (`86.5` на 244K) | Детали тюнинга `STRATA_RAM_KEEP_GIB=4` в [docs/llama-vs-strata-benchmarks.md](docs/llama-vs-strata-benchmarks.md) |
+| Basalt `v0.7.3` (`NVFP4`, `B5`, `DFlash 2`) | `256K` `nvfp4` | 26 с | 78-97 tok/s, prefill 4.3-5.8K tok/s | 1 292 слота VRAM, без runtime LoRA ([Тест 08](tests/08-basalt-vs-strata-8gb/REPORT.md)) |
+| Форк [`basalt-qwen4-lora`](https://github.com/ReGo2552/basalt-qwen4-lora) (`91473ce`) | `256K` `nvfp4` | ~22 с | 92-113 tok/s (32K, LoRA) | Горячая загрузка LoRA по HTTP, но PNG с LoRA заблокированы ([Тест 16](tests/16-basalt-lora-prefix-cache-8gb/REPORT.md)) |
+| Upstream Basalt `55b688b` (`daily`, текущий) | `256K` `nvfp4`, `ple-io=direct` | ~22 с | 110.2 tok/s медиана (пик `155.6`), `16.2 ГиБ` RAM | Vision + LoRA одновременно, elastic KV, 0% PCIe ([Тесты 19-20](tests/19-windows-daily-profiles/REPORT.md)) |
 
-## Что изменилось после перехода на Strata, Basalt и NVMe
+## Быстрый запуск (актуальный профиль `daily`)
 
-| Метрика | `llama.cpp` (HDD) | Strata (NVMe + тюнинг) | Basalt `v0.7.3` (`NVFP4`, `DFlash 2`) |
-|---|---|---|---|
-| Генерация на коротких запросах | ~38-42 tok/s | 101.7-106.2 tok/s (`128K`), 80.0 (`256K`) | 97.1-97.8 tok/s (Go-код), 66-74 tok/s (RU проза) |
-| Холодный prefill на длинном промпте | n/a (лимит 32K) | 1 493-1 694 tok/s (`38.6K`) | 4 326-5 782 tok/s (`55.2K`, в 2.9-3.7x быстрее) |
-| Рабочий контекст | 32K | 128K (`int8`) и 256K (`q4_0`) | 128K и 256K (`nvfp4`, `1 292` слота в VRAM) |
-| Холодный старт сервера | ~3.5 мин | ~46 с (полная загрузка в RAM) | 26 с (`17.9 с` веса + PLE в RAM) |
-| Длинный агентный прогон | не влезал в 32K | `pi` 256K: медиана 86.5 tok/s до 243.9K, 98.77% cache reuse | `pi` 256K (Rust): медиана 78.3 tok/s до 177.1K, 0 компакций, 3 631 tok/s prefill |
+Нативный Windows upstream Basalt `55b688b` (`http://127.0.0.1:8091/v1`, по умолчанию чистая база `qwen4-local` с Vision и `temp=0.6, min_p=0.01`; адаптер `OpenUncensored` включается профилем `lora`):
 
-В Strata основной прирост дали два решения. Первое: параметр `STRATA_RAM_KEEP_GIB=4`. При дефолтном резерве 8 GiB движок не загружал 10.7 GiB PLE-таблицу в оперативную память и читал её с SSD, из-за чего скорость держалась около 74.5 tok/s. После снижения резерва до 4 GiB в RAM поместились и 16.25 GiB экспертов, и 10.7 GiB PLE-таблица (`--ple-io ram`), скорость выросла до 93.5-106.2 tok/s, а свободными остались 6-7 ГБ ОЗУ.
+```powershell
+. .\configs\launchers\qwen-day.ps1
+qwen-day-start       # запуск сервера (профиль daily: чистая база, 256K, Vision)
+qwen-day             # pi на чистой базе (автостарт daily)
+qwen-day-start lora  # запуск сервера с OpenUncensored (база + qwen4-open, Vision)
+qwen-day-lora        # pi на OpenUncensored (автостарт lora; внутри /day base -> база)
+qwen-day-stop        # остановка сервера и освобождение VRAM
+```
 
-Второе: на 8-12 ГБ VRAM для Strata выгоднее использовать GGUF `UD-IQ4_XS`, а не нативные пакеты `.strata`. Пакет `Compact` (~2.13 бита на вес) теряет около 4-5% качества на тестах и тратит примерно вдвое больше токенов на рассуждения. Пакет `Balanced` (22.6 ГБ) рассчитан на карты от 24 ГБ VRAM, а при выгрузке экспертов в RAM на 12 ГБ карте падает до 27-38 tok/s. Сборка `UD-IQ4_XS` через `strata` + `iq_pack` сохраняет 4-битное качество (`top-1 97.05%`, `KL 0.0207` по замерам в репозитории Strata) и выдаёт на RTX 5060 90-106 tok/s.
+Подробности по API, запасным профилям (`light`, `text`) и форку см. в [docs/uncensored-quickstart.md](docs/uncensored-quickstart.md). Архивные лаунчеры прошлых тестов (`qwen4-basalt.ps1`, `qwen4-basalt-lora.*`, `qwen4-strata-*`, `qwen4-llamacpp-go.ps1`) лежат в [configs/launchers/](configs/launchers/).
 
-Переход на Basalt `v0.7.3` с паком `Qwen4-35B-A3B-NVFP4.basalt` дал в 2.9-3.7 раза более быстрый холодный prefill (`4 326-5 782 tok/s` на 55.2K токенов), старт за 26 с и `1 292` слота экспертов в 8 ГБ VRAM на 256K (`97.1 tok/s` на Go-коде с `DFlash 2`), но на короткой русской прозе Strata всё ещё быстрее (`85-101` против `66-74 tok/s`). Подробный разбор в [Тесте 08](tests/08-basalt-vs-strata-8gb/REPORT.md).
+## Документация и конфиги
 
-## Содержание репозитория
-
-Документация:
-- [docs/uncensored-quickstart.md](docs/uncensored-quickstart.md): короткая памятка по локальному запуску Qwen4 с анцензурным LoRA (`OpenUncensored` / `nchapman`) на Windows и подключению к `pi`.
-- [docs/conclusions.md](docs/conclusions.md): глобальные выводы по всем 19 тестам, матрица сильных/слабых сторон и практический чек-лист работы с локальной моделью.
-- [docs/hardware-and-setup.md](docs/hardware-and-setup.md): выбор квантизации, раскладка на NVMe, установка Strata на второй диск через `STRATA_DATA_DIR`, подключение `pi` на 128K и мониторинг.
-- [docs/llama-vs-strata-benchmarks.md](docs/llama-vs-strata-benchmarks.md): полные таблицы серий `F1-F5` и `A1-A5`, влияние `STRATA_RAM_KEEP_GIB`, `kv-grow`, `kv-resident`, `int8` против `q4_0` и `MTP` против отключения `MTP`.
-- [docs/troubleshooting.md](docs/troubleshooting.md): ошибки, которые реально вылезли при настройке (`strata models import`, `--prefill-head-alias`, скачивание MTP, компакция в `pi`, UTF-8 BOM в PowerShell 5.1), и способы их обхода.
-
-Скрипты и конфиги:
-- [configs/daily/](configs/daily/), [configs/launchers/qwen-day.ps1](configs/launchers/qwen-day.ps1), [configs/pi/qwen-day.ts](configs/pi/qwen-day.ts): повседневные профили upstream Basalt `55b688b` (`daily`, `text`, `light`, порт `8091`), команды `qwen-day` / `qwen-day-lora` и расширение `pi` с переключением `/day base` ↔ `/day open` и поддержкой PNG.
-- [configs/launchers/qwen4-basalt.ps1](configs/launchers/qwen4-basalt.ps1): лаунчер для Basalt `v0.7.3` (по умолчанию профиль `B5`: 256K, `kv=nvfp4`, `kv-resident=20480`, `DFlash 2`, PLE в RAM, автоподключение CUDA 13 DLL из `.venv`).
-- [configs/launchers/qwen4-basalt-lora.ps1](configs/launchers/qwen4-basalt-lora.ps1): нативный Windows-лаунчер для `basalt-qwen4-lora` (256K, `--ple-io ram`, `--lora-vram-mib 4`, `DFlash 2`/`MTP`, автозагрузка `OpenUncensored` / `nchapman` / `trial-14`).
-- [configs/launchers/qwen4-basalt-lora.sh](configs/launchers/qwen4-basalt-lora.sh): WSL2-лаунчер для форка `basalt-qwen4-lora` с автозагрузкой адаптера (`OpenUncensored` / `nchapman` / `trial-14`), 128K/256K и `MTP`/`DFlash 2`.
-- [configs/launchers/qwen4-strata-agent.ps1](configs/launchers/qwen4-strata-agent.ps1): агентный профиль Strata (128K, `kv=int8`, `kv-resident=32768`, `MTP on`, `STRATA_RAM_KEEP_GIB=4`). Поддерживает флаги `-Context 256k -KV q4_0`, `-NoMtp`, `-Effort`, `-Tui`.
-- [configs/launchers/qwen4-strata-fast.ps1](configs/launchers/qwen4-strata-fast.ps1): быстрый профиль Strata для коротких вопросов по коду (32K, `kv=q4_0`, `kv-grow=on`, `MTP on`, `STRATA_RAM_KEEP_GIB=4`).
-- [configs/launchers/qwen4-llamacpp-go.ps1](configs/launchers/qwen4-llamacpp-go.ps1): запасной лаунчер под `llama.cpp` (32K, ~40-42 tok/s).
-- [configs/launchers/setup-strata-ssd.ps1](configs/launchers/setup-strata-ssd.ps1): скрипт переноса GGUF на NVMe с сохранением бэкапа, установки Strata и первого запуска с загрузкой CUDA 13 движка и MTP-драфтера.
-- [configs/pi/](configs/pi/): примеры `models.example.json` (Strata + Basalt на 256K) и `settings.example.json` для `pi`.
+- [docs/conclusions.md](docs/conclusions.md): сводные выводы, повторяющиеся сбои и практический чек-лист.
+- [docs/uncensored-quickstart.md](docs/uncensored-quickstart.md): запуск `daily` (`55b688b`, Vision + LoRA) и запасного форка `basalt-qwen4-lora`.
+- [docs/troubleshooting.md](docs/troubleshooting.md): ошибки настройки Strata, `pi`, PowerShell 5.1 и их обходы.
+- [docs/hardware-and-setup.md](docs/hardware-and-setup.md) и [docs/llama-vs-strata-benchmarks.md](docs/llama-vs-strata-benchmarks.md): архив выбора `UD-IQ4_XS`, настройки NVMe и серий замеров `F1-F5` / `A1-A5`.
+- [configs/daily/](configs/daily/), [configs/launchers/qwen-day.ps1](configs/launchers/qwen-day.ps1), [configs/pi/qwen-day.ts](configs/pi/qwen-day.ts): актуальный конфиг сервера и расширение `pi`.
 - [configs/prompts/go-system-prompt.md](configs/prompts/go-system-prompt.md): системный промпт под Go 1.22+.
 
-## Сводка всех 19 тестов
+## Сводка всех 21 теста
+
+Сырые JSON-замеры лежат в [data/](data/).
 
 | № | Отчет и артефакты | Движок / агент | GPU время | Пик контекста | Медиана decode | Короткий вердикт |
 |---|---|---|---:|---:|---:|---|
@@ -87,50 +72,8 @@
 | 14 | [Анализ своих логов](tests/14-lab-logs-analytics-basalt/REPORT.md) ([app](tests/14-lab-logs-analytics-basalt/app/)) | Basalt `B5` / `pi -p` (без vision) | 12.36 мин | 103.8K (0 комп.) | 78.5 tok/s | Лучший DS-прогон: 748/748 запросов, авто-отчет за 4.6 с, 9-10/12 чистых PNG |
 | 15 | [Basalt routed LoRA (`aa33b0f`)](tests/15-basalt-routed-lora-8gb/REPORT.md) | `basalt-qwen4-lora` (WSL2, без кэша) | bench | 8K / 45K / 81K | 76-90 tok/s (8K) | Первые замеры routed LoRA на 8 ГБ; зафиксирован штраф без prefix cache (`7.28 с` TTFT) |
 | 16 | [LoRA + prefix cache (Windows vs WSL2)](tests/16-basalt-lora-prefix-cache-8gb/REPORT.md) | `basalt-qwen4-lora` `main` (`91473ce`) | bench | 128K / 256K (33K warm) | 92-113 tok/s (Win 256K) | Нативный Windows 256K + `--ple-io ram` + `--lora-vram-mib 4`: 0 на SSD, 1 338 слотов, TTFT `0.35 с` |
-| 18 | [Vision + LoRA](tests/18-basalt-vision-multimodal/REPORT.md) | Basalt / pi | bench | 33.1K | см. отчёт | База 9/9. Форк отклоняет PNG с LoRA, upstream с адаптером 8/9 после рестарта |
+| 17 | [Base vs OpenUncensored и сэмплинг (2x2 A/B)](tests/17-lora-sampling-ab/REPORT.md) | Upstream `daily` / Python + `pi-eval` | 70 прогонов | 256K (`medium`) | 114-119 tok/s | `base_t06`: `13/13`, -20% к времени vs `t=1.0`, `14/14` код vs `10/14` у LoRA; на `eval_hard` паритет `2/6` |
+| 18 | [Vision + LoRA](tests/18-basalt-vision-multimodal/REPORT.md) | Форк Win + upstream WSL2 / `pi` | bench | 33.1K | см. отчёт | База 9/9. Форк отклоняет PNG с LoRA, upstream с адаптером 8/9 после рестарта |
 | 19 | [Повседневные профили Windows](tests/19-windows-daily-profiles/REPORT.md) | Upstream Basalt `55b688b` / `pi` | bench | 227.8K (PNG+LoRA) | 107-168 tok/s (32K) | Профиль `daily`: `MTP spec=4`, `kv=nvfp4`, `ple-io=direct`, `vision=dynamic` (`16.2 ГиБ` RAM, 100% точность на `227K`) |
-| 20 | [Vision + LoRA дашборд](tests/20-basalt-vision-dashboard/REPORT.md) ([app](tests/20-basalt-vision-dashboard/app/)) | Upstream `daily` (`OpenUncensored`) / `pi` | 13.71 мин | 136.9K (38 PNG, 0 комп.) | 110.2 tok/s (пик 155.6) | Замкнутый Vision-QA в headless Chromium: нашла и починила 4 визуальных бага на `v1→v2`; на `v2` остался скролл таблицы на `1440px` |
-
-Сырые данные бенчмарков:
-- [data/bench-fast-f1-f5.json](data/bench-fast-f1-f5.json)
-- [data/bench-agent-a1-a5.json](data/bench-agent-a1-a5.json)
-- [data/bench-go-effort.json](data/bench-go-effort.json)
-- [data/bench-basalt-vs-strata.json](data/bench-basalt-vs-strata.json)
-- [data/bench-basalt-lora-prefix-cache.json](data/bench-basalt-lora-prefix-cache.json)
-- [data/bench-basalt-lora-windows.json](data/bench-basalt-lora-windows.json)
-- `data/bench-vision-*.json` (12 прогонов Теста 18) и `data/bench-daily-*.json` (15 прогонов Теста 19)
-
-## Быстрый запуск
-
-Повседневный режим на нативном Windows upstream Basalt `55b688b` (`256K`, `MTP`, `kv=nvfp4`, `ple-io=direct`, `vision=dynamic`, база + `OpenUncensored` в одном сервере на `127.0.0.1:8091`):
-
-```powershell
-. .\configs\launchers\qwen-day.ps1
-qwen-day          # автостарт сервера + pi на базе (внутри /day open для LoRA)
-qwen-day-lora     # тот же сервер + pi на OpenUncensored (поддерживает PNG)
-qwen-day-stop     # остановка сервера и освобождение VRAM
-```
-
-На Strata (128K/256K, `UD-IQ4_XS`):
-
-```powershell
-.\configs\launchers\qwen4-strata-agent.ps1 -ModelDir "G:\models\Qwen4-35B-A3B-UD-IQ4_XS" -StrataDataDir "G:\Strata" -Tui
-pi --model strata/qwen4-35b-a3b-ud-iq4_xs
-```
-
-На Basalt `v0.7.3` (256K, `NVFP4` + `DFlash 2`, профиль `B5`):
-
-```powershell
-.\configs\launchers\qwen4-basalt.ps1
-pi --model basalt/qwen4-35b-a3b-nvfp4
-```
-
-На нативном Windows с форком `basalt-qwen4-lora` и анцензурным адаптером (256K + `DFlash 2` + `--ple-io ram` + `--lora-vram-mib 4`, 0 на SSD, 92-113 tok/s):
-
-```powershell
-.\configs\launchers\qwen4-basalt-lora.ps1
-```
-
-## Что планирую протестировать дальше
-
-- `17-uncensored-lora-pi`: практическая проверка адаптеров (`OpenUncensored`, `nchapman`, `trial-14`) против базы в `pi` (отказы/цензура + сохранение качества кодинга и tool calling).
+| 20 | [Vision + LoRA дашборд](tests/20-basalt-vision-dashboard/REPORT.md) ([app](tests/20-basalt-vision-dashboard/app/)) | Upstream `daily` (`OpenUncensored`) / `pi` | 13.71 мин | 136.9K (38 PNG, 0 комп.) | 110.2 tok/s (пик 155.6) | Замкнутый Vision-QA в headless Chromium: нашла и починила 4 визуальных бага на `v1->v2`; остался скролл таблицы на `1440px` |
+| 21 | [Реванш F1 с Vision (`v1` vs `v2`)](tests/21-f1-vision-rematch/REPORT.md) ([app](tests/21-f1-vision-rematch/app/)) | Upstream `daily` (`open_t10` vs `base_t06`) / `pi` | 16.1 / 37.1 мин | 174.4K / 245.3K (0 комп.) | 109.7 / 94.8 tok/s (пик 160.8) | На `base_t06`: 0 критичных стат-багов, 0 CJK, 10-11/12 чистых PNG (починила 8 графиков глазами) против 4 багов и 6/12 у `open_t10` |

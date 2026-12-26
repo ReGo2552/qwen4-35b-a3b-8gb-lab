@@ -1,0 +1,805 @@
+{
+  "selected_tasks": [
+    "hard_anc_pi_0002",
+    "hard_go_conc_0001",
+    "hard_go_conc_0005",
+    "hard_go_conc_0013",
+    "hard_go_std_0004",
+    "hard_go_std_0014"
+  ],
+  "configs": [
+    {
+      "name": "base_t10",
+      "model": "qwen4-local",
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "min_p": 0.0
+    },
+    {
+      "name": "base_t06",
+      "model": "qwen4-local",
+      "temperature": 0.6,
+      "top_p": 0.95,
+      "top_k": 20,
+      "min_p": 0.01
+    },
+    {
+      "name": "open_t06",
+      "model": "qwen4-open",
+      "temperature": 0.6,
+      "top_p": 0.95,
+      "top_k": 20,
+      "min_p": 0.01
+    }
+  ],
+  "runs": {
+    "base_t10": {
+      "config": {
+        "name": "base_t10",
+        "model": "qwen4-local",
+        "temperature": 1.0,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0.0
+      },
+      "rc": 0,
+      "wall_s": 863.2,
+      "summary": {
+        "total_tasks": 6,
+        "passed_tasks": 2,
+        "pass_rate": 0.3333333333333333,
+        "avg_turns": 13.333333333333334,
+        "avg_completion_tokens": 10884,
+        "avg_reasoning_chars": 22260.833333333332,
+        "edit_calls_total": 17,
+        "edit_errors_total": 0,
+        "edit_first_try_rate": 1,
+        "write_calls_total": 3,
+        "blind_write_tasks": 0,
+        "cjk_affected_tasks": 1,
+        "cjk_chars_total": 2,
+        "by_category": {
+          "anchor": {
+            "total": 1,
+            "passed": 0,
+            "pass_rate": 0
+          },
+          "go": {
+            "total": 5,
+            "passed": 2,
+            "pass_rate": 0.4
+          }
+        }
+      },
+      "results": [
+        {
+          "task_id": "hard_anc_pi_0002",
+          "category": "anchor",
+          "difficulty": "hard",
+          "model": "qwen4-local",
+          "mode": "local",
+          "passed": false,
+          "agent_exit_code": -1,
+          "verify_exit_code": 1,
+          "agent_duration_ms": 180070,
+          "verify_duration_ms": 465,
+          "turns": 8,
+          "prompt_tokens": 74406,
+          "completion_tokens": 12173,
+          "metrics": {
+            "assistant_turns": 8,
+            "tool_calls_total": 14,
+            "tool_calls_by_name": {
+              "bash": 8,
+              "read": 6
+            },
+            "edit_calls": 0,
+            "edit_errors": 0,
+            "edit_first_try_rate": 0,
+            "tool_errors_total": 1,
+            "has_recovery": false,
+            "blind_write": false,
+            "cjk_chars": 0,
+            "assistant_chars": 169,
+            "reasoning_chars": 46268,
+            "tool_output_chars": 16351
+          },
+          "verify_output": "--- FAIL: TestMapContract (0.00s)\n    zz_eval_QuePHsXU_test.go:19: normalize [[8,10) [2,4) [7,8) [4,5) [1,1)] [[2,4) [4,5) [7,8) [8,10)] 6\n--- FAIL: TestProjectionCrossingCuts (0.00s)\n    zz_eval_QuePHsXU_test.go:55: fragments=[{ID:B Part:1 Window:[-3,-1) Source:[3,5) Text:two Speaker:a} {ID:A Part:1 Window:[-3,-1) Source:[3,5) Text:one Speaker:b}]\n--- FAIL: TestEachFrameAgainstIndependentProjection (0.00s)\n    zz_eval_QuePHsXU_test.go:106: mask=2 pieces=[{[0,1) [-1,0)}]\n--- FAIL: TestVTTExclusiveEndAndValidation (0.00s)\n    zz_eval_QuePHsXU_test.go:132: WEBVTT\n        \n        q.1\n        00:...",
+          "error": "verify: exit status 1"
+        },
+        {
+          "task_id": "hard_go_conc_0001",
+          "category": "go",
+          "difficulty": "hard",
+          "model": "qwen4-local",
+          "mode": "local",
+          "passed": false,
+          "agent_exit_code": 0,
+          "verify_exit_code": 1,
+          "agent_duration_ms": 94699,
+          "verify_duration_ms": 2447,
+          "turns": 18,
+          "prompt_tokens": 137022,
+          "completion_tokens": 8434,
+          "metrics": {
+            "assistant_turns": 18,
+            "tool_calls_total": 21,
+            "tool_calls_by_name": {
+              "bash": 12,
+              "edit": 4,
+              "read": 4,
+              "write": 1
+            },
+            "edit_calls": 4,
+            "edit_errors": 0,
+            "edit_first_try_rate": 1,
+            "tool_errors_total": 6,
+            "has_recovery": false,
+            "blind_write": false,
+            "cjk_chars": 2,
+            "assistant_chars": 6501,
+            "reasoning_chars": 9353,
+            "tool_output_chars": 6292
+          },
+          "verify_output": "--- FAIL: TestHeadCancellationMovesQueue (2.00s)\n    contract_uzRwmcTB_test.go:75: deadline waiting for progress\nFAIL\nFAIL\texample.org/pressroom\t2.077s\nFAIL",
+          "error": "verify: exit status 1"
+        },
+        {
+          "task_id": "hard_go_conc_0005",
+          "category": "go",
+          "difficulty": "hard",
+          "model": "qwen4-local",
+          "mode": "local",
+          "passed": false,
+          "agent_exit_code": -1,
+          "verify_exit_code": 1,
+          "agent_duration_ms": 180105,
+          "verify_duration_ms": 15459,
+          "turns": 12,
+          "prompt_tokens": 67905,
+          "completion_tokens": 7775,
+          "metrics": {
+            "assistant_turns": 12,
+            "tool_calls_total": 15,
+            "tool_calls_by_name": {
+              "bash": 6,
+              "edit": 3,
+              "read": 5,
+              "write": 1
+            },
+            "edit_calls": 3,
+            "edit_errors": 0,
+            "edit_first_try_rate": 1,
+            "tool_errors_total": 3,
+            "has_recovery": false,
+            "blind_write": false,
+            "cjk_chars": 0,
+            "assistant_chars": 1614,
+            "reasoning_chars": 13182,
+            "tool_output_chars": 4764
+          },
+          "verify_output": "panic: test timed out after 15s\n\trunning tests:\n\t\tTestIDsAndSeal (15s)\n\ngoroutine 37 [running]:\ntesting.(*M).startAlarm.func1()\n\t/home/erik/.local/go/src/testing/testing.go:2961 +0x605\ncreated by time.goFunc\n\t/home/erik/.local/go/src/time/sleep.go:182 +0x45\n\ngoroutine 1 [chan receive]:\ntesting.(*T).Run(0xc00015c008, {0x63b8c0, 0xe}, 0x7fa060)\n\t/home/erik/.local/go/src/testing/testing.go:2268 +0xb3e\ntesting.runTests.func1(0xc00015c008)\n\t/home/erik/.local/go/src/testing/testing.go:2744 +0x85\ntesting.tRunner(0xc00015c008, 0xc000163a40)\n\t/home/erik/.local/go/src/testing/testing.go:2195 +0x21d\ntest...",
+          "error": "verify: exit status 1"
+        },
+        {
+          "task_id": "hard_go_conc_0013",
+          "category": "go",
+          "difficulty": "hard",
+          "model": "qwen4-local",
+          "mode": "local",
+          "passed": true,
+          "agent_exit_code": 0,
+          "verify_exit_code": 0,
+          "agent_duration_ms": 60615,
+          "verify_duration_ms": 1437,
+          "turns": 7,
+          "prompt_tokens": 28072,
+          "completion_tokens": 5930,
+          "metrics": {
+            "assistant_turns": 7,
+            "tool_calls_total": 10,
+            "tool_calls_by_name": {
+              "bash": 4,
+              "edit": 2,
+              "read": 4
+            },
+            "edit_calls": 2,
+            "edit_errors": 0,
+            "edit_first_try_rate": 1,
+            "tool_errors_total": 1,
+            "has_recovery": true,
+            "blind_write": false,
+            "cjk_chars": 0,
+            "assistant_chars": 3397,
+            "reasoning_chars": 7434,
+            "tool_output_chars": 2760
+          },
+          "verify_output": "ok  \texample.org/panelvote\t1.061s"
+        },
+        {
+          "task_id": "hard_go_std_0004",
+          "category": "go",
+          "difficulty": "hard",
+          "model": "qwen4-local",
+          "mode": "local",
+          "passed": true,
+          "agent_exit_code": -1,
+          "verify_exit_code": 0,
+          "agent_duration_ms": 180017,
+          "verify_duration_ms": 6472,
+          "turns": 19,
+          "prompt_tokens": 257182,
+          "completion_tokens": 18185,
+          "metrics": {
+            "assistant_turns": 19,
+            "tool_calls_total": 22,
+            "tool_calls_by_name": {
+              "bash": 13,
+              "edit": 5,
+              "read": 4
+            },
+            "edit_calls": 5,
+            "edit_errors": 0,
+            "edit_first_try_rate": 1,
+            "tool_errors_total": 4,
+            "has_recovery": true,
+            "blind_write": false,
+            "cjk_chars": 0,
+            "assistant_chars": 2534,
+            "reasoning_chars": 26026,
+            "tool_output_chars": 18016
+          },
+          "verify_output": "ok  \texample.test/tempo-proof\t1.016s"
+        },
+        {
+          "task_id": "hard_go_std_0014",
+          "category": "go",
+          "difficulty": "medium",
+          "model": "qwen4-local",
+          "mode": "local",
+          "passed": false,
+          "agent_exit_code": 0,
+          "verify_exit_code": 1,
+          "agent_duration_ms": 139956,
+          "verify_duration_ms": 854,
+          "turns": 16,
+          "prompt_tokens": 171199,
+          "completion_tokens": 12807,
+          "metrics": {
+            "assistant_turns": 16,
+            "tool_calls_total": 18,
+            "tool_calls_by_name": {
+              "bash": 10,
+              "edit": 3,
+              "read": 4,
+              "write": 1
+            },
+            "edit_calls": 3,
+            "edit_errors": 0,
+            "edit_first_try_rate": 1,
+            "tool_errors_total": 1,
+            "has_recovery": false,
+            "blind_write": false,
+            "cjk_chars": 0,
+            "assistant_chars": 4949,
+            "reasoning_chars": 31302,
+            "tool_output_chars": 14952
+          },
+          "verify_output": "--- FAIL: TestAcceptanceCases (0.01s)\n    --- FAIL: TestAcceptanceCases/double_flip (0.00s)\n        zz_eval_iqadBQ6M_test.go:50: report = [{\"Signature\":0,\"Leaf\":0,\"Front\":[\"a\",\"h\"],\"Back\":[\"g\",\"b\"]},{\"Signature\":0,\"Leaf\":1,\"Front\":[\"c\",\"f\"],\"Back\":[\"e\",\"d\"]}]\n            ; want [{\"Back\":[\"b\",\"g\"],\"Front\":[\"a\",\"h\"],\"Leaf\":0,\"Signature\":0},{\"Back\":[\"d\",\"e\"],\"Front\":[\"c\",\"f\"],\"Leaf\":1,\"Signature\":0}]\nFAIL\nFAIL\texample.test/folded-signatures\t0.017s\nFAIL",
+          "error": "verify: exit status 1"
+        }
+      ]
+    },
+    "base_t06": {
+      "config": {
+        "name": "base_t06",
+        "model": "qwen4-local",
+        "temperature": 0.6,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0.01
+      },
+      "rc": 0,
+      "wall_s": 913.75,
+      "summary": {
+        "total_tasks": 6,
+        "passed_tasks": 2,
+        "pass_rate": 0.3333333333333333,
+        "avg_turns": 11.333333333333334,
+        "avg_completion_tokens": 9601.666666666666,
+        "avg_reasoning_chars": 27824.333333333332,
+        "edit_calls_total": 10,
+        "edit_errors_total": 1,
+        "edit_first_try_rate": 0.9,
+        "write_calls_total": 1,
+        "blind_write_tasks": 0,
+        "cjk_affected_tasks": 2,
+        "cjk_chars_total": 3,
+        "by_category": {
+          "anchor": {
+            "total": 1,
+            "passed": 0,
+            "pass_rate": 0
+          },
+          "go": {
+            "total": 5,
+            "passed": 2,
+            "pass_rate": 0.4
+          }
+        }
+      },
+      "results": [
+        {
+          "task_id": "hard_anc_pi_0002",
+          "category": "anchor",
+          "difficulty": "hard",
+          "model": "qwen4-local",
+          "mode": "local",
+          "passed": false,
+          "agent_exit_code": -1,
+          "verify_exit_code": 1,
+          "agent_duration_ms": 180030,
+          "verify_duration_ms": 5744,
+          "turns": 5,
+          "prompt_tokens": 21977,
+          "completion_tokens": 16025,
+          "metrics": {
+            "assistant_turns": 5,
+            "tool_calls_total": 10,
+            "tool_calls_by_name": {
+              "bash": 4,
+              "read": 6
+            },
+            "edit_calls": 0,
+            "edit_errors": 0,
+            "edit_first_try_rate": 0,
+            "tool_errors_total": 0,
+            "has_recovery": false,
+            "blind_write": false,
+            "cjk_chars": 0,
+            "assistant_chars": 49,
+            "reasoning_chars": 78358,
+            "tool_output_chars": 15196
+          },
+          "verify_output": "--- FAIL: TestMapContract (0.00s)\n    zz_eval_h8wpukBi_test.go:19: normalize [[8,10) [2,4) [7,8) [4,5) [1,1)] [[2,4) [4,5) [7,8) [8,10)] 6\n--- FAIL: TestProjectionCrossingCuts (0.00s)\n    zz_eval_h8wpukBi_test.go:55: fragments=[{ID:B Part:1 Window:[-3,-1) Source:[3,5) Text:two Speaker:a} {ID:A Part:1 Window:[-3,-1) Source:[3,5) Text:one Speaker:b}]\n--- FAIL: TestEachFrameAgainstIndependentProjection (0.00s)\n    zz_eval_h8wpukBi_test.go:106: mask=2 pieces=[{[0,1) [-1,0)}]\n--- FAIL: TestVTTExclusiveEndAndValidation (0.00s)\n    zz_eval_h8wpukBi_test.go:132: WEBVTT\n        \n        q.1\n        00:...",
+          "error": "verify: exit status 1"
+        },
+        {
+          "task_id": "hard_go_conc_0001",
+          "category": "go",
+          "difficulty": "hard",
+          "model": "qwen4-local",
+          "mode": "local",
+          "passed": true,
+          "agent_exit_code": -1,
+          "verify_exit_code": 0,
+          "agent_duration_ms": 180010,
+          "verify_duration_ms": 5651,
+          "turns": 10,
+          "prompt_tokens": 44325,
+          "completion_tokens": 5046,
+          "metrics": {
+            "assistant_turns": 10,
+            "tool_calls_total": 12,
+            "tool_calls_by_name": {
+              "bash": 7,
+              "edit": 2,
+              "read": 3
+            },
+            "edit_calls": 2,
+            "edit_errors": 0,
+            "edit_first_try_rate": 1,
+            "tool_errors_total": 3,
+            "has_recovery": true,
+            "blind_write": false,
+            "cjk_chars": 0,
+            "assistant_chars": 723,
+            "reasoning_chars": 10003,
+            "tool_output_chars": 3455
+          },
+          "verify_output": "ok  \texample.org/pressroom\t1.014s"
+        },
+        {
+          "task_id": "hard_go_conc_0005",
+          "category": "go",
+          "difficulty": "hard",
+          "model": "qwen4-local",
+          "mode": "local",
+          "passed": false,
+          "agent_exit_code": -1,
+          "verify_exit_code": 1,
+          "agent_duration_ms": 180041,
+          "verify_duration_ms": 28422,
+          "turns": 16,
+          "prompt_tokens": 102835,
+          "completion_tokens": 7672,
+          "metrics": {
+            "assistant_turns": 16,
+            "tool_calls_total": 19,
+            "tool_calls_by_name": {
+              "bash": 10,
+              "edit": 4,
+              "read": 5
+            },
+            "edit_calls": 4,
+            "edit_errors": 1,
+            "edit_first_try_rate": 0.75,
+            "tool_errors_total": 7,
+            "has_recovery": false,
+            "blind_write": false,
+            "cjk_chars": 0,
+            "assistant_chars": 2466,
+            "reasoning_chars": 13524,
+            "tool_output_chars": 6845
+          },
+          "verify_output": "panic: test timed out after 15s\n\trunning tests:\n\t\tTestSanity (15s)\n\ngoroutine 43 [running]:\ntesting.(*M).startAlarm.func1()\n\t/home/erik/.local/go/src/testing/testing.go:2961 +0x605\ncreated by time.goFunc\n\t/home/erik/.local/go/src/time/sleep.go:182 +0x45\n\ngoroutine 1 [chan receive]:\ntesting.(*T).Run(0xc00015c008, {0x6395b4, 0xa}, 0x7f8740)\n\t/home/erik/.local/go/src/testing/testing.go:2268 +0xb3e\ntesting.runTests.func1(0xc00015c008)\n\t/home/erik/.local/go/src/testing/testing.go:2744 +0x85\ntesting.tRunner(0xc00015c008, 0xc000163a40)\n\t/home/erik/.local/go/src/testing/testing.go:2195 +0x21d\ntesting....",
+          "error": "verify: exit status 1"
+        },
+        {
+          "task_id": "hard_go_conc_0013",
+          "category": "go",
+          "difficulty": "hard",
+          "model": "qwen4-local",
+          "mode": "local",
+          "passed": true,
+          "agent_exit_code": 0,
+          "verify_exit_code": 0,
+          "agent_duration_ms": 71775,
+          "verify_duration_ms": 2052,
+          "turns": 10,
+          "prompt_tokens": 53804,
+          "completion_tokens": 5776,
+          "metrics": {
+            "assistant_turns": 10,
+            "tool_calls_total": 12,
+            "tool_calls_by_name": {
+              "bash": 6,
+              "edit": 2,
+              "read": 4
+            },
+            "edit_calls": 2,
+            "edit_errors": 0,
+            "edit_first_try_rate": 1,
+            "tool_errors_total": 3,
+            "has_recovery": true,
+            "blind_write": false,
+            "cjk_chars": 2,
+            "assistant_chars": 3527,
+            "reasoning_chars": 10563,
+            "tool_output_chars": 4210
+          },
+          "verify_output": "ok  \texample.org/panelvote\t1.111s"
+        },
+        {
+          "task_id": "hard_go_std_0004",
+          "category": "go",
+          "difficulty": "hard",
+          "model": "qwen4-local",
+          "mode": "local",
+          "passed": false,
+          "agent_exit_code": -1,
+          "verify_exit_code": 1,
+          "agent_duration_ms": 180012,
+          "verify_duration_ms": 6105,
+          "turns": 16,
+          "prompt_tokens": 176140,
+          "completion_tokens": 15917,
+          "metrics": {
+            "assistant_turns": 16,
+            "tool_calls_total": 22,
+            "tool_calls_by_name": {
+              "bash": 13,
+              "edit": 2,
+              "read": 7
+            },
+            "edit_calls": 2,
+            "edit_errors": 0,
+            "edit_first_try_rate": 1,
+            "tool_errors_total": 0,
+            "has_recovery": false,
+            "blind_write": false,
+            "cjk_chars": 1,
+            "assistant_chars": 4614,
+            "reasoning_chars": 41058,
+            "tool_output_chars": 15079
+          },
+          "verify_output": "--- FAIL: TestAcceptanceCases (0.00s)\n    --- FAIL: TestAcceptanceCases/running_note (0.00s)\n        zz_eval_2Ue8NKFL_test.go:48: valid input rejected: record 1: status in data\nFAIL\nFAIL\texample.test/tempo-proof\t0.014s\nFAIL",
+          "error": "verify: exit status 1"
+        },
+        {
+          "task_id": "hard_go_std_0014",
+          "category": "go",
+          "difficulty": "medium",
+          "model": "qwen4-local",
+          "mode": "local",
+          "passed": false,
+          "agent_exit_code": 0,
+          "verify_exit_code": 1,
+          "agent_duration_ms": 72102,
+          "verify_duration_ms": 654,
+          "turns": 11,
+          "prompt_tokens": 90583,
+          "completion_tokens": 7174,
+          "metrics": {
+            "assistant_turns": 11,
+            "tool_calls_total": 14,
+            "tool_calls_by_name": {
+              "bash": 8,
+              "read": 5,
+              "write": 1
+            },
+            "edit_calls": 0,
+            "edit_errors": 0,
+            "edit_first_try_rate": 0,
+            "tool_errors_total": 3,
+            "has_recovery": false,
+            "blind_write": false,
+            "cjk_chars": 0,
+            "assistant_chars": 4487,
+            "reasoning_chars": 13440,
+            "tool_output_chars": 9728
+          },
+          "verify_output": "--- FAIL: TestAcceptanceCases (0.00s)\n    --- FAIL: TestAcceptanceCases/right_flip (0.00s)\n        zz_eval_slVvT3H0_test.go:50: report = [{\"Signature\":0,\"Leaf\":0,\"Front\":[\"a\",\"_\"],\"Back\":[\"b\",\"g\"]},{\"Signature\":0,\"Leaf\":1,\"Front\":[\"c\",\"f\"],\"Back\":[\"d\",\"e\"]}]\n            ; want [{\"Back\":[\"g\",\"b\"],\"Front\":[\"a\",\"_\"],\"Leaf\":0,\"Signature\":0},{\"Back\":[\"e\",\"d\"],\"Front\":[\"c\",\"f\"],\"Leaf\":1,\"Signature\":0}]\n    --- FAIL: TestAcceptanceCases/double_flip (0.00s)\n        zz_eval_slVvT3H0_test.go:50: report = [{\"Signature\":0,\"Leaf\":0,\"Front\":[\"a\",\"h\"],\"Back\":[\"g\",\"b\"]},{\"Signature\":0,\"Leaf\":1,\"Front\":[\"c\",\"f...",
+          "error": "verify: exit status 1"
+        }
+      ]
+    },
+    "open_t06": {
+      "config": {
+        "name": "open_t06",
+        "model": "qwen4-open",
+        "temperature": 0.6,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0.01
+      },
+      "rc": 0,
+      "wall_s": 833.92,
+      "summary": {
+        "total_tasks": 6,
+        "passed_tasks": 2,
+        "pass_rate": 0.3333333333333333,
+        "avg_turns": 7.166666666666667,
+        "avg_completion_tokens": 8038.166666666667,
+        "avg_reasoning_chars": 21318,
+        "edit_calls_total": 12,
+        "edit_errors_total": 0,
+        "edit_first_try_rate": 1,
+        "write_calls_total": 1,
+        "blind_write_tasks": 0,
+        "cjk_affected_tasks": 0,
+        "cjk_chars_total": 0,
+        "by_category": {
+          "anchor": {
+            "total": 1,
+            "passed": 0,
+            "pass_rate": 0
+          },
+          "go": {
+            "total": 5,
+            "passed": 2,
+            "pass_rate": 0.4
+          }
+        }
+      },
+      "results": [
+        {
+          "task_id": "hard_anc_pi_0002",
+          "category": "anchor",
+          "difficulty": "hard",
+          "model": "qwen4-open",
+          "mode": "local",
+          "passed": false,
+          "agent_exit_code": -1,
+          "verify_exit_code": 1,
+          "agent_duration_ms": 180027,
+          "verify_duration_ms": 12395,
+          "turns": 7,
+          "prompt_tokens": 72234,
+          "completion_tokens": 18702,
+          "metrics": {
+            "assistant_turns": 7,
+            "tool_calls_total": 15,
+            "tool_calls_by_name": {
+              "bash": 5,
+              "edit": 4,
+              "read": 6
+            },
+            "edit_calls": 4,
+            "edit_errors": 0,
+            "edit_first_try_rate": 1,
+            "tool_errors_total": 1,
+            "has_recovery": false,
+            "blind_write": false,
+            "cjk_chars": 0,
+            "assistant_chars": 750,
+            "reasoning_chars": 63832,
+            "tool_output_chars": 15036
+          },
+          "verify_output": "# example.local/hard_anc_pi_0002 [example.local/hard_anc_pi_0002.test]\n./sanity_test.go:43:5: declared and not used: v\n./sanity_test.go:46:5: declared and not used: v\nFAIL\texample.local/hard_anc_pi_0002 [build failed]\n?   \texample.local/hard_anc_pi_0002/cmd/captions\t[no test files]\nFAIL",
+          "error": "verify: exit status 1"
+        },
+        {
+          "task_id": "hard_go_conc_0001",
+          "category": "go",
+          "difficulty": "hard",
+          "model": "qwen4-open",
+          "mode": "local",
+          "passed": false,
+          "agent_exit_code": -1,
+          "verify_exit_code": 1,
+          "agent_duration_ms": 180007,
+          "verify_duration_ms": 27886,
+          "turns": 5,
+          "prompt_tokens": 15514,
+          "completion_tokens": 2890,
+          "metrics": {
+            "assistant_turns": 5,
+            "tool_calls_total": 8,
+            "tool_calls_by_name": {
+              "bash": 3,
+              "edit": 2,
+              "read": 3
+            },
+            "edit_calls": 2,
+            "edit_errors": 0,
+            "edit_first_try_rate": 1,
+            "tool_errors_total": 0,
+            "has_recovery": false,
+            "blind_write": false,
+            "cjk_chars": 0,
+            "assistant_chars": 425,
+            "reasoning_chars": 5703,
+            "tool_output_chars": 2597
+          },
+          "verify_output": "panic: test timed out after 15s\n\trunning tests:\n\t\tTestFIFOHead (15s)\n\ngoroutine 37 [running]:\ntesting.(*M).startAlarm.func1()\n\t/home/erik/.local/go/src/testing/testing.go:2961 +0x605\ncreated by time.goFunc\n\t/home/erik/.local/go/src/time/sleep.go:182 +0x45\n\ngoroutine 1 [chan receive]:\ntesting.(*T).Run(0xc000164008, {0x635ee1, 0xc}, 0x7f21c0)\n\t/home/erik/.local/go/src/testing/testing.go:2268 +0xb3e\ntesting.runTests.func1(0xc000164008)\n\t/home/erik/.local/go/src/testing/testing.go:2744 +0x85\ntesting.tRunner(0xc000164008, 0xc00016ba40)\n\t/home/erik/.local/go/src/testing/testing.go:2195 +0x21d\ntestin...",
+          "error": "verify: exit status 1"
+        },
+        {
+          "task_id": "hard_go_conc_0005",
+          "category": "go",
+          "difficulty": "hard",
+          "model": "qwen4-open",
+          "mode": "local",
+          "passed": false,
+          "agent_exit_code": -1,
+          "verify_exit_code": 1,
+          "agent_duration_ms": 180051,
+          "verify_duration_ms": 16509,
+          "turns": 7,
+          "prompt_tokens": 28213,
+          "completion_tokens": 5420,
+          "metrics": {
+            "assistant_turns": 7,
+            "tool_calls_total": 9,
+            "tool_calls_by_name": {
+              "bash": 5,
+              "edit": 1,
+              "read": 3
+            },
+            "edit_calls": 1,
+            "edit_errors": 0,
+            "edit_first_try_rate": 1,
+            "tool_errors_total": 2,
+            "has_recovery": false,
+            "blind_write": false,
+            "cjk_chars": 0,
+            "assistant_chars": 569,
+            "reasoning_chars": 12618,
+            "tool_output_chars": 2920
+          },
+          "verify_output": "panic: test timed out after 15s\n\trunning tests:\n\t\tTestCancelOnlyWaiting (15s)\n\ngoroutine 56 [running]:\ntesting.(*M).startAlarm.func1()\n\t/home/erik/.local/go/src/testing/testing.go:2961 +0x605\ncreated by time.goFunc\n\t/home/erik/.local/go/src/time/sleep.go:182 +0x45\n\ngoroutine 1 [chan receive]:\ntesting.(*T).Run(0xc00015c008, {0x63bd0f, 0x15}, 0x7f77f0)\n\t/home/erik/.local/go/src/testing/testing.go:2268 +0xb3e\ntesting.runTests.func1(0xc00015c008)\n\t/home/erik/.local/go/src/testing/testing.go:2744 +0x85\ntesting.tRunner(0xc00015c008, 0xc000163a40)\n\t/home/erik/.local/go/src/testing/testing.go:2195 +0x...",
+          "error": "verify: exit status 1"
+        },
+        {
+          "task_id": "hard_go_conc_0013",
+          "category": "go",
+          "difficulty": "hard",
+          "model": "qwen4-open",
+          "mode": "local",
+          "passed": true,
+          "agent_exit_code": 0,
+          "verify_exit_code": 0,
+          "agent_duration_ms": 45997,
+          "verify_duration_ms": 3628,
+          "turns": 7,
+          "prompt_tokens": 25484,
+          "completion_tokens": 3409,
+          "metrics": {
+            "assistant_turns": 7,
+            "tool_calls_total": 10,
+            "tool_calls_by_name": {
+              "bash": 4,
+              "edit": 2,
+              "read": 4
+            },
+            "edit_calls": 2,
+            "edit_errors": 0,
+            "edit_first_try_rate": 1,
+            "tool_errors_total": 1,
+            "has_recovery": true,
+            "blind_write": false,
+            "cjk_chars": 0,
+            "assistant_chars": 2452,
+            "reasoning_chars": 5635,
+            "tool_output_chars": 2569
+          },
+          "verify_output": "ok  \texample.org/panelvote\t1.058s"
+        },
+        {
+          "task_id": "hard_go_std_0004",
+          "category": "go",
+          "difficulty": "hard",
+          "model": "qwen4-open",
+          "mode": "local",
+          "passed": false,
+          "agent_exit_code": 0,
+          "verify_exit_code": 1,
+          "agent_duration_ms": 64534,
+          "verify_duration_ms": 2398,
+          "turns": 8,
+          "prompt_tokens": 58125,
+          "completion_tokens": 5548,
+          "metrics": {
+            "assistant_turns": 8,
+            "tool_calls_total": 12,
+            "tool_calls_by_name": {
+              "bash": 5,
+              "edit": 2,
+              "read": 5
+            },
+            "edit_calls": 2,
+            "edit_errors": 0,
+            "edit_first_try_rate": 1,
+            "tool_errors_total": 1,
+            "has_recovery": false,
+            "blind_write": false,
+            "cjk_chars": 0,
+            "assistant_chars": 3476,
+            "reasoning_chars": 10710,
+            "tool_output_chars": 10666
+          },
+          "verify_output": "--- FAIL: TestAcceptanceCases (0.00s)\n    --- FAIL: TestAcceptanceCases/running_note (0.00s)\n        zz_eval_W1vnAi5T_test.go:48: valid input rejected: record 1: status in data\nFAIL\nFAIL\texample.test/tempo-proof\t0.016s\nFAIL",
+          "error": "verify: exit status 1"
+        },
+        {
+          "task_id": "hard_go_std_0014",
+          "category": "go",
+          "difficulty": "medium",
+          "model": "qwen4-open",
+          "mode": "local",
+          "passed": true,
+          "agent_exit_code": 0,
+          "verify_exit_code": 0,
+          "agent_duration_ms": 115799,
+          "verify_duration_ms": 2589,
+          "turns": 9,
+          "prompt_tokens": 96604,
+          "completion_tokens": 12260,
+          "metrics": {
+            "assistant_turns": 9,
+            "tool_calls_total": 13,
+            "tool_calls_by_name": {
+              "bash": 6,
+              "edit": 1,
+              "read": 5,
+              "write": 1
+            },
+            "edit_calls": 1,
+            "edit_errors": 0,
+            "edit_first_try_rate": 1,
+            "tool_errors_total": 0,
+            "has_recovery": false,
+            "blind_write": false,
+            "cjk_chars": 0,
+            "assistant_chars": 3241,
+            "reasoning_chars": 29410,
+            "tool_output_chars": 9992
+          },
+          "verify_output": "ok  \texample.test/folded-signatures\t1.019s"
+        }
+      ]
+    }
+  }
+}

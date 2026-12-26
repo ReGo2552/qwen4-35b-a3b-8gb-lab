@@ -39,7 +39,7 @@ function qwen-day-stop {
 }
 
 function qwen-day-start {
-    param([ValidateSet('daily','text','light')][string]$Profile = 'daily')
+    param([ValidateSet('daily','text','light','lora')][string]$Profile = 'daily')
     $state = Get-QwenDayState
     if ($state -and $state.profile -ne $Profile) {
         throw "Profile $($state.profile) is already active. Close sessions, then run qwen-day-stop before changing profiles."
@@ -83,7 +83,14 @@ function qwen-day-start {
 function Invoke-QwenDayPi {
     param([string]$Model, [string[]]$PiArgs)
     $state = Get-QwenDayState
-    if ($state) { qwen-day-start -Profile $state.profile } else { qwen-day-start }
+    if ($Model -eq 'qwen4-open') {
+        if ($state -and $state.profile -ne 'lora') {
+            throw "Active profile '$($state.profile)' is base-only (no LoRA loaded). Run 'qwen-day-stop; qwen-day-lora' (or 'qwen-day-start lora') when you need OpenUncensored."
+        }
+        qwen-day-start -Profile 'lora'
+    } else {
+        if ($state) { qwen-day-start -Profile $state.profile } else { qwen-day-start -Profile 'daily' }
+    }
     $state = Get-QwenDayState
     $oldConfig = $env:QWEN_DAY_CONFIG
     $oldAdapter = $env:BASALT_LORA

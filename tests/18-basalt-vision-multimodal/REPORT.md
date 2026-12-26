@@ -54,12 +54,12 @@ TTFT измеряется на клиенте до первого непусто
 
 ## WSL2. Один пак, два движка
 
-Ubuntu 24.04, лимит 23 ГиБ. Форк 435e330 и [upstream 55b688b](https://github.com/jesdga95/basalt/commit/55b688be42847ea093d9b9391d045b1561162508), собранный из main для qwen4exp, CUDA 13.0.88, GCC 13.3. Общие настройки — MTP, spec 4, 128K, KV NVFP4, resident 20480, PLE direct, pool 4, prompt-cache 1, один слот. В upstream заданный spec 4 отобразился как requested-spec=4, verify-window=6. У форка резерв LoRA 4 МиБ. В его плане размещения осталось 2,3 ГиБ экспертов на SSD. В upstream на холодном ходе с адаптером сервер отметил 0,1–0,2% обращений к SSD. Сравнение относится к этим конфигурациям целиком.
+Ubuntu 24.04, лимит 23 ГиБ. Форк 435e330 и [upstream 55b688b](https://github.com/jesdga95/basalt/commit/55b688be42847ea093d9b9391d045b1561162508), собранный из main для qwen4exp, CUDA 13.0.88, GCC 13.3. Общие настройки: MTP, spec 4, 128K, KV NVFP4, resident 20480, PLE direct, pool 4, prompt-cache 1, один слот. В upstream заданный spec 4 отобразился как requested-spec=4, verify-window=6. У форка резерв LoRA 4 МиБ. В его плане размещения осталось 2,3 ГиБ экспертов на SSD. В upstream на холодном ходе с адаптером сервер отметил 0,1–0,2% обращений к SSD. Сравнение относится к этим конфигурациям целиком.
 
 | Движок и порядок | PNG | Медиана TTFT на PNG | TTFT на 32,5K и двух продолжениях, с | Decode по ходам, ток/с |
 |---|---:|---:|---|---|
 | [Форк, база](../../data/bench-vision-wslfork-base.json) | 9/9 | 3,330 с | 24,575 / 0,325 / 0,352 | 96,6 / 105,3 / 133,9 |
-| [Форк, OpenUncensored](../../data/bench-vision-wslfork-open.json) | только текст | — | 27,889 / 0,312 / 0,319 | 93,8 / 115,1 / 146,7 |
+| [Форк, OpenUncensored](../../data/bench-vision-wslfork-open.json) | только текст | - | 27,889 / 0,312 / 0,319 | 93,8 / 115,1 / 146,7 |
 | [Upstream, база](../../data/bench-vision-main-base.json) | 9/9 | 3,155 с | 21,293 / 0,326 / 0,322 | 101,8 / 115,6 / 127,0 |
 | [Upstream, адаптер после базы](../../data/bench-vision-main-open.json) | 9/9 | 2,535 с | 19,681 / 0,346 / 0,346 | 112,6 / 118,8 / 153,9 |
 | [Upstream, адаптер первым после рестарта](../../data/bench-vision-maincold-open.json) | 8/9 | 3,319 с | 23,750 / 0,367 / 0,331 | 104,8 / 111,9 / 117,3 |
