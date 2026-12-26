@@ -39,7 +39,7 @@ function qwen-day-stop {
 }
 
 function qwen-day-start {
-    param([ValidateSet('daily','text','light','lora')][string]$Profile = 'daily')
+    param([ValidateSet('daily','multi','text','light','lora')][string]$Profile = 'daily')
     $state = Get-QwenDayState
     if ($state -and $state.profile -ne $Profile) {
         throw "Profile $($state.profile) is already active. Close sessions, then run qwen-day-stop before changing profiles."

@@ -13,15 +13,16 @@
 ```powershell
 . .\configs\launchers\qwen-day.ps1
 
-qwen-day-start       # запуск сервера (daily: чистая база, 256K, Vision)
+qwen-day-start       # запуск сервера (daily: чистая база, 1 слот, 256K, Vision)
+qwen-day-start multi # запуск сервера для 2-4 параллельных агентов (4 слота, 256K, Vision)
 qwen-day-status      # проверка профиля, окна, Vision и списка моделей
-qwen-day             # запуск pi на чистой базе (автостарт daily)
+qwen-day             # запуск pi на чистой базе (подключается к активному профилю или стартует daily)
 qwen-day-start lora  # запуск сервера с OpenUncensored (база + qwen4-open)
 qwen-day-lora        # запуск pi на OpenUncensored (автостарт профиля lora)
 qwen-day-stop        # остановка сервера и освобождение VRAM/RAM
 ```
 
-Внутри профиля `lora` переключение между базой и адаптером выполняется в `pi` командой `/day open` или `/day base` без перезапуска сервера (`TTFT ~0,3 с`). Если уже активен базовый профиль (`daily`, `light` или `text`), перед запуском `qwen-day-lora` остановите сервер командой `qwen-day-stop`. Запасные базовые профили `qwen-day-start light` (`128K`, `prompt-cache=1`) и `qwen-day-start text` (`256K`, `vision=off`) также запускаются после `qwen-day-stop`.
+Внутри профиля `lora` переключение между базой и адаптером выполняется в `pi` командой `/day open` или `/day base` без перезапуска сервера (`TTFT ~0,3 с`). Профиль [configs/daily/multi.json](../configs/daily/multi.json) (`max-running=4, prompt-cache=8`, [Тест 22](../tests/22-multi-agent-8gb/REPORT.md)) позволяет подключать к одному серверу сразу несколько терминалов `pi` (`32-47 tok/s` на агента, суммарно до `136 tok/s`, без потери соло-скорости). Если уже активен базовый профиль (`daily`, `multi`, `light` или `text`), перед запуском `qwen-day-lora` остановите сервер командой `qwen-day-stop`. Запасные базовые профили `qwen-day-start light` (`128K`, `prompt-cache=1`) и `qwen-day-start text` (`256K`, `vision=off`) также запускаются после `qwen-day-stop`.
 
 ### Прямые HTTP-запросы (`127.0.0.1:8091`)
 

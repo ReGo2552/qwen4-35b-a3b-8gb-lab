@@ -1,0 +1,2136 @@
+{
+  "hardware": "RTX 5060 8 GB VRAM, Ryzen 5 5600, 48 GB DDR4, NVMe",
+  "engine": "upstream Basalt 55b688b (clean base qwen4-local, 256K, MTP spec=4, kv=nvfp4, kv-resident=20480, ple-io=direct, vision=dynamic, temp=0.6, min_p=0.01)",
+  "slot_sweep": [
+    1,
+    2,
+    3,
+    4,
+    6,
+    8
+  ],
+  "configs": {
+    "1": {
+      "slots": 1,
+      "prompt_cache": 8,
+      "load_s": 21.1,
+      "health": {
+        "status": "ok",
+        "max_context": 262144,
+        "model": "qwen4-local",
+        "images": true,
+        "api_key": false,
+        "loaded": true,
+        "loading": false,
+        "service": "basalt",
+        "percent": null,
+        "swap": null,
+        "total_slots": 1
+      },
+      "vram_idle": {
+        "used_mib": 7016,
+        "free_mib": 880,
+        "total_mib": 8151,
+        "temp_c": 31.9
+      },
+      "free_ram_gib_idle": 16.47,
+      "solo_short": {
+        "n_agents": 1,
+        "ok_count": 1,
+        "wall_s": 5.602,
+        "total_completion_tokens": 512,
+        "aggregate_tps": 91.4,
+        "per_agent_tps_min": 96.9,
+        "per_agent_tps_avg": 96.9,
+        "per_agent_tps_max": 96.9,
+        "per_agent_wall_avg": 5.6,
+        "per_agent_wall_max": 5.6,
+        "vram_after": {
+          "used_mib": 6997,
+          "free_mib": 899,
+          "total_mib": 8151,
+          "temp_c": 39.2
+        },
+        "free_ram_gib_after": 16.41,
+        "items": [
+          {
+            "ok": true,
+            "wall_s": 5.6,
+            "prompt_tokens": 88,
+            "cached_tokens": 0,
+            "completion_tokens": 512,
+            "reasoning_tokens": 144,
+            "prompt_ms": 337.2,
+            "predicted_ms": 5117.9,
+            "decode_tps": 96.9,
+            "finish_reason": "length"
+          }
+        ]
+      },
+      "short_bursts": {
+        "2": {
+          "n_agents": 2,
+          "ok_count": 2,
+          "wall_s": 10.231,
+          "total_completion_tokens": 1007,
+          "aggregate_tps": 98.43,
+          "per_agent_tps_min": 102.1,
+          "per_agent_tps_avg": 102.2,
+          "per_agent_tps_max": 102.3,
+          "per_agent_wall_avg": 8.43,
+          "per_agent_wall_max": 10.23,
+          "vram_after": {
+            "used_mib": 6986,
+            "free_mib": 910,
+            "total_mib": 8151,
+            "temp_c": 41.0
+          },
+          "free_ram_gib_after": 16.41,
+          "items": [
+            {
+              "ok": true,
+              "wall_s": 10.23,
+              "prompt_tokens": 88,
+              "cached_tokens": 84,
+              "completion_tokens": 495,
+              "reasoning_tokens": 144,
+              "prompt_ms": 39.9,
+              "predicted_ms": 4683.9,
+              "decode_tps": 102.3,
+              "finish_reason": "stop"
+            },
+            {
+              "ok": true,
+              "wall_s": 6.635,
+              "prompt_tokens": 83,
+              "cached_tokens": 0,
+              "completion_tokens": 512,
+              "reasoning_tokens": 144,
+              "prompt_ms": 320.4,
+              "predicted_ms": 4860.3,
+              "decode_tps": 102.1,
+              "finish_reason": "length"
+            }
+          ]
+        },
+        "4": {
+          "n_agents": 4,
+          "ok_count": 4,
+          "wall_s": 22.148,
+          "total_completion_tokens": 1981,
+          "aggregate_tps": 89.44,
+          "per_agent_tps_min": 100.4,
+          "per_agent_tps_avg": 101.25,
+          "per_agent_tps_max": 102.2,
+          "per_agent_wall_avg": 16.12,
+          "per_agent_wall_max": 22.15,
+          "vram_after": {
+            "used_mib": 7000,
+            "free_mib": 896,
+            "total_mib": 8151,
+            "temp_c": 43.4
+          },
+          "free_ram_gib_after": 16.34,
+          "items": [
+            {
+              "ok": true,
+              "wall_s": 14.136,
+              "prompt_tokens": 88,
+              "cached_tokens": 87,
+              "completion_tokens": 509,
+              "reasoning_tokens": 144,
+              "prompt_ms": 24.2,
+              "predicted_ms": 4823.2,
+              "decode_tps": 102.2,
+              "finish_reason": "stop"
+            },
+            {
+              "ok": true,
+              "wall_s": 22.147,
+              "prompt_tokens": 83,
+              "cached_tokens": 0,
+              "completion_tokens": 512,
+              "reasoning_tokens": 144,
+              "prompt_ms": 318.1,
+              "predicted_ms": 4938.4,
+              "decode_tps": 100.4,
+              "finish_reason": "length"
+            },
+            {
+              "ok": true,
+              "wall_s": 18.137,
+              "prompt_tokens": 85,
+              "cached_tokens": 0,
+              "completion_tokens": 512,
+              "reasoning_tokens": 144,
+              "prompt_ms": 305.2,
+              "predicted_ms": 4889.3,
+              "decode_tps": 101.4,
+              "finish_reason": "length"
+            },
+            {
+              "ok": true,
+              "wall_s": 10.075,
+              "prompt_tokens": 92,
+              "cached_tokens": 0,
+              "completion_tokens": 448,
+              "reasoning_tokens": 144,
+              "prompt_ms": 317.0,
+              "predicted_ms": 4278.2,
+              "decode_tps": 101.0,
+              "finish_reason": "stop"
+            }
+          ]
+        },
+        "8": {
+          "n_agents": 8,
+          "ok_count": 8,
+          "wall_s": 44.848,
+          "total_completion_tokens": 3960,
+          "aggregate_tps": 88.3,
+          "per_agent_tps_min": 95.7,
+          "per_agent_tps_avg": 101.0,
+          "per_agent_tps_max": 105.5,
+          "per_agent_wall_avg": 31.57,
+          "per_agent_wall_max": 44.84,
+          "vram_after": {
+            "used_mib": 7019,
+            "free_mib": 877,
+            "total_mib": 8151,
+            "temp_c": 48.0
+          },
+          "free_ram_gib_after": 16.3,
+          "items": [
+            {
+              "ok": true,
+              "wall_s": 21.593,
+              "prompt_tokens": 88,
+              "cached_tokens": 0,
+              "completion_tokens": 494,
+              "reasoning_tokens": 144,
+              "prompt_ms": 322.3,
+              "predicted_ms": 4993.3,
+              "decode_tps": 95.7,
+              "finish_reason": "stop"
+            },
+            {
+              "ok": true,
+              "wall_s": 17.328,
+              "prompt_tokens": 83,
+              "cached_tokens": 79,
+              "completion_tokens": 512,
+              "reasoning_tokens": 144,
+              "prompt_ms": 27.9,
+              "predicted_ms": 4832.8,
+              "decode_tps": 102.6,
+              "finish_reason": "length"
+            },
+            {
+              "ok": true,
+              "wall_s": 44.844,
+              "prompt_tokens": 85,
+              "cached_tokens": 0,
+              "completion_tokens": 467,
+              "reasoning_tokens": 144,
+              "prompt_ms": 307.9,
+              "predicted_ms": 4274.7,
+              "decode_tps": 105.5,
+              "finish_reason": "stop"
+            },
+            {
+              "ok": true,
+              "wall_s": 41.349,
+              "prompt_tokens": 92,
+              "cached_tokens": 0,
+              "completion_tokens": 474,
+              "reasoning_tokens": 144,
+              "prompt_ms": 296.9,
+              "predicted_ms": 4518.3,
+              "decode_tps": 101.4,
+              "finish_reason": "stop"
+            },
+            {
+              "ok": true,
+              "wall_s": 30.079,
+              "prompt_tokens": 86,
+              "cached_tokens": 0,
+              "completion_tokens": 512,
+              "reasoning_tokens": 144,
+              "prompt_ms": 322.5,
+              "predicted_ms": 4938.4,
+              "decode_tps": 100.4,
+              "finish_reason": "length"
+            },
+            {
+              "ok": true,
+              "wall_s": 25.953,
+              "prompt_tokens": 88,
+              "cached_tokens": 0,
+              "completion_tokens": 512,
+              "reasoning_tokens": 144,
+              "prompt_ms": 307.5,
+              "predicted_ms": 5175.1,
+              "decode_tps": 95.8,
+              "finish_reason": "length"
+            },
+            {
+              "ok": true,
+              "wall_s": 37.673,
+              "prompt_tokens": 89,
+              "cached_tokens": 0,
+              "completion_tokens": 512,
+              "reasoning_tokens": 144,
+              "prompt_ms": 296.9,
+              "predicted_ms": 4783.1,
+              "decode_tps": 103.7,
+              "finish_reason": "length"
+            },
+            {
+              "ok": true,
+              "wall_s": 33.709,
+              "prompt_tokens": 86,
+              "cached_tokens": 0,
+              "completion_tokens": 477,
+              "reasoning_tokens": 144,
+              "prompt_ms": 318.0,
+              "predicted_ms": 4479.5,
+              "decode_tps": 102.9,
+              "finish_reason": "stop"
+            }
+          ]
+        }
+      },
+      "warm_bursts": {
+        "2": {
+          "n_agents": 2,
+          "ok_count": 2,
+          "needles_ok": 2,
+          "wall_s": 11.432,
+          "total_completion_tokens": 1024,
+          "aggregate_tps": 89.57,
+          "per_agent_tps_min": 98.5,
+          "per_agent_tps_avg": 98.85,
+          "per_agent_tps_max": 99.2,
+          "cached_pct_avg": 99.3,
+          "vram_after": {
+            "used_mib": 7052,
+            "free_mib": 844,
+            "total_mib": 8151,
+            "temp_c": 48.3
+          },
+          "free_ram_gib_after": 16.22,
+          "warmup": [
+            {
+              "agent": 1,
+              "ok": true,
+              "wall_s": 1.927,
+              "prompt_tokens": 9154,
+              "cached_tokens": 0,
+              "completion_tokens": 34,
+              "reasoning_tokens": 32,
+              "prompt_ms": 1439.9,
+              "predicted_ms": 343.4,
+              "decode_tps": 52.4,
+              "finish_reason": "stop"
+            },
+            {
+              "agent": 2,
+              "ok": true,
+              "wall_s": 1.523,
+              "prompt_tokens": 9154,
+              "cached_tokens": 0,
+              "completion_tokens": 5,
+              "reasoning_tokens": 3,
+              "prompt_ms": 1428.9,
+              "predicted_ms": 85.5,
+              "decode_tps": 58.5,
+              "finish_reason": "stop"
+            }
+          ],
+          "items": [
+            {
+              "agent": 1,
+              "needle": "AG01-CHK-00830",
+              "needle_ok": true,
+              "ok": true,
+              "wall_s": 11.431,
+              "prompt_tokens": 9215,
+              "cached_tokens": 9150,
+              "completion_tokens": 512,
+              "reasoning_tokens": 144,
+              "prompt_ms": 531.8,
+              "predicted_ms": 4998.9,
+              "decode_tps": 99.2,
+              "finish_reason": "length"
+            },
+            {
+              "agent": 2,
+              "needle": "AG02-CHK-00980",
+              "needle_ok": true,
+              "ok": true,
+              "wall_s": 7.433,
+              "prompt_tokens": 9215,
+              "cached_tokens": 9150,
+              "completion_tokens": 512,
+              "reasoning_tokens": 144,
+              "prompt_ms": 534.4,
+              "predicted_ms": 5034.0,
+              "decode_tps": 98.5,
+              "finish_reason": "length"
+            }
+          ]
+        },
+        "4": {
+          "n_agents": 4,
+          "ok_count": 4,
+          "needles_ok": 4,
+          "wall_s": 30.857,
+          "total_completion_tokens": 2048,
+          "aggregate_tps": 66.37,
+          "per_agent_tps_min": 98.1,
+          "per_agent_tps_avg": 100.85,
+          "per_agent_tps_max": 105.0,
+          "cached_pct_avg": 49.6,
+          "vram_after": {
+            "used_mib": 7024,
+            "free_mib": 872,
+            "total_mib": 8151,
+            "temp_c": 47.3
+          },
+          "free_ram_gib_after": 16.26,
+          "warmup": [
+            {
+              "agent": 1,
+              "ok": true,
+              "wall_s": 0.292,
+              "prompt_tokens": 9154,
+              "cached_tokens": 9150,
+              "completion_tokens": 11,
+              "reasoning_tokens": 9,
+              "prompt_ms": 73.5,
+              "predicted_ms": 194.5,
+              "decode_tps": 56.6,
+              "finish_reason": "stop"
+            },
+            {
+              "agent": 2,
+              "ok": true,
+              "wall_s": 1.653,
+              "prompt_tokens": 9154,
+              "cached_tokens": 0,
+              "completion_tokens": 11,
+              "reasoning_tokens": 9,
+              "prompt_ms": 1444.3,
+              "predicted_ms": 188.2,
+              "decode_tps": 58.4,
+              "finish_reason": "stop"
+            },
+            {
+              "agent": 3,
+              "ok": true,
+              "wall_s": 1.629,
+              "prompt_tokens": 9154,
+              "cached_tokens": 0,
+              "completion_tokens": 11,
+              "reasoning_tokens": 9,
+              "prompt_ms": 1435.3,
+              "predicted_ms": 170.6,
+              "decode_tps": 64.5,
+              "finish_reason": "stop"
+            },
+            {
+              "agent": 4,
+              "ok": true,
+              "wall_s": 1.882,
+              "prompt_tokens": 9154,
+              "cached_tokens": 0,
+              "completion_tokens": 34,
+              "reasoning_tokens": 32,
+              "prompt_ms": 1408.4,
+              "predicted_ms": 288.8,
+              "decode_tps": 62.3,
+              "finish_reason": "stop"
+            }
+          ],
+          "items": [
+            {
+              "agent": 1,
+              "needle": "AG01-CHK-00830",
+              "needle_ok": true,
+              "ok": true,
+              "wall_s": 25.248,
+              "prompt_tokens": 9215,
+              "cached_tokens": 0,
+              "completion_tokens": 512,
+              "reasoning_tokens": 144,
+              "prompt_ms": 1445.3,
+              "predicted_ms": 4979.6,
+              "decode_tps": 99.6,
+              "finish_reason": "length"
+            },
+            {
+              "agent": 2,
+              "needle": "AG02-CHK-00980",
+              "needle_ok": true,
+              "ok": true,
+              "wall_s": 30.855,
+              "prompt_tokens": 9215,
+              "cached_tokens": 0,
+              "completion_tokens": 512,
+              "reasoning_tokens": 144,
+              "prompt_ms": 1428.0,
+              "predicted_ms": 4923.3,
+              "decode_tps": 100.7,
+              "finish_reason": "length"
+            },
+            {
+              "agent": 3,
+              "needle": "AG03-CHK-01130",
+              "needle_ok": true,
+              "ok": true,
+              "wall_s": 13.991,
+              "prompt_tokens": 9215,
+              "cached_tokens": 9150,
+              "completion_tokens": 512,
+              "reasoning_tokens": 144,
+              "prompt_ms": 515.5,
+              "predicted_ms": 4721.9,
+              "decode_tps": 105.0,
+              "finish_reason": "length"
+            },
+            {
+              "agent": 4,
+              "needle": "AG04-CHK-01280",
+              "needle_ok": true,
+              "ok": true,
+              "wall_s": 19.652,
+              "prompt_tokens": 9215,
+              "cached_tokens": 9150,
+              "completion_tokens": 512,
+              "reasoning_tokens": 144,
+              "prompt_ms": 461.9,
+              "predicted_ms": 5055.0,
+              "decode_tps": 98.1,
+              "finish_reason": "length"
+            }
+          ]
+        }
+      },
+      "log_telemetry": {
+        "startup_lines": [
+          "[server] warning: full AVX-512 expert support is unavailable (requires VNNI and VBMI among other extensions). CPU experts default to AVX2. Some kernels may still use AVX-512",
+          "[server] ram      floor 5.7 GiB (0.0 file cache) of 30.6 GiB free commit charge, RAM copy target 14.0 GiB; 30.6 GiB of commit charge free out of 54.7 GiB (RAM plus page file), 47.9 GiB of RAM; a larger page file raises it",
+          "[server] placed   cuda0 5.4GiB 3.6s",
+          "[server] placed   ram 17.4GiB 11.5s",
+          "[server] loaded   22.7GiB 13.2s  cuda0=5.4GiB ram=17.3GiB",
+          "[server] kv       0.2/0.6GiB cuda0 elastic slots=1 ceiling=262144",
+          "[server] slots    slots 1 × up to 262144 ctx, others queue",
+          "[server] weights  loaded, ctx=262144 images=on"
+        ],
+        "preempt_or_warn_count": 0,
+        "preempt_or_warn_sample": [],
+        "hit_pct_min": 30.2,
+        "hit_pct_avg": 67.6,
+        "pcie_pct_max": 0.0,
+        "ssd_pct_max": null,
+        "acc_pct_avg": 64.4,
+        "live_total_tps_peak": 330
+      }
+    },
+    "2": {
+      "slots": 2,
+      "prompt_cache": 8,
+      "load_s": 21.07,
+      "health": {
+        "status": "ok",
+        "max_context": 262144,
+        "model": "qwen4-local",
+        "images": true,
+        "api_key": false,
+        "loaded": true,
+        "loading": false,
+        "service": "basalt",
+        "percent": null,
+        "swap": null,
+        "total_slots": 2
+      },
+      "vram_idle": {
+        "used_mib": 6988,
+        "free_mib": 908,
+        "total_mib": 8151,
+        "temp_c": 38.6
+      },
+      "free_ram_gib_idle": 14.32,
+      "solo_short": {
+        "n_agents": 1,
+        "ok_count": 1,
+        "wall_s": 5.779,
+        "total_completion_tokens": 512,
+        "aggregate_tps": 88.6,
+        "per_agent_tps_min": 94.3,
+        "per_agent_tps_avg": 94.3,
+        "per_agent_tps_max": 94.3,
+        "per_agent_wall_avg": 5.78,
+        "per_agent_wall_max": 5.78,
+        "vram_after": {
+          "used_mib": 6999,
+          "free_mib": 897,
+          "total_mib": 8151,
+          "temp_c": 44.7
+        },
+        "free_ram_gib_after": 14.24,
+        "items": [
+          {
+            "ok": true,
+            "wall_s": 5.779,
+            "prompt_tokens": 88,
+            "cached_tokens": 0,
+            "completion_tokens": 512,
+            "reasoning_tokens": 144,
+            "prompt_ms": 352.7,
+            "predicted_ms": 5258.0,
+            "decode_tps": 94.3,
+            "finish_reason": "length"
+          }
+        ]
+      },
+      "short_bursts": {
+        "2": {
+          "n_agents": 2,
+          "ok_count": 2,
+          "wall_s": 8.491,
+          "total_completion_tokens": 1024,
+          "aggregate_tps": 120.6,
+          "per_agent_tps_min": 62.9,
+          "per_agent_tps_avg": 63.45,
+          "per_agent_tps_max": 64.0,
+          "per_agent_wall_avg": 8.45,
+          "per_agent_wall_max": 8.49,
+          "vram_after": {
+            "used_mib": 7161,
+            "free_mib": 735,
+            "total_mib": 8151,
+            "temp_c": 44.0
+          },
+          "free_ram_gib_after": 14.15,
+          "items": [
+            {
+              "ok": true,
+              "wall_s": 8.49,
+              "prompt_tokens": 88,
+              "cached_tokens": 84,
+              "completion_tokens": 512,
+              "reasoning_tokens": 144,
+              "prompt_ms": 168.2,
+              "predicted_ms": 7748.0,
+              "decode_tps": 64.0,
+              "finish_reason": "length"
+            },
+            {
+              "ok": true,
+              "wall_s": 8.402,
+              "prompt_tokens": 83,
+              "cached_tokens": 0,
+              "completion_tokens": 512,
+              "reasoning_tokens": 144,
+              "prompt_ms": 377.5,
+              "predicted_ms": 7885.0,
+              "decode_tps": 62.9,
+              "finish_reason": "length"
+            }
+          ]
+        }
+      },
+      "warm_bursts": {
+        "2": {
+          "n_agents": 2,
+          "ok_count": 2,
+          "needles_ok": 2,
+          "wall_s": 9.811,
+          "total_completion_tokens": 1024,
+          "aggregate_tps": 104.37,
+          "per_agent_tps_min": 57.8,
+          "per_agent_tps_avg": 57.9,
+          "per_agent_tps_max": 58.0,
+          "cached_pct_avg": 99.3,
+          "vram_after": {
+            "used_mib": 7126,
+            "free_mib": 770,
+            "total_mib": 8151,
+            "temp_c": 43.9
+          },
+          "free_ram_gib_after": 14.08,
+          "warmup": [
+            {
+              "agent": 1,
+              "ok": true,
+              "wall_s": 2.091,
+              "prompt_tokens": 9154,
+              "cached_tokens": 0,
+              "completion_tokens": 34,
+              "reasoning_tokens": 32,
+              "prompt_ms": 1602.1,
+              "predicted_ms": 314.0,
+              "decode_tps": 57.3,
+              "finish_reason": "stop"
+            },
+            {
+              "agent": 2,
+              "ok": true,
+              "wall_s": 1.686,
+              "prompt_tokens": 9154,
+              "cached_tokens": 0,
+              "completion_tokens": 5,
+              "reasoning_tokens": 3,
+              "prompt_ms": 1581.6,
+              "predicted_ms": 73.1,
+              "decode_tps": 68.4,
+              "finish_reason": "stop"
+            }
+          ],
+          "items": [
+            {
+              "agent": 1,
+              "needle": "AG01-CHK-00830",
+              "needle_ok": true,
+              "ok": true,
+              "wall_s": 9.289,
+              "prompt_tokens": 9215,
+              "cached_tokens": 9150,
+              "completion_tokens": 512,
+              "reasoning_tokens": 144,
+              "prompt_ms": 526.8,
+              "predicted_ms": 8582.4,
+              "decode_tps": 57.8,
+              "finish_reason": "length"
+            },
+            {
+              "agent": 2,
+              "needle": "AG02-CHK-00980",
+              "needle_ok": true,
+              "ok": true,
+              "wall_s": 9.81,
+              "prompt_tokens": 9215,
+              "cached_tokens": 9150,
+              "completion_tokens": 512,
+              "reasoning_tokens": 144,
+              "prompt_ms": 543.4,
+              "predicted_ms": 8549.9,
+              "decode_tps": 58.0,
+              "finish_reason": "length"
+            }
+          ]
+        }
+      },
+      "log_telemetry": {
+        "startup_lines": [
+          "[server] warning: full AVX-512 expert support is unavailable (requires VNNI and VBMI among other extensions). CPU experts default to AVX2. Some kernels may still use AVX-512",
+          "[server] ram      floor 5.7 GiB (0.0 file cache) of 29.1 GiB free commit charge, RAM copy target 14.0 GiB; 29.1 GiB of commit charge free out of 54.7 GiB (RAM plus page file), 47.9 GiB of RAM; a larger page file raises it",
+          "[server] placed   cuda0 5.3GiB 3.6s",
+          "[server] placed   ram 17.4GiB 11.5s",
+          "[server] loaded   22.7GiB 13.3s  cuda0=5.3GiB ram=17.4GiB",
+          "[server] kv       0.2/1.2GiB cuda0 elastic slots=2 ceiling=524288",
+          "[server] slots    slots 2 × up to 262144 ctx, others queue",
+          "[server] weights  loaded, ctx=262144 images=on"
+        ],
+        "preempt_or_warn_count": 0,
+        "preempt_or_warn_sample": [],
+        "hit_pct_min": 23.5,
+        "hit_pct_avg": 58.7,
+        "pcie_pct_max": 0.0,
+        "ssd_pct_max": null,
+        "acc_pct_avg": 68.6,
+        "live_total_tps_peak": 146
+      }
+    },
+    "3": {
+      "slots": 3,
+      "prompt_cache": 8,
+      "load_s": 21.18,
+      "health": {
+        "status": "ok",
+        "max_context": 262144,
+        "model": "qwen4-local",
+        "images": true,
+        "api_key": false,
+        "loaded": true,
+        "loading": false,
+        "service": "basalt",
+        "percent": null,
+        "swap": null,
+        "total_slots": 3
+      },
+      "vram_idle": {
+        "used_mib": 7082,
+        "free_mib": 814,
+        "total_mib": 8151,
+        "temp_c": 35.7
+      },
+      "free_ram_gib_idle": 13.01,
+      "solo_short": {
+        "n_agents": 1,
+        "ok_count": 1,
+        "wall_s": 5.742,
+        "total_completion_tokens": 512,
+        "aggregate_tps": 89.17,
+        "per_agent_tps_min": 95.1,
+        "per_agent_tps_avg": 95.1,
+        "per_agent_tps_max": 95.1,
+        "per_agent_wall_avg": 5.74,
+        "per_agent_wall_max": 5.74,
+        "vram_after": {
+          "used_mib": 7033,
+          "free_mib": 863,
+          "total_mib": 8151,
+          "temp_c": 43.3
+        },
+        "free_ram_gib_after": 12.92,
+        "items": [
+          {
+            "ok": true,
+            "wall_s": 5.74,
+            "prompt_tokens": 88,
+            "cached_tokens": 0,
+            "completion_tokens": 512,
+            "reasoning_tokens": 144,
+            "prompt_ms": 365.9,
+            "predicted_ms": 5216.0,
+            "decode_tps": 95.1,
+            "finish_reason": "length"
+          }
+        ]
+      },
+      "short_bursts": {
+        "3": {
+          "n_agents": 3,
+          "ok_count": 3,
+          "wall_s": 11.341,
+          "total_completion_tokens": 1522,
+          "aggregate_tps": 134.2,
+          "per_agent_tps_min": 46.1,
+          "per_agent_tps_avg": 46.93,
+          "per_agent_tps_max": 48.5,
+          "per_agent_wall_avg": 11.28,
+          "per_agent_wall_max": 11.34,
+          "vram_after": {
+            "used_mib": 7119,
+            "free_mib": 777,
+            "total_mib": 8151,
+            "temp_c": 43.3
+          },
+          "free_ram_gib_after": 12.77,
+          "items": [
+            {
+              "ok": true,
+              "wall_s": 11.199,
+              "prompt_tokens": 88,
+              "cached_tokens": 84,
+              "completion_tokens": 498,
+              "reasoning_tokens": 144,
+              "prompt_ms": 141.3,
+              "predicted_ms": 10433.5,
+              "decode_tps": 46.2,
+              "finish_reason": "stop"
+            },
+            {
+              "ok": true,
+              "wall_s": 11.338,
+              "prompt_tokens": 83,
+              "cached_tokens": 0,
+              "completion_tokens": 512,
+              "reasoning_tokens": 144,
+              "prompt_ms": 393.2,
+              "predicted_ms": 10752.2,
+              "decode_tps": 46.1,
+              "finish_reason": "length"
+            },
+            {
+              "ok": true,
+              "wall_s": 11.291,
+              "prompt_tokens": 85,
+              "cached_tokens": 0,
+              "completion_tokens": 512,
+              "reasoning_tokens": 144,
+              "prompt_ms": 344.2,
+              "predicted_ms": 10223.9,
+              "decode_tps": 48.5,
+              "finish_reason": "length"
+            }
+          ]
+        }
+      },
+      "warm_bursts": {
+        "3": {
+          "n_agents": 3,
+          "ok_count": 3,
+          "needles_ok": 3,
+          "wall_s": 13.13,
+          "total_completion_tokens": 1536,
+          "aggregate_tps": 116.98,
+          "per_agent_tps_min": 42.4,
+          "per_agent_tps_avg": 43.63,
+          "per_agent_tps_max": 45.0,
+          "cached_pct_avg": 99.3,
+          "vram_after": {
+            "used_mib": 7114,
+            "free_mib": 782,
+            "total_mib": 8151,
+            "temp_c": 45.2
+          },
+          "free_ram_gib_after": 12.69,
+          "warmup": [
+            {
+              "agent": 1,
+              "ok": true,
+              "wall_s": 1.835,
+              "prompt_tokens": 9154,
+              "cached_tokens": 0,
+              "completion_tokens": 12,
+              "reasoning_tokens": 10,
+              "prompt_ms": 1624.7,
+              "predicted_ms": 192.5,
+              "decode_tps": 62.3,
+              "finish_reason": "stop"
+            },
+            {
+              "agent": 2,
+              "ok": true,
+              "wall_s": 1.71,
+              "prompt_tokens": 9154,
+              "cached_tokens": 0,
+              "completion_tokens": 5,
+              "reasoning_tokens": 3,
+              "prompt_ms": 1591.5,
+              "predicted_ms": 72.9,
+              "decode_tps": 68.6,
+              "finish_reason": "stop"
+            },
+            {
+              "agent": 3,
+              "ok": true,
+              "wall_s": 1.807,
+              "prompt_tokens": 9154,
+              "cached_tokens": 0,
+              "completion_tokens": 17,
+              "reasoning_tokens": 15,
+              "prompt_ms": 1580.4,
+              "predicted_ms": 204.2,
+              "decode_tps": 83.3,
+              "finish_reason": "stop"
+            }
+          ],
+          "items": [
+            {
+              "agent": 1,
+              "needle": "AG01-CHK-00830",
+              "needle_ok": true,
+              "ok": true,
+              "wall_s": 12.294,
+              "prompt_tokens": 9215,
+              "cached_tokens": 9150,
+              "completion_tokens": 512,
+              "reasoning_tokens": 144,
+              "prompt_ms": 495.3,
+              "predicted_ms": 11034.2,
+              "decode_tps": 45.0,
+              "finish_reason": "length"
+            },
+            {
+              "agent": 2,
+              "needle": "AG02-CHK-00980",
+              "needle_ok": true,
+              "ok": true,
+              "wall_s": 12.433,
+              "prompt_tokens": 9215,
+              "cached_tokens": 9150,
+              "completion_tokens": 512,
+              "reasoning_tokens": 144,
+              "prompt_ms": 504.2,
+              "predicted_ms": 11706.9,
+              "decode_tps": 42.4,
+              "finish_reason": "length"
+            },
+            {
+              "agent": 3,
+              "needle": "AG03-CHK-01130",
+              "needle_ok": true,
+              "ok": true,
+              "wall_s": 13.129,
+              "prompt_tokens": 9215,
+              "cached_tokens": 9150,
+              "completion_tokens": 512,
+              "reasoning_tokens": 144,
+              "prompt_ms": 512.2,
+              "predicted_ms": 11412.4,
+              "decode_tps": 43.5,
+              "finish_reason": "length"
+            }
+          ]
+        }
+      },
+      "log_telemetry": {
+        "startup_lines": [
+          "[server] warning: full AVX-512 expert support is unavailable (requires VNNI and VBMI among other extensions). CPU experts default to AVX2. Some kernels may still use AVX-512",
+          "[server] ram      floor 5.6 GiB (0.0 file cache) of 27.7 GiB free commit charge, RAM copy target 14.1 GiB; 27.7 GiB of commit charge free out of 54.7 GiB (RAM plus page file), 47.9 GiB of RAM; a larger page file raises it",
+          "[server] placed   cuda0 5.3GiB 3.6s",
+          "[server] placed   ram 17.4GiB 11.5s",
+          "[server] loaded   22.7GiB 13.0s  cuda0=5.3GiB ram=17.4GiB",
+          "[server] kv       0.2/1.7GiB cuda0 elastic slots=3 ceiling=786432",
+          "[server] slots    slots 3 × up to 262144 ctx, others queue",
+          "[server] weights  loaded, ctx=262144 images=on"
+        ],
+        "preempt_or_warn_count": 0,
+        "preempt_or_warn_sample": [],
+        "hit_pct_min": 21.1,
+        "hit_pct_avg": 59.2,
+        "pcie_pct_max": 0.0,
+        "ssd_pct_max": null,
+        "acc_pct_avg": 74.9,
+        "live_total_tps_peak": 161
+      }
+    },
+    "4": {
+      "slots": 4,
+      "prompt_cache": 8,
+      "load_s": 24.09,
+      "health": {
+        "status": "ok",
+        "max_context": 262144,
+        "model": "qwen4-local",
+        "images": true,
+        "api_key": false,
+        "loaded": true,
+        "loading": false,
+        "service": "basalt",
+        "percent": null,
+        "swap": null,
+        "total_slots": 4
+      },
+      "vram_idle": {
+        "used_mib": 6985,
+        "free_mib": 911,
+        "total_mib": 8151,
+        "temp_c": 36.0
+      },
+      "free_ram_gib_idle": 11.08,
+      "solo_short": {
+        "n_agents": 1,
+        "ok_count": 1,
+        "wall_s": 5.528,
+        "total_completion_tokens": 512,
+        "aggregate_tps": 92.62,
+        "per_agent_tps_min": 98.5,
+        "per_agent_tps_avg": 98.5,
+        "per_agent_tps_max": 98.5,
+        "per_agent_wall_avg": 5.53,
+        "per_agent_wall_max": 5.53,
+        "vram_after": {
+          "used_mib": 7012,
+          "free_mib": 884,
+          "total_mib": 8151,
+          "temp_c": 42.7
+        },
+        "free_ram_gib_after": 10.99,
+        "items": [
+          {
+            "ok": true,
+            "wall_s": 5.528,
+            "prompt_tokens": 88,
+            "cached_tokens": 0,
+            "completion_tokens": 512,
+            "reasoning_tokens": 144,
+            "prompt_ms": 353.1,
+            "predicted_ms": 5037.2,
+            "decode_tps": 98.5,
+            "finish_reason": "length"
+          }
+        ]
+      },
+      "short_bursts": {
+        "2": {
+          "n_agents": 2,
+          "ok_count": 2,
+          "wall_s": 9.046,
+          "total_completion_tokens": 1024,
+          "aggregate_tps": 113.2,
+          "per_agent_tps_min": 56.9,
+          "per_agent_tps_avg": 59.05,
+          "per_agent_tps_max": 61.2,
+          "per_agent_wall_avg": 8.93,
+          "per_agent_wall_max": 9.04,
+          "vram_after": {
+            "used_mib": 7145,
+            "free_mib": 751,
+            "total_mib": 8151,
+            "temp_c": 43.1
+          },
+          "free_ram_gib_after": 10.82,
+          "items": [
+            {
+              "ok": true,
+              "wall_s": 9.045,
+              "prompt_tokens": 88,
+              "cached_tokens": 84,
+              "completion_tokens": 512,
+              "reasoning_tokens": 144,
+              "prompt_ms": 109.5,
+              "predicted_ms": 8722.5,
+              "decode_tps": 56.9,
+              "finish_reason": "length"
+            },
+            {
+              "ok": true,
+              "wall_s": 8.823,
+              "prompt_tokens": 83,
+              "cached_tokens": 0,
+              "completion_tokens": 512,
+              "reasoning_tokens": 144,
+              "prompt_ms": 436.9,
+              "predicted_ms": 8106.8,
+              "decode_tps": 61.2,
+              "finish_reason": "length"
+            }
+          ]
+        },
+        "4": {
+          "n_agents": 4,
+          "ok_count": 4,
+          "wall_s": 14.883,
+          "total_completion_tokens": 2020,
+          "aggregate_tps": 135.73,
+          "per_agent_tps_min": 34.0,
+          "per_agent_tps_avg": 35.1,
+          "per_agent_tps_max": 36.6,
+          "per_agent_wall_avg": 14.85,
+          "per_agent_wall_max": 14.88,
+          "vram_after": {
+            "used_mib": 7152,
+            "free_mib": 744,
+            "total_mib": 8151,
+            "temp_c": 43.5
+          },
+          "free_ram_gib_after": 10.7,
+          "items": [
+            {
+              "ok": true,
+              "wall_s": 14.846,
+              "prompt_tokens": 88,
+              "cached_tokens": 87,
+              "completion_tokens": 512,
+              "reasoning_tokens": 144,
+              "prompt_ms": 12.4,
+              "predicted_ms": 14191.4,
+              "decode_tps": 35.0,
+              "finish_reason": "length"
+            },
+            {
+              "ok": true,
+              "wall_s": 14.881,
+              "prompt_tokens": 83,
+              "cached_tokens": 0,
+              "completion_tokens": 512,
+              "reasoning_tokens": 144,
+              "prompt_ms": 331.1,
+              "predicted_ms": 13549.3,
+              "decode_tps": 36.6,
+              "finish_reason": "length"
+            },
+            {
+              "ok": true,
+              "wall_s": 14.82,
+              "prompt_tokens": 85,
+              "cached_tokens": 0,
+              "completion_tokens": 512,
+              "reasoning_tokens": 144,
+              "prompt_ms": 395.3,
+              "predicted_ms": 14252.8,
+              "decode_tps": 34.8,
+              "finish_reason": "length"
+            },
+            {
+              "ok": true,
+              "wall_s": 14.87,
+              "prompt_tokens": 92,
+              "cached_tokens": 0,
+              "completion_tokens": 484,
+              "reasoning_tokens": 144,
+              "prompt_ms": 343.6,
+              "predicted_ms": 13758.6,
+              "decode_tps": 34.0,
+              "finish_reason": "stop"
+            }
+          ]
+        }
+      },
+      "warm_bursts": {
+        "4": {
+          "n_agents": 4,
+          "ok_count": 4,
+          "needles_ok": 3,
+          "wall_s": 13.934,
+          "total_completion_tokens": 1575,
+          "aggregate_tps": 113.03,
+          "per_agent_tps_min": 25.1,
+          "per_agent_tps_avg": 35.2,
+          "per_agent_tps_max": 42.4,
+          "cached_pct_avg": 99.3,
+          "vram_after": {
+            "used_mib": 7101,
+            "free_mib": 795,
+            "total_mib": 8151,
+            "temp_c": 46.6
+          },
+          "free_ram_gib_after": 10.68,
+          "warmup": [
+            {
+              "agent": 1,
+              "ok": true,
+              "wall_s": 2.594,
+              "prompt_tokens": 9154,
+              "cached_tokens": 0,
+              "completion_tokens": 5,
+              "reasoning_tokens": 3,
+              "prompt_ms": 2492.8,
+              "predicted_ms": 73.2,
+              "decode_tps": 68.3,
+              "finish_reason": "stop"
+            },
+            {
+              "agent": 2,
+              "ok": true,
+              "wall_s": 2.916,
+              "prompt_tokens": 9154,
+              "cached_tokens": 0,
+              "completion_tokens": 34,
+              "reasoning_tokens": 32,
+              "prompt_ms": 2463.8,
+              "predicted_ms": 293.8,
+              "decode_tps": 61.3,
+              "finish_reason": "stop"
+            },
+            {
+              "agent": 3,
+              "ok": true,
+              "wall_s": 2.6,
+              "prompt_tokens": 9154,
+              "cached_tokens": 0,
+              "completion_tokens": 15,
+              "reasoning_tokens": 13,
+              "prompt_ms": 2427.8,
+              "predicted_ms": 148.4,
+              "decode_tps": 101.1,
+              "finish_reason": "stop"
+            },
+            {
+              "agent": 4,
+              "ok": true,
+              "wall_s": 2.526,
+              "prompt_tokens": 9154,
+              "cached_tokens": 0,
+              "completion_tokens": 7,
+              "reasoning_tokens": 5,
+              "prompt_ms": 2415.1,
+              "predicted_ms": 90.0,
+              "decode_tps": 77.8,
+              "finish_reason": "stop"
+            }
+          ],
+          "items": [
+            {
+              "agent": 1,
+              "needle": "AG01-CHK-00830",
+              "needle_ok": true,
+              "ok": true,
+              "wall_s": 13.932,
+              "prompt_tokens": 9215,
+              "cached_tokens": 9150,
+              "completion_tokens": 472,
+              "reasoning_tokens": 144,
+              "prompt_ms": 500.7,
+              "predicted_ms": 11546.5,
+              "decode_tps": 39.5,
+              "finish_reason": "stop"
+            },
+            {
+              "agent": 2,
+              "needle": "AG02-CHK-00980",
+              "needle_ok": true,
+              "ok": true,
+              "wall_s": 13.758,
+              "prompt_tokens": 9215,
+              "cached_tokens": 9150,
+              "completion_tokens": 512,
+              "reasoning_tokens": 106,
+              "prompt_ms": 528.3,
+              "predicted_ms": 12064.5,
+              "decode_tps": 42.4,
+              "finish_reason": "length"
+            },
+            {
+              "agent": 3,
+              "needle": "AG03-CHK-01130",
+              "needle_ok": true,
+              "ok": true,
+              "wall_s": 13.425,
+              "prompt_tokens": 9215,
+              "cached_tokens": 9150,
+              "completion_tokens": 445,
+              "reasoning_tokens": 144,
+              "prompt_ms": 530.8,
+              "predicted_ms": 12691.5,
+              "decode_tps": 33.8,
+              "finish_reason": "stop"
+            },
+            {
+              "agent": 4,
+              "needle": "AG04-CHK-01280",
+              "needle_ok": false,
+              "ok": true,
+              "wall_s": 6.506,
+              "prompt_tokens": 9215,
+              "cached_tokens": 9150,
+              "completion_tokens": 146,
+              "reasoning_tokens": 144,
+              "prompt_ms": 537.8,
+              "predicted_ms": 5189.5,
+              "decode_tps": 25.1,
+              "finish_reason": "stop"
+            }
+          ]
+        }
+      },
+      "log_telemetry": {
+        "startup_lines": [
+          "[server] warning: full AVX-512 expert support is unavailable (requires VNNI and VBMI among other extensions). CPU experts default to AVX2. Some kernels may still use AVX-512",
+          "[server] ram      floor 5.6 GiB (0.0 file cache) of 26.3 GiB free commit charge, RAM copy target 14.1 GiB; 26.3 GiB of commit charge free out of 54.7 GiB (RAM plus page file), 47.9 GiB of RAM; a larger page file raises it",
+          "[server] placed   cuda0 5.3GiB 3.6s",
+          "[server] placed   ram 17.4GiB 11.5s",
+          "[server] loaded   22.7GiB 12.5s  cuda0=5.3GiB ram=17.4GiB",
+          "[server] kv       0.2/2.3GiB cuda0 elastic slots=4 ceiling=1048576",
+          "[server] slots    slots 4 × up to 262144 ctx, others queue",
+          "[server] weights  loaded, ctx=262144 images=on"
+        ],
+        "preempt_or_warn_count": 0,
+        "preempt_or_warn_sample": [],
+        "hit_pct_min": 6.8,
+        "hit_pct_avg": 60.9,
+        "pcie_pct_max": 0.0,
+        "ssd_pct_max": null,
+        "acc_pct_avg": 71.7,
+        "live_total_tps_peak": 164
+      }
+    },
+    "6": {
+      "slots": 6,
+      "prompt_cache": 8,
+      "load_s": 24.04,
+      "health": {
+        "status": "ok",
+        "max_context": 262144,
+        "model": "qwen4-local",
+        "images": true,
+        "api_key": false,
+        "loaded": true,
+        "loading": false,
+        "service": "basalt",
+        "percent": null,
+        "swap": null,
+        "total_slots": 6
+      },
+      "vram_idle": {
+        "used_mib": 7007,
+        "free_mib": 889,
+        "total_mib": 8151,
+        "temp_c": 38.6
+      },
+      "free_ram_gib_idle": 7.86,
+      "solo_short": {
+        "n_agents": 1,
+        "ok_count": 1,
+        "wall_s": 5.67,
+        "total_completion_tokens": 512,
+        "aggregate_tps": 90.3,
+        "per_agent_tps_min": 96.3,
+        "per_agent_tps_avg": 96.3,
+        "per_agent_tps_max": 96.3,
+        "per_agent_wall_avg": 5.67,
+        "per_agent_wall_max": 5.67,
+        "vram_after": {
+          "used_mib": 7008,
+          "free_mib": 888,
+          "total_mib": 8151,
+          "temp_c": 45.2
+        },
+        "free_ram_gib_after": 7.79,
+        "items": [
+          {
+            "ok": true,
+            "wall_s": 5.669,
+            "prompt_tokens": 88,
+            "cached_tokens": 0,
+            "completion_tokens": 512,
+            "reasoning_tokens": 144,
+            "prompt_ms": 360.5,
+            "predicted_ms": 5149.3,
+            "decode_tps": 96.3,
+            "finish_reason": "length"
+          }
+        ]
+      },
+      "short_bursts": {
+        "6": {
+          "n_agents": 6,
+          "ok_count": 6,
+          "wall_s": 23.412,
+          "total_completion_tokens": 2985,
+          "aggregate_tps": 127.5,
+          "per_agent_tps_min": 21.8,
+          "per_agent_tps_avg": 22.85,
+          "per_agent_tps_max": 23.8,
+          "per_agent_wall_avg": 22.74,
+          "per_agent_wall_max": 23.41,
+          "vram_after": {
+            "used_mib": 7171,
+            "free_mib": 725,
+            "total_mib": 8151,
+            "temp_c": 45.5
+          },
+          "free_ram_gib_after": 7.55,
+          "items": [
+            {
+              "ok": true,
+              "wall_s": 23.075,
+              "prompt_tokens": 88,
+              "cached_tokens": 84,
+              "completion_tokens": 474,
+              "reasoning_tokens": 144,
+              "prompt_ms": 86.5,
+              "predicted_ms": 21002.6,
+              "decode_tps": 21.8,
+              "finish_reason": "stop"
+            },
+            {
+              "ok": true,
+              "wall_s": 23.41,
+              "prompt_tokens": 83,
+              "cached_tokens": 0,
+              "completion_tokens": 512,
+              "reasoning_tokens": 144,
+              "prompt_ms": 350.1,
+              "predicted_ms": 21011.3,
+              "decode_tps": 23.6,
+              "finish_reason": "length"
+            },
+            {
+              "ok": true,
+              "wall_s": 22.614,
+              "prompt_tokens": 85,
+              "cached_tokens": 0,
+              "completion_tokens": 508,
+              "reasoning_tokens": 144,
+              "prompt_ms": 396.6,
+              "predicted_ms": 20693.9,
+              "decode_tps": 23.8,
+              "finish_reason": "stop"
+            },
+            {
+              "ok": true,
+              "wall_s": 21.717,
+              "prompt_tokens": 92,
+              "cached_tokens": 0,
+              "completion_tokens": 467,
+              "reasoning_tokens": 144,
+              "prompt_ms": 446.6,
+              "predicted_ms": 20585.5,
+              "decode_tps": 21.9,
+              "finish_reason": "stop"
+            },
+            {
+              "ok": true,
+              "wall_s": 23.074,
+              "prompt_tokens": 86,
+              "cached_tokens": 0,
+              "completion_tokens": 512,
+              "reasoning_tokens": 144,
+              "prompt_ms": 409.3,
+              "predicted_ms": 22229.3,
+              "decode_tps": 22.3,
+              "finish_reason": "length"
+            },
+            {
+              "ok": true,
+              "wall_s": 22.56,
+              "prompt_tokens": 88,
+              "cached_tokens": 0,
+              "completion_tokens": 512,
+              "reasoning_tokens": 144,
+              "prompt_ms": 401.0,
+              "predicted_ms": 20899.0,
+              "decode_tps": 23.7,
+              "finish_reason": "length"
+            }
+          ]
+        }
+      },
+      "warm_bursts": {
+        "6": {
+          "n_agents": 6,
+          "ok_count": 6,
+          "needles_ok": 6,
+          "wall_s": 25.761,
+          "total_completion_tokens": 3072,
+          "aggregate_tps": 119.25,
+          "per_agent_tps_min": 21.1,
+          "per_agent_tps_avg": 21.98,
+          "per_agent_tps_max": 24.3,
+          "cached_pct_avg": 99.3,
+          "vram_after": {
+            "used_mib": 7113,
+            "free_mib": 783,
+            "total_mib": 8151,
+            "temp_c": 45.6
+          },
+          "free_ram_gib_after": 7.4,
+          "warmup": [
+            {
+              "agent": 1,
+              "ok": true,
+              "wall_s": 2.775,
+              "prompt_tokens": 9154,
+              "cached_tokens": 0,
+              "completion_tokens": 11,
+              "reasoning_tokens": 9,
+              "prompt_ms": 2539.5,
+              "predicted_ms": 200.9,
+              "decode_tps": 54.8,
+              "finish_reason": "stop"
+            },
+            {
+              "agent": 2,
+              "ok": true,
+              "wall_s": 2.733,
+              "prompt_tokens": 9154,
+              "cached_tokens": 0,
+              "completion_tokens": 10,
+              "reasoning_tokens": 8,
+              "prompt_ms": 2483.8,
+              "predicted_ms": 223.6,
+              "decode_tps": 44.7,
+              "finish_reason": "stop"
+            },
+            {
+              "agent": 3,
+              "ok": true,
+              "wall_s": 2.641,
+              "prompt_tokens": 9154,
+              "cached_tokens": 0,
+              "completion_tokens": 11,
+              "reasoning_tokens": 9,
+              "prompt_ms": 2479.5,
+              "predicted_ms": 147.8,
+              "decode_tps": 74.4,
+              "finish_reason": "stop"
+            },
+            {
+              "agent": 4,
+              "ok": true,
+              "wall_s": 2.771,
+              "prompt_tokens": 9154,
+              "cached_tokens": 0,
+              "completion_tokens": 17,
+              "reasoning_tokens": 15,
+              "prompt_ms": 2472.6,
+              "predicted_ms": 253.3,
+              "decode_tps": 67.1,
+              "finish_reason": "stop"
+            },
+            {
+              "agent": 5,
+              "ok": true,
+              "wall_s": 2.537,
+              "prompt_tokens": 9153,
+              "cached_tokens": 0,
+              "completion_tokens": 3,
+              "reasoning_tokens": 1,
+              "prompt_ms": 2469.0,
+              "predicted_ms": 43.4,
+              "decode_tps": 69.1,
+              "finish_reason": "stop"
+            },
+            {
+              "agent": 6,
+              "ok": true,
+              "wall_s": 2.913,
+              "prompt_tokens": 9154,
+              "cached_tokens": 0,
+              "completion_tokens": 34,
+              "reasoning_tokens": 32,
+              "prompt_ms": 2482.3,
+              "predicted_ms": 270.7,
+              "decode_tps": 66.5,
+              "finish_reason": "stop"
+            }
+          ],
+          "items": [
+            {
+              "agent": 1,
+              "needle": "AG01-CHK-00830",
+              "needle_ok": true,
+              "ok": true,
+              "wall_s": 24.247,
+              "prompt_tokens": 9215,
+              "cached_tokens": 9150,
+              "completion_tokens": 512,
+              "reasoning_tokens": 144,
+              "prompt_ms": 561.6,
+              "predicted_ms": 23203.5,
+              "decode_tps": 21.4,
+              "finish_reason": "length"
+            },
+            {
+              "agent": 2,
+              "needle": "AG02-CHK-00980",
+              "needle_ok": true,
+              "ok": true,
+              "wall_s": 25.427,
+              "prompt_tokens": 9215,
+              "cached_tokens": 9150,
+              "completion_tokens": 512,
+              "reasoning_tokens": 144,
+              "prompt_ms": 531.6,
+              "predicted_ms": 23291.3,
+              "decode_tps": 21.3,
+              "finish_reason": "length"
+            },
+            {
+              "agent": 3,
+              "needle": "AG03-CHK-01130",
+              "needle_ok": true,
+              "ok": true,
+              "wall_s": 25.375,
+              "prompt_tokens": 9215,
+              "cached_tokens": 9150,
+              "completion_tokens": 512,
+              "reasoning_tokens": 144,
+              "prompt_ms": 544.3,
+              "predicted_ms": 22740.7,
+              "decode_tps": 21.8,
+              "finish_reason": "length"
+            },
+            {
+              "agent": 4,
+              "needle": "AG04-CHK-01280",
+              "needle_ok": true,
+              "ok": true,
+              "wall_s": 25.757,
+              "prompt_tokens": 9215,
+              "cached_tokens": 9150,
+              "completion_tokens": 512,
+              "reasoning_tokens": 144,
+              "prompt_ms": 528.8,
+              "predicted_ms": 22544.9,
+              "decode_tps": 22.0,
+              "finish_reason": "length"
+            },
+            {
+              "agent": 5,
+              "needle": "AG05-CHK-01430",
+              "needle_ok": true,
+              "ok": true,
+              "wall_s": 24.137,
+              "prompt_tokens": 9214,
+              "cached_tokens": 9155,
+              "completion_tokens": 512,
+              "reasoning_tokens": 144,
+              "prompt_ms": 517.8,
+              "predicted_ms": 20414.9,
+              "decode_tps": 24.3,
+              "finish_reason": "length"
+            },
+            {
+              "agent": 6,
+              "needle": "AG06-CHK-01580",
+              "needle_ok": true,
+              "ok": true,
+              "wall_s": 24.981,
+              "prompt_tokens": 9215,
+              "cached_tokens": 9150,
+              "completion_tokens": 512,
+              "reasoning_tokens": 144,
+              "prompt_ms": 559.6,
+              "predicted_ms": 23529.0,
+              "decode_tps": 21.1,
+              "finish_reason": "length"
+            }
+          ]
+        }
+      },
+      "log_telemetry": {
+        "startup_lines": [
+          "[server] warning: full AVX-512 expert support is unavailable (requires VNNI and VBMI among other extensions). CPU experts default to AVX2. Some kernels may still use AVX-512",
+          "[server] ram      floor 5.5 GiB (0.0 file cache) of 23.5 GiB free commit charge, RAM copy target 14.1 GiB; 23.5 GiB of commit charge free out of 54.7 GiB (RAM plus page file), 47.9 GiB of RAM; a larger page file raises it",
+          "[server] placed   cuda0 5.3GiB 3.6s",
+          "[server] placed   ram 17.4GiB 11.5s",
+          "[server] loaded   22.6GiB 12.4s  cuda0=5.2GiB ram=17.4GiB",
+          "[server] kv       0.2/2.3GiB cuda0 elastic slots=6 ceiling=1048576",
+          "[server] slots    slots 6 × up to 262144 ctx, others queue",
+          "[server] weights  loaded, ctx=262144 images=on"
+        ],
+        "preempt_or_warn_count": 0,
+        "preempt_or_warn_sample": [],
+        "hit_pct_min": 7.2,
+        "hit_pct_avg": 54.9,
+        "pcie_pct_max": 0.0,
+        "ssd_pct_max": null,
+        "acc_pct_avg": 71.4,
+        "live_total_tps_peak": 159
+      }
+    },
+    "8": {
+      "slots": 8,
+      "prompt_cache": 10,
+      "load_s": 24.22,
+      "health": {
+        "status": "ok",
+        "max_context": 262144,
+        "model": "qwen4-local",
+        "images": true,
+        "api_key": false,
+        "loaded": true,
+        "loading": false,
+        "service": "basalt",
+        "percent": null,
+        "swap": null,
+        "total_slots": 8
+      },
+      "vram_idle": {
+        "used_mib": 7011,
+        "free_mib": 885,
+        "total_mib": 8151,
+        "temp_c": 41.1
+      },
+      "free_ram_gib_idle": 7.32,
+      "solo_short": {
+        "n_agents": 1,
+        "ok_count": 1,
+        "wall_s": 5.622,
+        "total_completion_tokens": 505,
+        "aggregate_tps": 89.83,
+        "per_agent_tps_min": 95.6,
+        "per_agent_tps_avg": 95.6,
+        "per_agent_tps_max": 95.6,
+        "per_agent_wall_avg": 5.62,
+        "per_agent_wall_max": 5.62,
+        "vram_after": {
+          "used_mib": 7013,
+          "free_mib": 883,
+          "total_mib": 8151,
+          "temp_c": 47.2
+        },
+        "free_ram_gib_after": 7.24,
+        "items": [
+          {
+            "ok": true,
+            "wall_s": 5.621,
+            "prompt_tokens": 88,
+            "cached_tokens": 0,
+            "completion_tokens": 505,
+            "reasoning_tokens": 144,
+            "prompt_ms": 360.5,
+            "predicted_ms": 5112.9,
+            "decode_tps": 95.6,
+            "finish_reason": "stop"
+          }
+        ]
+      },
+      "short_bursts": {
+        "8": {
+          "n_agents": 8,
+          "ok_count": 8,
+          "wall_s": 32.607,
+          "total_completion_tokens": 3897,
+          "aggregate_tps": 119.51,
+          "per_agent_tps_min": 15.1,
+          "per_agent_tps_avg": 16.18,
+          "per_agent_tps_max": 17.8,
+          "per_agent_wall_avg": 31.75,
+          "per_agent_wall_max": 32.6,
+          "vram_after": {
+            "used_mib": 7169,
+            "free_mib": 727,
+            "total_mib": 8151,
+            "temp_c": 45.3
+          },
+          "free_ram_gib_after": 5.62,
+          "items": [
+            {
+              "ok": true,
+              "wall_s": 32.43,
+              "prompt_tokens": 88,
+              "cached_tokens": 84,
+              "completion_tokens": 502,
+              "reasoning_tokens": 144,
+              "prompt_ms": 85.3,
+              "predicted_ms": 30364.7,
+              "decode_tps": 16.0,
+              "finish_reason": "stop"
+            },
+            {
+              "ok": true,
+              "wall_s": 31.743,
+              "prompt_tokens": 83,
+              "cached_tokens": 0,
+              "completion_tokens": 512,
+              "reasoning_tokens": 144,
+              "prompt_ms": 620.3,
+              "predicted_ms": 27863.5,
+              "decode_tps": 17.8,
+              "finish_reason": "length"
+            },
+            {
+              "ok": true,
+              "wall_s": 31.689,
+              "prompt_tokens": 85,
+              "cached_tokens": 0,
+              "completion_tokens": 512,
+              "reasoning_tokens": 144,
+              "prompt_ms": 548.5,
+              "predicted_ms": 29850.3,
+              "decode_tps": 16.6,
+              "finish_reason": "length"
+            },
+            {
+              "ok": true,
+              "wall_s": 31.498,
+              "prompt_tokens": 92,
+              "cached_tokens": 0,
+              "completion_tokens": 491,
+              "reasoning_tokens": 144,
+              "prompt_ms": 523.2,
+              "predicted_ms": 30053.8,
+              "decode_tps": 15.8,
+              "finish_reason": "stop"
+            },
+            {
+              "ok": true,
+              "wall_s": 32.146,
+              "prompt_tokens": 86,
+              "cached_tokens": 0,
+              "completion_tokens": 512,
+              "reasoning_tokens": 144,
+              "prompt_ms": 585.4,
+              "predicted_ms": 28686.2,
+              "decode_tps": 17.3,
+              "finish_reason": "length"
+            },
+            {
+              "ok": true,
+              "wall_s": 30.899,
+              "prompt_tokens": 88,
+              "cached_tokens": 0,
+              "completion_tokens": 444,
+              "reasoning_tokens": 144,
+              "prompt_ms": 690.1,
+              "predicted_ms": 28368.7,
+              "decode_tps": 15.1,
+              "finish_reason": "stop"
+            },
+            {
+              "ok": true,
+              "wall_s": 31.004,
+              "prompt_tokens": 89,
+              "cached_tokens": 0,
+              "completion_tokens": 416,
+              "reasoning_tokens": 40,
+              "prompt_ms": 408.8,
+              "predicted_ms": 26981.6,
+              "decode_tps": 15.4,
+              "finish_reason": "stop"
+            },
+            {
+              "ok": true,
+              "wall_s": 32.605,
+              "prompt_tokens": 86,
+              "cached_tokens": 0,
+              "completion_tokens": 508,
+              "reasoning_tokens": 144,
+              "prompt_ms": 360.1,
+              "predicted_ms": 31930.1,
+              "decode_tps": 15.4,
+              "finish_reason": "stop"
+            }
+          ]
+        }
+      },
+      "warm_bursts": {
+        "8": {
+          "n_agents": 8,
+          "ok_count": 8,
+          "needles_ok": 7,
+          "wall_s": 33.528,
+          "total_completion_tokens": 3701,
+          "aggregate_tps": 110.39,
+          "per_agent_tps_min": 13.9,
+          "per_agent_tps_avg": 16.46,
+          "per_agent_tps_max": 18.9,
+          "cached_pct_avg": 99.3,
+          "vram_after": {
+            "used_mib": 7101,
+            "free_mib": 795,
+            "total_mib": 8151,
+            "temp_c": 47.3
+          },
+          "free_ram_gib_after": 4.75,
+          "warmup": [
+            {
+              "agent": 1,
+              "ok": true,
+              "wall_s": 4.599,
+              "prompt_tokens": 9154,
+              "cached_tokens": 0,
+              "completion_tokens": 10,
+              "reasoning_tokens": 8,
+              "prompt_ms": 4327.6,
+              "predicted_ms": 253.7,
+              "decode_tps": 39.4,
+              "finish_reason": "stop"
+            },
+            {
+              "agent": 2,
+              "ok": true,
+              "wall_s": 4.239,
+              "prompt_tokens": 9154,
+              "cached_tokens": 0,
+              "completion_tokens": 3,
+              "reasoning_tokens": 1,
+              "prompt_ms": 4111.6,
+              "predicted_ms": 100.4,
+              "decode_tps": 29.9,
+              "finish_reason": "stop"
+            },
+            {
+              "agent": 3,
+              "ok": true,
+              "wall_s": 4.23,
+              "prompt_tokens": 9154,
+              "cached_tokens": 0,
+              "completion_tokens": 3,
+              "reasoning_tokens": 1,
+              "prompt_ms": 4154.9,
+              "predicted_ms": 52.8,
+              "decode_tps": 56.8,
+              "finish_reason": "stop"
+            },
+            {
+              "agent": 4,
+              "ok": true,
+              "wall_s": 4.818,
+              "prompt_tokens": 9154,
+              "cached_tokens": 0,
+              "completion_tokens": 34,
+              "reasoning_tokens": 32,
+              "prompt_ms": 4127.5,
+              "predicted_ms": 515.1,
+              "decode_tps": 34.9,
+              "finish_reason": "stop"
+            },
+            {
+              "agent": 5,
+              "ok": true,
+              "wall_s": 3.31,
+              "prompt_tokens": 9153,
+              "cached_tokens": 0,
+              "completion_tokens": 34,
+              "reasoning_tokens": 32,
+              "prompt_ms": 2816.5,
+              "predicted_ms": 361.9,
+              "decode_tps": 49.7,
+              "finish_reason": "stop"
+            },
+            {
+              "agent": 6,
+              "ok": true,
+              "wall_s": 3.028,
+              "prompt_tokens": 9154,
+              "cached_tokens": 0,
+              "completion_tokens": 5,
+              "reasoning_tokens": 3,
+              "prompt_ms": 2848.3,
+              "predicted_ms": 152.8,
+              "decode_tps": 32.7,
+              "finish_reason": "stop"
+            },
+            {
+              "agent": 7,
+              "ok": true,
+              "wall_s": 3.256,
+              "prompt_tokens": 9154,
+              "cached_tokens": 0,
+              "completion_tokens": 34,
+              "reasoning_tokens": 32,
+              "prompt_ms": 2846.6,
+              "predicted_ms": 255.8,
+              "decode_tps": 70.4,
+              "finish_reason": "stop"
+            },
+            {
+              "agent": 8,
+              "ok": true,
+              "wall_s": 3.859,
+              "prompt_tokens": 9154,
+              "cached_tokens": 0,
+              "completion_tokens": 3,
+              "reasoning_tokens": 1,
+              "prompt_ms": 3656.2,
+              "predicted_ms": 181.8,
+              "decode_tps": 16.5,
+              "finish_reason": "stop"
+            }
+          ],
+          "items": [
+            {
+              "agent": 1,
+              "needle": "AG01-CHK-00830",
+              "needle_ok": true,
+              "ok": true,
+              "wall_s": 32.513,
+              "prompt_tokens": 9215,
+              "cached_tokens": 9150,
+              "completion_tokens": 512,
+              "reasoning_tokens": 110,
+              "prompt_ms": 618.7,
+              "predicted_ms": 30818.8,
+              "decode_tps": 16.6,
+              "finish_reason": "length"
+            },
+            {
+              "agent": 2,
+              "needle": "AG02-CHK-00980",
+              "needle_ok": true,
+              "ok": true,
+              "wall_s": 32.438,
+              "prompt_tokens": 9215,
+              "cached_tokens": 9156,
+              "completion_tokens": 512,
+              "reasoning_tokens": 144,
+              "prompt_ms": 622.2,
+              "predicted_ms": 31294.5,
+              "decode_tps": 15.8,
+              "finish_reason": "length"
+            },
+            {
+              "agent": 3,
+              "needle": "AG03-CHK-01130",
+              "needle_ok": true,
+              "ok": true,
+              "wall_s": 33.525,
+              "prompt_tokens": 9215,
+              "cached_tokens": 9156,
+              "completion_tokens": 512,
+              "reasoning_tokens": 144,
+              "prompt_ms": 617.3,
+              "predicted_ms": 31200.6,
+              "decode_tps": 15.9,
+              "finish_reason": "length"
+            },
+            {
+              "agent": 4,
+              "needle": "AG04-CHK-01280",
+              "needle_ok": true,
+              "ok": true,
+              "wall_s": 31.907,
+              "prompt_tokens": 9215,
+              "cached_tokens": 9150,
+              "completion_tokens": 512,
+              "reasoning_tokens": 144,
+              "prompt_ms": 641.6,
+              "predicted_ms": 28188.2,
+              "decode_tps": 17.6,
+              "finish_reason": "length"
+            },
+            {
+              "agent": 5,
+              "needle": "AG05-CHK-01430",
+              "needle_ok": true,
+              "ok": true,
+              "wall_s": 33.381,
+              "prompt_tokens": 9214,
+              "cached_tokens": 9149,
+              "completion_tokens": 483,
+              "reasoning_tokens": 144,
+              "prompt_ms": 589.3,
+              "predicted_ms": 28473.4,
+              "decode_tps": 16.4,
+              "finish_reason": "stop"
+            },
+            {
+              "agent": 6,
+              "needle": "AG06-CHK-01580",
+              "needle_ok": true,
+              "ok": true,
+              "wall_s": 32.915,
+              "prompt_tokens": 9215,
+              "cached_tokens": 9150,
+              "completion_tokens": 512,
+              "reasoning_tokens": 144,
+              "prompt_ms": 546.7,
+              "predicted_ms": 29882.5,
+              "decode_tps": 16.6,
+              "finish_reason": "length"
+            },
+            {
+              "agent": 7,
+              "needle": "AG07-CHK-01730",
+              "needle_ok": false,
+              "ok": true,
+              "wall_s": 14.785,
+              "prompt_tokens": 9215,
+              "cached_tokens": 9150,
+              "completion_tokens": 146,
+              "reasoning_tokens": 144,
+              "prompt_ms": 594.0,
+              "predicted_ms": 9334.7,
+              "decode_tps": 13.9,
+              "finish_reason": "stop"
+            },
+            {
+              "agent": 8,
+              "needle": "AG08-CHK-01880",
+              "needle_ok": true,
+              "ok": true,
+              "wall_s": 30.336,
+              "prompt_tokens": 9215,
+              "cached_tokens": 9156,
+              "completion_tokens": 512,
+              "reasoning_tokens": 144,
+              "prompt_ms": 551.5,
+              "predicted_ms": 26175.2,
+              "decode_tps": 18.9,
+              "finish_reason": "length"
+            }
+          ]
+        }
+      },
+      "log_telemetry": {
+        "startup_lines": [
+          "[server] warning: full AVX-512 expert support is unavailable (requires VNNI and VBMI among other extensions). CPU experts default to AVX2. Some kernels may still use AVX-512",
+          "[server] ram      floor 5.4 GiB (0.0 file cache) of 20.5 GiB free commit charge, RAM copy target 14.1 GiB; 20.5 GiB of commit charge free out of 54.7 GiB (RAM plus page file), 47.9 GiB of RAM; a larger page file raises it",
+          "[server] placed   cuda0 5.2GiB 3.6s",
+          "[server] placed   ram 15.3GiB 11.5s",
+          "[server] loaded   20.6GiB 12.5s  cuda0=5.2GiB ram=15.4GiB",
+          "[server] kv       0.2/2.3GiB cuda0 elastic slots=8 ceiling=1048576",
+          "[server] slots    slots 8 × up to 262144 ctx, others queue",
+          "[server] weights  loaded, ctx=262144 images=on"
+        ],
+        "preempt_or_warn_count": 0,
+        "preempt_or_warn_sample": [],
+        "hit_pct_min": 8.1,
+        "hit_pct_avg": 50.5,
+        "pcie_pct_max": 0.0,
+        "ssd_pct_max": 7.3,
+        "acc_pct_avg": 79.7,
+        "live_total_tps_peak": 155
+      }
+    }
+  }
+}

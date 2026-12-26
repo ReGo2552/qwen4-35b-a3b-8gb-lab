@@ -1,0 +1,1329 @@
+{
+  "pi_tasks": [
+    "go_conc_0004",
+    "go_conc_0015",
+    "go_std_0001",
+    "go_std_0003",
+    "go_std_0018",
+    "go_std_0026"
+  ],
+  "workers_runs": {
+    "1": {
+      "workers": 1,
+      "wall_s": 112.65,
+      "summary": {
+        "total_tasks": 6,
+        "passed_tasks": 6,
+        "pass_rate": 1,
+        "avg_turns": 6.166666666666667,
+        "avg_completion_tokens": 1279.5,
+        "avg_reasoning_chars": 1449.3333333333333,
+        "edit_calls_total": 7,
+        "edit_errors_total": 1,
+        "edit_first_try_rate": 0.8571428571428571,
+        "write_calls_total": 0,
+        "blind_write_tasks": 0,
+        "cjk_affected_tasks": 0,
+        "cjk_chars_total": 0,
+        "by_category": {
+          "go": {
+            "total": 6,
+            "passed": 6,
+            "pass_rate": 1
+          }
+        }
+      },
+      "total_completion_tokens": 7677,
+      "effective_wall_tps": 68.15,
+      "vram_after": {
+        "used_mib": 7015,
+        "free_mib": 881,
+        "total_mib": 8151,
+        "temp_c": 43.1
+      },
+      "free_ram_gib_after": 9.47,
+      "live_total_tps_peak": 130,
+      "hit_pct_avg": 58.3,
+      "warns_count": 0,
+      "results": [
+        {
+          "task_id": "go_conc_0004",
+          "category": "go",
+          "difficulty": "medium",
+          "model": "qwen4-local",
+          "mode": "local",
+          "passed": true,
+          "agent_exit_code": 0,
+          "verify_exit_code": 0,
+          "agent_duration_ms": 11573,
+          "verify_duration_ms": 1570,
+          "turns": 4,
+          "prompt_tokens": 9558,
+          "completion_tokens": 498,
+          "metrics": {
+            "assistant_turns": 4,
+            "tool_calls_total": 3,
+            "tool_calls_by_name": {
+              "bash": 2,
+              "edit": 1
+            },
+            "edit_calls": 1,
+            "edit_errors": 0,
+            "edit_first_try_rate": 1,
+            "tool_errors_total": 0,
+            "has_recovery": false,
+            "blind_write": false,
+            "cjk_chars": 0,
+            "assistant_chars": 1226,
+            "reasoning_chars": 131,
+            "tool_output_chars": 2545
+          },
+          "verify_output": "ok  \texample.org/ttlmenu\t1.013s"
+        },
+        {
+          "task_id": "go_conc_0015",
+          "category": "go",
+          "difficulty": "medium",
+          "model": "qwen4-local",
+          "mode": "local",
+          "passed": true,
+          "agent_exit_code": 0,
+          "verify_exit_code": 0,
+          "agent_duration_ms": 13279,
+          "verify_duration_ms": 1548,
+          "turns": 5,
+          "prompt_tokens": 12035,
+          "completion_tokens": 938,
+          "metrics": {
+            "assistant_turns": 5,
+            "tool_calls_total": 7,
+            "tool_calls_by_name": {
+              "bash": 2,
+              "edit": 1,
+              "read": 4
+            },
+            "edit_calls": 1,
+            "edit_errors": 0,
+            "edit_first_try_rate": 1,
+            "tool_errors_total": 0,
+            "has_recovery": false,
+            "blind_write": false,
+            "cjk_chars": 0,
+            "assistant_chars": 1693,
+            "reasoning_chars": 811,
+            "tool_output_chars": 2738
+          },
+          "verify_output": "ok  \texample.org/deskleases\t1.013s"
+        },
+        {
+          "task_id": "go_std_0001",
+          "category": "go",
+          "difficulty": "medium",
+          "model": "qwen4-local",
+          "mode": "local",
+          "passed": true,
+          "agent_exit_code": 0,
+          "verify_exit_code": 0,
+          "agent_duration_ms": 27024,
+          "verify_duration_ms": 1592,
+          "turns": 8,
+          "prompt_tokens": 27913,
+          "completion_tokens": 2257,
+          "metrics": {
+            "assistant_turns": 8,
+            "tool_calls_total": 9,
+            "tool_calls_by_name": {
+              "bash": 5,
+              "edit": 1,
+              "read": 3
+            },
+            "edit_calls": 1,
+            "edit_errors": 0,
+            "edit_first_try_rate": 1,
+            "tool_errors_total": 1,
+            "has_recovery": true,
+            "blind_write": false,
+            "cjk_chars": 0,
+            "assistant_chars": 2558,
+            "reasoning_chars": 3493,
+            "tool_output_chars": 4062
+          },
+          "verify_output": "ok  \texample.org/stocktake\t1.013s"
+        },
+        {
+          "task_id": "go_std_0003",
+          "category": "go",
+          "difficulty": "easy",
+          "model": "qwen4-local",
+          "mode": "local",
+          "passed": true,
+          "agent_exit_code": 0,
+          "verify_exit_code": 0,
+          "agent_duration_ms": 28826,
+          "verify_duration_ms": 1596,
+          "turns": 10,
+          "prompt_tokens": 37434,
+          "completion_tokens": 2663,
+          "metrics": {
+            "assistant_turns": 10,
+            "tool_calls_total": 12,
+            "tool_calls_by_name": {
+              "bash": 6,
+              "edit": 2,
+              "read": 4
+            },
+            "edit_calls": 2,
+            "edit_errors": 1,
+            "edit_first_try_rate": 0.5,
+            "tool_errors_total": 3,
+            "has_recovery": true,
+            "blind_write": false,
+            "cjk_chars": 0,
+            "assistant_chars": 1702,
+            "reasoning_chars": 4034,
+            "tool_output_chars": 4336
+          },
+          "verify_output": "ok  \texample.org/calendarfeed\t1.013s"
+        },
+        {
+          "task_id": "go_std_0018",
+          "category": "go",
+          "difficulty": "easy",
+          "model": "qwen4-local",
+          "mode": "local",
+          "passed": true,
+          "agent_exit_code": 0,
+          "verify_exit_code": 0,
+          "agent_duration_ms": 9505,
+          "verify_duration_ms": 1641,
+          "turns": 5,
+          "prompt_tokens": 12288,
+          "completion_tokens": 605,
+          "metrics": {
+            "assistant_turns": 5,
+            "tool_calls_total": 4,
+            "tool_calls_by_name": {
+              "bash": 3,
+              "edit": 1
+            },
+            "edit_calls": 1,
+            "edit_errors": 0,
+            "edit_first_try_rate": 1,
+            "tool_errors_total": 1,
+            "has_recovery": true,
+            "blind_write": false,
+            "cjk_chars": 0,
+            "assistant_chars": 1369,
+            "reasoning_chars": 0,
+            "tool_output_chars": 3406
+          },
+          "verify_output": "ok  \texample.org/blanksheet\t1.013s"
+        },
+        {
+          "task_id": "go_std_0026",
+          "category": "go",
+          "difficulty": "easy",
+          "model": "qwen4-local",
+          "mode": "local",
+          "passed": true,
+          "agent_exit_code": 0,
+          "verify_exit_code": 0,
+          "agent_duration_ms": 10771,
+          "verify_duration_ms": 1570,
+          "turns": 5,
+          "prompt_tokens": 11376,
+          "completion_tokens": 716,
+          "metrics": {
+            "assistant_turns": 5,
+            "tool_calls_total": 5,
+            "tool_calls_by_name": {
+              "bash": 2,
+              "edit": 1,
+              "read": 2
+            },
+            "edit_calls": 1,
+            "edit_errors": 0,
+            "edit_first_try_rate": 1,
+            "tool_errors_total": 1,
+            "has_recovery": true,
+            "blind_write": false,
+            "cjk_chars": 0,
+            "assistant_chars": 1614,
+            "reasoning_chars": 227,
+            "tool_output_chars": 2260
+          },
+          "verify_output": "ok  \texample.org/cutlist\t1.013s"
+        }
+      ],
+      "speedup_vs_w1": 1.0
+    },
+    "2": {
+      "workers": 2,
+      "wall_s": 100.07,
+      "summary": {
+        "total_tasks": 6,
+        "passed_tasks": 6,
+        "pass_rate": 1,
+        "avg_turns": 6.333333333333333,
+        "avg_completion_tokens": 1400.6666666666667,
+        "avg_reasoning_chars": 1567.5,
+        "edit_calls_total": 6,
+        "edit_errors_total": 0,
+        "edit_first_try_rate": 1,
+        "write_calls_total": 0,
+        "blind_write_tasks": 0,
+        "cjk_affected_tasks": 0,
+        "cjk_chars_total": 0,
+        "by_category": {
+          "go": {
+            "total": 6,
+            "passed": 6,
+            "pass_rate": 1
+          }
+        }
+      },
+      "total_completion_tokens": 8404,
+      "effective_wall_tps": 83.98,
+      "vram_after": {
+        "used_mib": 7036,
+        "free_mib": 860,
+        "total_mib": 8151,
+        "temp_c": 45.8
+      },
+      "free_ram_gib_after": 9.12,
+      "live_total_tps_peak": 124,
+      "hit_pct_avg": 56.4,
+      "warns_count": 0,
+      "results": [
+        {
+          "task_id": "go_conc_0004",
+          "category": "go",
+          "difficulty": "medium",
+          "model": "qwen4-local",
+          "mode": "local",
+          "passed": true,
+          "agent_exit_code": 0,
+          "verify_exit_code": 0,
+          "agent_duration_ms": 14004,
+          "verify_duration_ms": 1766,
+          "turns": 4,
+          "prompt_tokens": 8828,
+          "completion_tokens": 471,
+          "metrics": {
+            "assistant_turns": 4,
+            "tool_calls_total": 3,
+            "tool_calls_by_name": {
+              "bash": 2,
+              "edit": 1
+            },
+            "edit_calls": 1,
+            "edit_errors": 0,
+            "edit_first_try_rate": 1,
+            "tool_errors_total": 0,
+            "has_recovery": false,
+            "blind_write": false,
+            "cjk_chars": 0,
+            "assistant_chars": 1203,
+            "reasoning_chars": 142,
+            "tool_output_chars": 1963
+          },
+          "verify_output": "ok  \texample.org/ttlmenu\t1.016s"
+        },
+        {
+          "task_id": "go_conc_0015",
+          "category": "go",
+          "difficulty": "medium",
+          "model": "qwen4-local",
+          "mode": "local",
+          "passed": true,
+          "agent_exit_code": 0,
+          "verify_exit_code": 0,
+          "agent_duration_ms": 38438,
+          "verify_duration_ms": 1624,
+          "turns": 6,
+          "prompt_tokens": 17837,
+          "completion_tokens": 1721,
+          "metrics": {
+            "assistant_turns": 6,
+            "tool_calls_total": 8,
+            "tool_calls_by_name": {
+              "bash": 3,
+              "edit": 1,
+              "read": 4
+            },
+            "edit_calls": 1,
+            "edit_errors": 0,
+            "edit_first_try_rate": 1,
+            "tool_errors_total": 0,
+            "has_recovery": false,
+            "blind_write": false,
+            "cjk_chars": 0,
+            "assistant_chars": 1742,
+            "reasoning_chars": 1672,
+            "tool_output_chars": 2970
+          },
+          "verify_output": "ok  \texample.org/deskleases\t1.013s"
+        },
+        {
+          "task_id": "go_std_0001",
+          "category": "go",
+          "difficulty": "medium",
+          "model": "qwen4-local",
+          "mode": "local",
+          "passed": true,
+          "agent_exit_code": 0,
+          "verify_exit_code": 0,
+          "agent_duration_ms": 43884,
+          "verify_duration_ms": 1785,
+          "turns": 7,
+          "prompt_tokens": 23942,
+          "completion_tokens": 2083,
+          "metrics": {
+            "assistant_turns": 7,
+            "tool_calls_total": 8,
+            "tool_calls_by_name": {
+              "bash": 4,
+              "edit": 1,
+              "read": 3
+            },
+            "edit_calls": 1,
+            "edit_errors": 0,
+            "edit_first_try_rate": 1,
+            "tool_errors_total": 1,
+            "has_recovery": true,
+            "blind_write": false,
+            "cjk_chars": 0,
+            "assistant_chars": 2756,
+            "reasoning_chars": 2871,
+            "tool_output_chars": 4378
+          },
+          "verify_output": "ok  \texample.org/stocktake\t1.014s"
+        },
+        {
+          "task_id": "go_std_0003",
+          "category": "go",
+          "difficulty": "easy",
+          "model": "qwen4-local",
+          "mode": "local",
+          "passed": true,
+          "agent_exit_code": 0,
+          "verify_exit_code": 0,
+          "agent_duration_ms": 34278,
+          "verify_duration_ms": 1730,
+          "turns": 8,
+          "prompt_tokens": 26124,
+          "completion_tokens": 1660,
+          "metrics": {
+            "assistant_turns": 8,
+            "tool_calls_total": 9,
+            "tool_calls_by_name": {
+              "bash": 5,
+              "edit": 1,
+              "read": 3
+            },
+            "edit_calls": 1,
+            "edit_errors": 0,
+            "edit_first_try_rate": 1,
+            "tool_errors_total": 1,
+            "has_recovery": true,
+            "blind_write": false,
+            "cjk_chars": 0,
+            "assistant_chars": 1149,
+            "reasoning_chars": 3191,
+            "tool_output_chars": 3897
+          },
+          "verify_output": "ok  \texample.org/calendarfeed\t1.017s"
+        },
+        {
+          "task_id": "go_std_0018",
+          "category": "go",
+          "difficulty": "easy",
+          "model": "qwen4-local",
+          "mode": "local",
+          "passed": true,
+          "agent_exit_code": 0,
+          "verify_exit_code": 0,
+          "agent_duration_ms": 23149,
+          "verify_duration_ms": 1806,
+          "turns": 7,
+          "prompt_tokens": 16395,
+          "completion_tokens": 1052,
+          "metrics": {
+            "assistant_turns": 7,
+            "tool_calls_total": 7,
+            "tool_calls_by_name": {
+              "bash": 4,
+              "edit": 1,
+              "read": 2
+            },
+            "edit_calls": 1,
+            "edit_errors": 0,
+            "edit_first_try_rate": 1,
+            "tool_errors_total": 2,
+            "has_recovery": true,
+            "blind_write": false,
+            "cjk_chars": 0,
+            "assistant_chars": 1658,
+            "reasoning_chars": 291,
+            "tool_output_chars": 1784
+          },
+          "verify_output": "ok  \texample.org/blanksheet\t1.018s"
+        },
+        {
+          "task_id": "go_std_0026",
+          "category": "go",
+          "difficulty": "easy",
+          "model": "qwen4-local",
+          "mode": "local",
+          "passed": true,
+          "agent_exit_code": 0,
+          "verify_exit_code": 0,
+          "agent_duration_ms": 20506,
+          "verify_duration_ms": 1557,
+          "turns": 6,
+          "prompt_tokens": 15928,
+          "completion_tokens": 1417,
+          "metrics": {
+            "assistant_turns": 6,
+            "tool_calls_total": 6,
+            "tool_calls_by_name": {
+              "bash": 3,
+              "edit": 1,
+              "read": 2
+            },
+            "edit_calls": 1,
+            "edit_errors": 0,
+            "edit_first_try_rate": 1,
+            "tool_errors_total": 2,
+            "has_recovery": true,
+            "blind_write": false,
+            "cjk_chars": 0,
+            "assistant_chars": 2281,
+            "reasoning_chars": 1238,
+            "tool_output_chars": 2524
+          },
+          "verify_output": "ok  \texample.org/cutlist\t1.013s"
+        }
+      ],
+      "speedup_vs_w1": 1.13
+    },
+    "3": {
+      "workers": 3,
+      "wall_s": 95.48,
+      "summary": {
+        "total_tasks": 6,
+        "passed_tasks": 6,
+        "pass_rate": 1,
+        "avg_turns": 5.5,
+        "avg_completion_tokens": 1396.5,
+        "avg_reasoning_chars": 2217.3333333333335,
+        "edit_calls_total": 6,
+        "edit_errors_total": 0,
+        "edit_first_try_rate": 1,
+        "write_calls_total": 0,
+        "blind_write_tasks": 0,
+        "cjk_affected_tasks": 0,
+        "cjk_chars_total": 0,
+        "by_category": {
+          "go": {
+            "total": 6,
+            "passed": 6,
+            "pass_rate": 1
+          }
+        }
+      },
+      "total_completion_tokens": 8379,
+      "effective_wall_tps": 87.76,
+      "vram_after": {
+        "used_mib": 7006,
+        "free_mib": 890,
+        "total_mib": 8151,
+        "temp_c": 46.9
+      },
+      "free_ram_gib_after": 9.02,
+      "live_total_tps_peak": 133,
+      "hit_pct_avg": 54.8,
+      "warns_count": 0,
+      "results": [
+        {
+          "task_id": "go_conc_0004",
+          "category": "go",
+          "difficulty": "medium",
+          "model": "qwen4-local",
+          "mode": "local",
+          "passed": true,
+          "agent_exit_code": 0,
+          "verify_exit_code": 0,
+          "agent_duration_ms": 21626,
+          "verify_duration_ms": 1733,
+          "turns": 5,
+          "prompt_tokens": 10477,
+          "completion_tokens": 563,
+          "metrics": {
+            "assistant_turns": 5,
+            "tool_calls_total": 5,
+            "tool_calls_by_name": {
+              "bash": 2,
+              "edit": 1,
+              "read": 2
+            },
+            "edit_calls": 1,
+            "edit_errors": 0,
+            "edit_first_try_rate": 1,
+            "tool_errors_total": 0,
+            "has_recovery": false,
+            "blind_write": false,
+            "cjk_chars": 0,
+            "assistant_chars": 1187,
+            "reasoning_chars": 373,
+            "tool_output_chars": 1729
+          },
+          "verify_output": "ok  \texample.org/ttlmenu\t1.018s"
+        },
+        {
+          "task_id": "go_conc_0015",
+          "category": "go",
+          "difficulty": "medium",
+          "model": "qwen4-local",
+          "mode": "local",
+          "passed": true,
+          "agent_exit_code": 0,
+          "verify_exit_code": 0,
+          "agent_duration_ms": 23391,
+          "verify_duration_ms": 1816,
+          "turns": 5,
+          "prompt_tokens": 11949,
+          "completion_tokens": 707,
+          "metrics": {
+            "assistant_turns": 5,
+            "tool_calls_total": 6,
+            "tool_calls_by_name": {
+              "bash": 2,
+              "edit": 1,
+              "read": 3
+            },
+            "edit_calls": 1,
+            "edit_errors": 0,
+            "edit_first_try_rate": 1,
+            "tool_errors_total": 0,
+            "has_recovery": false,
+            "blind_write": false,
+            "cjk_chars": 0,
+            "assistant_chars": 1278,
+            "reasoning_chars": 525,
+            "tool_output_chars": 2699
+          },
+          "verify_output": "ok  \texample.org/deskleases\t1.015s"
+        },
+        {
+          "task_id": "go_std_0018",
+          "category": "go",
+          "difficulty": "easy",
+          "model": "qwen4-local",
+          "mode": "local",
+          "passed": true,
+          "agent_exit_code": 0,
+          "verify_exit_code": 0,
+          "agent_duration_ms": 15851,
+          "verify_duration_ms": 1763,
+          "turns": 4,
+          "prompt_tokens": 9785,
+          "completion_tokens": 509,
+          "metrics": {
+            "assistant_turns": 4,
+            "tool_calls_total": 3,
+            "tool_calls_by_name": {
+              "bash": 2,
+              "edit": 1
+            },
+            "edit_calls": 1,
+            "edit_errors": 0,
+            "edit_first_try_rate": 1,
+            "tool_errors_total": 1,
+            "has_recovery": true,
+            "blind_write": false,
+            "cjk_chars": 0,
+            "assistant_chars": 1145,
+            "reasoning_chars": 160,
+            "tool_output_chars": 3060
+          },
+          "verify_output": "ok  \texample.org/blanksheet\t1.016s"
+        },
+        {
+          "task_id": "go_std_0003",
+          "category": "go",
+          "difficulty": "easy",
+          "model": "qwen4-local",
+          "mode": "local",
+          "passed": true,
+          "agent_exit_code": 0,
+          "verify_exit_code": 0,
+          "agent_duration_ms": 46567,
+          "verify_duration_ms": 1781,
+          "turns": 5,
+          "prompt_tokens": 13752,
+          "completion_tokens": 1662,
+          "metrics": {
+            "assistant_turns": 5,
+            "tool_calls_total": 6,
+            "tool_calls_by_name": {
+              "bash": 2,
+              "edit": 1,
+              "read": 3
+            },
+            "edit_calls": 1,
+            "edit_errors": 0,
+            "edit_first_try_rate": 1,
+            "tool_errors_total": 1,
+            "has_recovery": true,
+            "blind_write": false,
+            "cjk_chars": 0,
+            "assistant_chars": 1290,
+            "reasoning_chars": 2936,
+            "tool_output_chars": 3510
+          },
+          "verify_output": "ok  \texample.org/calendarfeed\t1.017s"
+        },
+        {
+          "task_id": "go_std_0026",
+          "category": "go",
+          "difficulty": "easy",
+          "model": "qwen4-local",
+          "mode": "local",
+          "passed": true,
+          "agent_exit_code": 0,
+          "verify_exit_code": 0,
+          "agent_duration_ms": 35696,
+          "verify_duration_ms": 1692,
+          "turns": 6,
+          "prompt_tokens": 16431,
+          "completion_tokens": 1224,
+          "metrics": {
+            "assistant_turns": 6,
+            "tool_calls_total": 6,
+            "tool_calls_by_name": {
+              "bash": 2,
+              "edit": 1,
+              "read": 3
+            },
+            "edit_calls": 1,
+            "edit_errors": 0,
+            "edit_first_try_rate": 1,
+            "tool_errors_total": 1,
+            "has_recovery": true,
+            "blind_write": false,
+            "cjk_chars": 0,
+            "assistant_chars": 1787,
+            "reasoning_chars": 1605,
+            "tool_output_chars": 3792
+          },
+          "verify_output": "ok  \texample.org/cutlist\t1.015s"
+        },
+        {
+          "task_id": "go_std_0001",
+          "category": "go",
+          "difficulty": "medium",
+          "model": "qwen4-local",
+          "mode": "local",
+          "passed": true,
+          "agent_exit_code": 0,
+          "verify_exit_code": 0,
+          "agent_duration_ms": 92068,
+          "verify_duration_ms": 1572,
+          "turns": 8,
+          "prompt_tokens": 37069,
+          "completion_tokens": 3714,
+          "metrics": {
+            "assistant_turns": 8,
+            "tool_calls_total": 7,
+            "tool_calls_by_name": {
+              "bash": 6,
+              "edit": 1
+            },
+            "edit_calls": 1,
+            "edit_errors": 0,
+            "edit_first_try_rate": 1,
+            "tool_errors_total": 3,
+            "has_recovery": true,
+            "blind_write": false,
+            "cjk_chars": 0,
+            "assistant_chars": 2947,
+            "reasoning_chars": 7705,
+            "tool_output_chars": 4506
+          },
+          "verify_output": "ok  \texample.org/stocktake\t1.013s"
+        }
+      ],
+      "speedup_vs_w1": 1.18
+    },
+    "4": {
+      "workers": 4,
+      "wall_s": 112.16,
+      "summary": {
+        "total_tasks": 6,
+        "passed_tasks": 4,
+        "pass_rate": 0.6666666666666666,
+        "avg_turns": 6,
+        "avg_completion_tokens": 1827.6666666666667,
+        "avg_reasoning_chars": 3348.3333333333335,
+        "edit_calls_total": 6,
+        "edit_errors_total": 0,
+        "edit_first_try_rate": 1,
+        "write_calls_total": 0,
+        "blind_write_tasks": 0,
+        "cjk_affected_tasks": 1,
+        "cjk_chars_total": 2,
+        "by_category": {
+          "go": {
+            "total": 6,
+            "passed": 4,
+            "pass_rate": 0.6666666666666666
+          }
+        }
+      },
+      "total_completion_tokens": 10966,
+      "effective_wall_tps": 97.77,
+      "vram_after": {
+        "used_mib": 7007,
+        "free_mib": 889,
+        "total_mib": 8151,
+        "temp_c": 48.2
+      },
+      "free_ram_gib_after": 9.14,
+      "live_total_tps_peak": 150,
+      "hit_pct_avg": 54.3,
+      "warns_count": 0,
+      "results": [
+        {
+          "task_id": "go_conc_0004",
+          "category": "go",
+          "difficulty": "medium",
+          "model": "qwen4-local",
+          "mode": "local",
+          "passed": true,
+          "agent_exit_code": 0,
+          "verify_exit_code": 0,
+          "agent_duration_ms": 35156,
+          "verify_duration_ms": 1721,
+          "turns": 5,
+          "prompt_tokens": 11969,
+          "completion_tokens": 826,
+          "metrics": {
+            "assistant_turns": 5,
+            "tool_calls_total": 6,
+            "tool_calls_by_name": {
+              "bash": 2,
+              "edit": 1,
+              "read": 3
+            },
+            "edit_calls": 1,
+            "edit_errors": 0,
+            "edit_first_try_rate": 1,
+            "tool_errors_total": 0,
+            "has_recovery": false,
+            "blind_write": false,
+            "cjk_chars": 0,
+            "assistant_chars": 1673,
+            "reasoning_chars": 718,
+            "tool_output_chars": 2599
+          },
+          "verify_output": "ok  \texample.org/ttlmenu\t1.017s"
+        },
+        {
+          "task_id": "go_conc_0015",
+          "category": "go",
+          "difficulty": "medium",
+          "model": "qwen4-local",
+          "mode": "local",
+          "passed": true,
+          "agent_exit_code": 0,
+          "verify_exit_code": 0,
+          "agent_duration_ms": 36094,
+          "verify_duration_ms": 1740,
+          "turns": 5,
+          "prompt_tokens": 12279,
+          "completion_tokens": 876,
+          "metrics": {
+            "assistant_turns": 5,
+            "tool_calls_total": 6,
+            "tool_calls_by_name": {
+              "bash": 2,
+              "edit": 1,
+              "read": 3
+            },
+            "edit_calls": 1,
+            "edit_errors": 0,
+            "edit_first_try_rate": 1,
+            "tool_errors_total": 0,
+            "has_recovery": false,
+            "blind_write": false,
+            "cjk_chars": 0,
+            "assistant_chars": 873,
+            "reasoning_chars": 1322,
+            "tool_output_chars": 2896
+          },
+          "verify_output": "ok  \texample.org/deskleases\t1.016s"
+        },
+        {
+          "task_id": "go_std_0001",
+          "category": "go",
+          "difficulty": "medium",
+          "model": "qwen4-local",
+          "mode": "local",
+          "passed": false,
+          "agent_exit_code": 0,
+          "verify_exit_code": 1,
+          "agent_duration_ms": 74675,
+          "verify_duration_ms": 827,
+          "turns": 8,
+          "prompt_tokens": 24137,
+          "completion_tokens": 1768,
+          "metrics": {
+            "assistant_turns": 8,
+            "tool_calls_total": 8,
+            "tool_calls_by_name": {
+              "bash": 4,
+              "edit": 1,
+              "read": 3
+            },
+            "edit_calls": 1,
+            "edit_errors": 0,
+            "edit_first_try_rate": 1,
+            "tool_errors_total": 1,
+            "has_recovery": false,
+            "blind_write": false,
+            "cjk_chars": 0,
+            "assistant_chars": 2517,
+            "reasoning_chars": 2725,
+            "tool_output_chars": 4160
+          },
+          "verify_output": "--- FAIL: TestHoldoutWriteInventory (0.00s)\n    --- FAIL: TestHoldoutWriteInventory/alternate_order (0.00s)\n        zz_eval_gwAGwqeP_test.go:29: unexpected error: strconv.ParseInt: parsing \"hello\": invalid syntax\n    --- FAIL: TestHoldoutWriteInventory/mixed (0.00s)\n        zz_eval_gwAGwqeP_test.go:...",
+          "error": "verify: exit status 1"
+        },
+        {
+          "task_id": "go_std_0018",
+          "category": "go",
+          "difficulty": "easy",
+          "model": "qwen4-local",
+          "mode": "local",
+          "passed": true,
+          "agent_exit_code": 0,
+          "verify_exit_code": 0,
+          "agent_duration_ms": 37895,
+          "verify_duration_ms": 1816,
+          "turns": 5,
+          "prompt_tokens": 12926,
+          "completion_tokens": 1083,
+          "metrics": {
+            "assistant_turns": 5,
+            "tool_calls_total": 6,
+            "tool_calls_by_name": {
+              "bash": 2,
+              "edit": 1,
+              "read": 3
+            },
+            "edit_calls": 1,
+            "edit_errors": 0,
+            "edit_first_try_rate": 1,
+            "tool_errors_total": 1,
+            "has_recovery": true,
+            "blind_write": false,
+            "cjk_chars": 0,
+            "assistant_chars": 1702,
+            "reasoning_chars": 571,
+            "tool_output_chars": 3281
+          },
+          "verify_output": "ok  \texample.org/blanksheet\t1.020s"
+        },
+        {
+          "task_id": "go_std_0003",
+          "category": "go",
+          "difficulty": "easy",
+          "model": "qwen4-local",
+          "mode": "local",
+          "passed": true,
+          "agent_exit_code": 0,
+          "verify_exit_code": 0,
+          "agent_duration_ms": 96999,
+          "verify_duration_ms": 1770,
+          "turns": 7,
+          "prompt_tokens": 26892,
+          "completion_tokens": 3103,
+          "metrics": {
+            "assistant_turns": 7,
+            "tool_calls_total": 8,
+            "tool_calls_by_name": {
+              "bash": 4,
+              "edit": 1,
+              "read": 3
+            },
+            "edit_calls": 1,
+            "edit_errors": 0,
+            "edit_first_try_rate": 1,
+            "tool_errors_total": 1,
+            "has_recovery": true,
+            "blind_write": false,
+            "cjk_chars": 0,
+            "assistant_chars": 1852,
+            "reasoning_chars": 7452,
+            "tool_output_chars": 3998
+          },
+          "verify_output": "ok  \texample.org/calendarfeed\t1.018s"
+        },
+        {
+          "task_id": "go_std_0026",
+          "category": "go",
+          "difficulty": "easy",
+          "model": "qwen4-local",
+          "mode": "local",
+          "passed": false,
+          "agent_exit_code": 0,
+          "verify_exit_code": 1,
+          "agent_duration_ms": 71591,
+          "verify_duration_ms": 577,
+          "turns": 6,
+          "prompt_tokens": 22167,
+          "completion_tokens": 3310,
+          "metrics": {
+            "assistant_turns": 6,
+            "tool_calls_total": 7,
+            "tool_calls_by_name": {
+              "bash": 3,
+              "edit": 1,
+              "read": 3
+            },
+            "edit_calls": 1,
+            "edit_errors": 0,
+            "edit_first_try_rate": 1,
+            "tool_errors_total": 1,
+            "has_recovery": false,
+            "blind_write": false,
+            "cjk_chars": 2,
+            "assistant_chars": 2901,
+            "reasoning_chars": 7302,
+            "tool_output_chars": 3824
+          },
+          "verify_output": "--- FAIL: TestHoldoutWriteCutlist (0.00s)\n    --- FAIL: TestHoldoutWriteCutlist/blank (0.00s)\n        zz_eval_JqTRkiFP_test.go:22: expected invalid input, got \"1\\n00:00:00,000 --> 00:00:01,000\\n    \\n\\n\"\nFAIL\nFAIL\texample.org/cutlist\t0.012s\nFAIL",
+          "error": "verify: exit status 1"
+        }
+      ],
+      "speedup_vs_w1": 1.0
+    }
+  },
+  "slots_3_fill": {
+    "slots": 3,
+    "prompt_cache": 8,
+    "load_s": 21.18,
+    "health": {
+      "status": "ok",
+      "max_context": 262144,
+      "model": "qwen4-local",
+      "images": true,
+      "api_key": false,
+      "loaded": true,
+      "loading": false,
+      "service": "basalt",
+      "percent": null,
+      "swap": null,
+      "total_slots": 3
+    },
+    "vram_idle": {
+      "used_mib": 7082,
+      "free_mib": 814,
+      "total_mib": 8151,
+      "temp_c": 35.7
+    },
+    "free_ram_gib_idle": 13.01,
+    "solo_short": {
+      "n_agents": 1,
+      "ok_count": 1,
+      "wall_s": 5.742,
+      "total_completion_tokens": 512,
+      "aggregate_tps": 89.17,
+      "per_agent_tps_min": 95.1,
+      "per_agent_tps_avg": 95.1,
+      "per_agent_tps_max": 95.1,
+      "per_agent_wall_avg": 5.74,
+      "per_agent_wall_max": 5.74,
+      "vram_after": {
+        "used_mib": 7033,
+        "free_mib": 863,
+        "total_mib": 8151,
+        "temp_c": 43.3
+      },
+      "free_ram_gib_after": 12.92,
+      "items": [
+        {
+          "ok": true,
+          "wall_s": 5.74,
+          "prompt_tokens": 88,
+          "cached_tokens": 0,
+          "completion_tokens": 512,
+          "reasoning_tokens": 144,
+          "prompt_ms": 365.9,
+          "predicted_ms": 5216.0,
+          "decode_tps": 95.1,
+          "finish_reason": "length"
+        }
+      ]
+    },
+    "short_bursts": {
+      "3": {
+        "n_agents": 3,
+        "ok_count": 3,
+        "wall_s": 11.341,
+        "total_completion_tokens": 1522,
+        "aggregate_tps": 134.2,
+        "per_agent_tps_min": 46.1,
+        "per_agent_tps_avg": 46.93,
+        "per_agent_tps_max": 48.5,
+        "per_agent_wall_avg": 11.28,
+        "per_agent_wall_max": 11.34,
+        "vram_after": {
+          "used_mib": 7119,
+          "free_mib": 777,
+          "total_mib": 8151,
+          "temp_c": 43.3
+        },
+        "free_ram_gib_after": 12.77,
+        "items": [
+          {
+            "ok": true,
+            "wall_s": 11.199,
+            "prompt_tokens": 88,
+            "cached_tokens": 84,
+            "completion_tokens": 498,
+            "reasoning_tokens": 144,
+            "prompt_ms": 141.3,
+            "predicted_ms": 10433.5,
+            "decode_tps": 46.2,
+            "finish_reason": "stop"
+          },
+          {
+            "ok": true,
+            "wall_s": 11.338,
+            "prompt_tokens": 83,
+            "cached_tokens": 0,
+            "completion_tokens": 512,
+            "reasoning_tokens": 144,
+            "prompt_ms": 393.2,
+            "predicted_ms": 10752.2,
+            "decode_tps": 46.1,
+            "finish_reason": "length"
+          },
+          {
+            "ok": true,
+            "wall_s": 11.291,
+            "prompt_tokens": 85,
+            "cached_tokens": 0,
+            "completion_tokens": 512,
+            "reasoning_tokens": 144,
+            "prompt_ms": 344.2,
+            "predicted_ms": 10223.9,
+            "decode_tps": 48.5,
+            "finish_reason": "length"
+          }
+        ]
+      }
+    },
+    "warm_bursts": {
+      "3": {
+        "n_agents": 3,
+        "ok_count": 3,
+        "needles_ok": 3,
+        "wall_s": 13.13,
+        "total_completion_tokens": 1536,
+        "aggregate_tps": 116.98,
+        "per_agent_tps_min": 42.4,
+        "per_agent_tps_avg": 43.63,
+        "per_agent_tps_max": 45.0,
+        "cached_pct_avg": 99.3,
+        "vram_after": {
+          "used_mib": 7114,
+          "free_mib": 782,
+          "total_mib": 8151,
+          "temp_c": 45.2
+        },
+        "free_ram_gib_after": 12.69,
+        "warmup": [
+          {
+            "agent": 1,
+            "ok": true,
+            "wall_s": 1.835,
+            "prompt_tokens": 9154,
+            "cached_tokens": 0,
+            "completion_tokens": 12,
+            "reasoning_tokens": 10,
+            "prompt_ms": 1624.7,
+            "predicted_ms": 192.5,
+            "decode_tps": 62.3,
+            "finish_reason": "stop"
+          },
+          {
+            "agent": 2,
+            "ok": true,
+            "wall_s": 1.71,
+            "prompt_tokens": 9154,
+            "cached_tokens": 0,
+            "completion_tokens": 5,
+            "reasoning_tokens": 3,
+            "prompt_ms": 1591.5,
+            "predicted_ms": 72.9,
+            "decode_tps": 68.6,
+            "finish_reason": "stop"
+          },
+          {
+            "agent": 3,
+            "ok": true,
+            "wall_s": 1.807,
+            "prompt_tokens": 9154,
+            "cached_tokens": 0,
+            "completion_tokens": 17,
+            "reasoning_tokens": 15,
+            "prompt_ms": 1580.4,
+            "predicted_ms": 204.2,
+            "decode_tps": 83.3,
+            "finish_reason": "stop"
+          }
+        ],
+        "items": [
+          {
+            "agent": 1,
+            "needle": "AG01-CHK-00830",
+            "needle_ok": true,
+            "ok": true,
+            "wall_s": 12.294,
+            "prompt_tokens": 9215,
+            "cached_tokens": 9150,
+            "completion_tokens": 512,
+            "reasoning_tokens": 144,
+            "prompt_ms": 495.3,
+            "predicted_ms": 11034.2,
+            "decode_tps": 45.0,
+            "finish_reason": "length"
+          },
+          {
+            "agent": 2,
+            "needle": "AG02-CHK-00980",
+            "needle_ok": true,
+            "ok": true,
+            "wall_s": 12.433,
+            "prompt_tokens": 9215,
+            "cached_tokens": 9150,
+            "completion_tokens": 512,
+            "reasoning_tokens": 144,
+            "prompt_ms": 504.2,
+            "predicted_ms": 11706.9,
+            "decode_tps": 42.4,
+            "finish_reason": "length"
+          },
+          {
+            "agent": 3,
+            "needle": "AG03-CHK-01130",
+            "needle_ok": true,
+            "ok": true,
+            "wall_s": 13.129,
+            "prompt_tokens": 9215,
+            "cached_tokens": 9150,
+            "completion_tokens": 512,
+            "reasoning_tokens": 144,
+            "prompt_ms": 512.2,
+            "predicted_ms": 11412.4,
+            "decode_tps": 43.5,
+            "finish_reason": "length"
+          }
+        ]
+      }
+    },
+    "log_telemetry": {
+      "startup_lines": [
+        "[server] warning: full AVX-512 expert support is unavailable (requires VNNI and VBMI among other extensions). CPU experts default to AVX2. Some kernels may still use AVX-512",
+        "[server] ram      floor 5.6 GiB (0.0 file cache) of 27.7 GiB free commit charge, RAM copy target 14.1 GiB; 27.7 GiB of commit charge free out of 54.7 GiB (RAM plus page file), 47.9 GiB of RAM; a larger page file raises it",
+        "[server] placed   cuda0 5.3GiB 3.6s",
+        "[server] placed   ram 17.4GiB 11.5s",
+        "[server] loaded   22.7GiB 13.0s  cuda0=5.3GiB ram=17.4GiB",
+        "[server] kv       0.2/1.7GiB cuda0 elastic slots=3 ceiling=786432",
+        "[server] slots    slots 3 × up to 262144 ctx, others queue",
+        "[server] weights  loaded, ctx=262144 images=on"
+      ],
+      "preempt_or_warn_count": 0,
+      "preempt_or_warn_sample": [],
+      "hit_pct_min": 21.1,
+      "hit_pct_avg": 59.2,
+      "pcie_pct_max": 0.0,
+      "ssd_pct_max": null,
+      "acc_pct_avg": 74.9,
+      "live_total_tps_peak": 161
+    }
+  },
+  "server_slots4": {
+    "load_s": 23.71,
+    "health": {
+      "status": "ok",
+      "max_context": 262144,
+      "model": "qwen4-local",
+      "images": true,
+      "api_key": false,
+      "loaded": true,
+      "loading": false,
+      "service": "basalt",
+      "percent": null,
+      "swap": null,
+      "total_slots": 4
+    },
+    "vram_idle": {
+      "used_mib": 7014,
+      "free_mib": 882,
+      "total_mib": 8151,
+      "temp_c": 37.9
+    },
+    "free_ram_idle": 11.0
+  },
+  "builder_reviewer_duo": {
+    "v1_hidden_pass": false,
+    "v1_hidden_detail": "Traceback (most recent call last):\n  File \"C:\\Users\\erik\\AppData\\Local\\Temp\\t22f-356qzi17\\mod.py\", line 170, in <module>\n    assert abs(mw.median(5.0) - 20.0) < 1e-6, f\"historical/future bug at ts=5.0: {mw.median(5.0)}\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: historical/future bug at ts=5.0: 25.0",
+    "reviewer_caught_on_v1": true,
+    "v2_hidden_pass": false,
+    "v2_hidden_detail": "Traceback (most recent call last):\n  File \"C:\\Users\\erik\\AppData\\Local\\Temp\\t22f-qp_ipfjm\\mod.py\", line 177, in <module>\n    assert abs(mw.median(5.0) - 20.0) < 1e-6, f\"historical/future bug at ts=5.0: {mw.median(5.0)}\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: historical/future bug at ts=5.0: 25.0",
+    "v2_reviewer_pass": false,
+    "turns": [
+      {
+        "step": "builder_v1",
+        "wall_s": 51.414,
+        "prompt_tokens": 353,
+        "cached_tokens": 0,
+        "completion_tokens": 6106,
+        "decode_tps": 120.3,
+        "prompt_ms": 643.5
+      },
+      {
+        "step": "reviewer_v1",
+        "wall_s": 37.493,
+        "prompt_tokens": 1901,
+        "cached_tokens": 0,
+        "completion_tokens": 4096,
+        "decode_tps": 112.4,
+        "prompt_ms": 1056.3
+      },
+      {
+        "step": "builder_v2",
+        "wall_s": 39.429,
+        "prompt_tokens": 2991,
+        "cached_tokens": 0,
+        "completion_tokens": 4651,
+        "decode_tps": 122.0,
+        "prompt_ms": 1273.8
+      },
+      {
+        "step": "reviewer_v2",
+        "wall_s": 3.925,
+        "prompt_tokens": 4637,
+        "cached_tokens": 0,
+        "completion_tokens": 214,
+        "decode_tps": 89.2,
+        "prompt_ms": 1517.2,
+        "verdict": "APPROVE — the updated module is syntactically valid and the earlier failure was caused by my own truncated test script, not by Builder's code.\nBoundary semantics are correct: `bisect_right` on both ends yields the exact `(ts - window_sec, ts]` window, out-of-order inserts are handled, nothing is ever pruned, and future points never leak; the ratings sign convention and mean-0 KKT constraint check out.\nShip it."
+      }
+    ]
+  }
+}

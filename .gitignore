@@ -7,4 +7,6 @@ dist/
 *.bin
 .DS_Store
 Thumbs.db
+__pycache__/
+*.pyc
 tests/01-go-single-turn/results/
