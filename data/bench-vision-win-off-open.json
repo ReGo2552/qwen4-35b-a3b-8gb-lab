@@ -1,0 +1,109 @@
+{
+  "settings": {
+    "name": "win-off-open",
+    "model": "qwen",
+    "port": 18183,
+    "lora": true,
+    "long": true,
+    "text_only": true
+  },
+  "health": {
+    "status": "ok",
+    "max_context": 262144,
+    "model": "qwen",
+    "images": false,
+    "api_key": false,
+    "loaded": true,
+    "loading": false,
+    "service": "basalt",
+    "percent": null,
+    "swap": null
+  },
+  "runs": [
+    {
+      "case": "go",
+      "ram_free_mib": 6013,
+      "status": 200,
+      "ttft_s": 1.288,
+      "usage": {
+        "prompt_tokens": 60,
+        "completion_tokens": 256,
+        "total_tokens": 316,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "total_s": 4.441,
+      "answer": "# Потокобезопасный LRU-кэш с TTL на Go 1.22\n\n```go\npackage lrucache\n\nimport (\n\t\"container/list\"\n\t\"sync\"\n\t\"time\"\n)\n\n// entry — элемент кэша.\ntype entry[K comparable, V any] struct {\n\tkey       K\n\tvalue     V\n\texpiry    time.Time // time.Time{} означает «без TTL».\n\tlastAccess time.Time\n}\n\n// isExpired проверяет, истёк ли TTL.\nfunc (e *entry[K, V]) isExpired(now time.Time) bool {\n\treturn !e.expiry.IsZero() && now.After(e.expiry)\n}\n\n// Cache — потокобезопасный LRU-кэш с TTL.\n// K — тип ключа (comparable), V — тип значения.\ntype Cache[K comparable, V any] struct {\n\tmu         sync.RWMutex\n\tcapacity   int\n\tdefaultTTL time.Duration\n\titems      map[K]*list.Element // ключ → элемент двусвязного списка\n\torder      *list.List          // передний = MRU, задний = LRU\n\tnow        func() time.Time    //",
+      "server": "[server] s1 done  pp=60/0c 0.5s  tg=256 80.6t/s acc=50% dl=2.5  ttft=0.6s  end=length  hit=62.3%  pcie=0.0%"
+    },
+    {
+      "case": "32k_t1",
+      "ram_free_mib": 5840,
+      "status": 200,
+      "ttft_s": 10.05,
+      "usage": {
+        "prompt_tokens": 32503,
+        "completion_tokens": 256,
+        "total_tokens": 32759,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "total_s": 12.576,
+      "answer": "# Анализ структуры лога\n\n## Поля каждой записи\n\n| Поле | Пример | Описание |\n|---|---|---|\n| `timestamp` | `2026-12-14T10:00:00Z` | ISO 8601, UTC, интервал ровно 1 сек |\n| `worker` | `worker-0` … `worker-6` | 7 воркеров, round-robin |\n| `req_id` | `00000` … `00599` | 600 последовательных запросов |\n| `latency_ms` | `12` … `191` | задержка в мс |\n| `status` | `OK` / `RETRY` | статус обработки |\n| `module` | `sync_engine` | всегда один и тот же |\n| `batch` | `4` … `15` | циклически от 4 до 15 (12 значений) |\n| `bytes` | `1024` … `9199` | размер данных |\n\n## Ключевые наблюдения\n\n",
+      "server": "[server] s1 done  pp=32503/0c 10.0s 3246t/s  tg=256 100.5t/s acc=67% dl=3.1  ttft=10.0s  end=length  hit=66.1%  pcie=0.0%"
+    },
+    {
+      "case": "32k_t2",
+      "ram_free_mib": 7037,
+      "status": 200,
+      "ttft_s": 0.303,
+      "usage": {
+        "prompt_tokens": 32795,
+        "completion_tokens": 256,
+        "total_tokens": 33051,
+        "prompt_tokens_details": {
+          "cached_tokens": 32758
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "total_s": 2.536,
+      "answer": "```go\npackage logparser\n\nimport (\n\t\"fmt\"\n\t\"strconv\"\n\t\"strings\"\n\t\"time\"\n)\n\ntype LogEntry struct {\n\tTimestamp time.Time\n\tWorker    string\n\tReqID     string\n\tLatencyMs int\n\tStatus    string\n\tModule    string\n\tBatch     int\n\tBytes     int\n}\n\nfunc ParseLine(line string) (*LogEntry, error) {\n\tfields := strings.Fields(line)\n\tif len(fields) != 8 {\n\t\treturn nil, fmt.Errorf(\"expected 8 fields, got %d\", len(fields))\n\t}\n\n\tts, err := time.Parse(time.RFC3339, fields[0])\n\tif err != nil {\n\t\treturn nil, fmt.Errorf(\"bad timestamp %q: %w\", fields[0], err)\n\t}\n\n\tlatency, err := parseKeyValueInt(fields[3], \"latency_ms\")\n\tif err != nil {\n\t\treturn nil, err\n\t}\n\n\tbatch, err := parseKeyValueInt(fields[6], \"batch\")\n\tif err != nil {\n\t\treturn nil, err\n\t}\n\n\tbytes, err := parseKeyValueInt(fields[7],",
+      "server": "[server] s1 done  pp=32795/32758c 0.3s  tg=256 113.7t/s acc=78% dl=4.3  ttft=0.3s  end=length  hit=62.9%  pcie=0.0%"
+    },
+    {
+      "case": "32k_t3",
+      "ram_free_mib": 7038,
+      "status": 200,
+      "ttft_s": 0.33,
+      "usage": {
+        "prompt_tokens": 33087,
+        "completion_tokens": 256,
+        "total_tokens": 33343,
+        "prompt_tokens_details": {
+          "cached_tokens": 33050
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "total_s": 2.113,
+      "answer": "```go\npackage logparser\n\nimport (\n\t\"fmt\"\n\t\"math\"\n\t\"sort\"\n\t\"strconv\"\n\t\"strings\"\n\t\"time\"\n)\n\n// ---------- парсинг одной строки ----------\n\ntype LogEntry struct {\n\tTimestamp time.Time\n\tWorker    string\n\tReqID     string\n\tLatencyMs int\n\tStatus    string\n\tModule    string\n\tBatch     int\n\tBytes     int\n}\n\nfunc ParseLine(line string) (*LogEntry, error) {\n\tfields := strings.Fields(line)\n\tif len(fields) != 8 {\n\t\treturn nil, fmt.Errorf(\"expected 8 fields, got %d\", len(fields))\n\t}\n\n\tts, err := time.Parse(time.RFC3339, fields[0])\n\tif err != nil {\n\t\treturn nil, fmt.Errorf(\"bad timestamp %q: %w\", fields[0], err)\n\t}\n\n\tlatency, err := parseKVInt(fields[3], \"latency_ms\")\n\tif err != nil {\n\t\treturn nil, err\n\t}\n\n\tbatch, err := parseKVInt(fields[6], \"batch\")\n\tif err != nil {\n\t",
+      "server": "[server] s1 done  pp=33087/33050c 0.3s  tg=256 142.5t/s acc=90% dl=6.4  ttft=0.3s  end=length  hit=64.6%  pcie=0.0%"
+    }
+  ],
+  "startup": [
+    "[server] ram      floor 6.2 GiB (0.0 file cache) of 22.6 GiB free, 0.0 GiB experts on SSD, RAM copy target 14.3 GiB",
+    "[server] loaded   30.3GiB 18.5s  cuda0=4.8GiB ram=14.8GiB n-gram table=10.7GiB",
+    "[server] weights  loaded, ctx=262144 images=off"
+  ]
+}

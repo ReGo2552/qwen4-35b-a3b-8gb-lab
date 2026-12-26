@@ -1,15 +1,16 @@
 # Qwen4-35B-A3B on 8 GB VRAM (RTX 5060 + 48 GB RAM)
 
-> [Full Russian version: README.md](README.md) | [Global conclusions across 16 tests (RU): docs/conclusions.md](docs/conclusions.md) | [Runtime LoRA fork: basalt-qwen4-lora](https://github.com/ReGo2552/basalt-qwen4-lora) | [Live interactive showcase (built and deployed by Qwen4 itself under antislop rules): rego2552.github.io/qwen4-showcase](https://rego2552.github.io/qwen4-showcase/)
+> [Full Russian version: README.md](README.md) | [Global conclusions across 19 tests (RU): docs/conclusions.md](docs/conclusions.md) | [Runtime LoRA fork: basalt-qwen4-lora](https://github.com/ReGo2552/basalt-qwen4-lora) | [Live interactive showcase (built and deployed by Qwen4 itself under antislop rules): rego2552.github.io/qwen4-showcase](https://rego2552.github.io/qwen4-showcase/)
 
 Reproducible benchmarks, launcher scripts, troubleshooting notes, and agentic coding tests for Qwen4-35B-A3B (`Unsloth UD-IQ4_XS` and `NVFP4`) on an 8 GB VRAM desktop GPU (NVIDIA RTX 5060 8 GB, Ryzen 5 5600, 48 GB DDR4, 1 TB NVMe SSD, Windows 11 + WSL2 Ubuntu 24.04).
 
 We moved from `llama.cpp` (`b12995`) on an HDD to [Strata](https://github.com/Niko1221/Strata) (`0.2.29`, `strata-q4-lite 0.1.77` CUDA 13) and [Basalt](https://github.com/jesdga95/basalt) (`v0.7.3`, Blackwell `sm_120`, NVFP4 + DFlash 2) on NVMe, running coding agents through `pi` (`@earendil-works/pi-coding-agent`) and OpenCode.
 
-## Global Takeaways Across 16 Tests (TL;DR)
+## Global Takeaways Across 19 Tests (TL;DR)
 
 Full Russian breakdown and practical checklist: [docs/conclusions.md](docs/conclusions.md).
 
+- **Recommended daily Windows setup with Vision + LoRA (upstream Basalt `55b688b`, Tests 18–20):** native Windows build of upstream Basalt (which integrated runtime LoRA building on `basalt-qwen4-lora`) serves base (`qwen4-local`) and `OpenUncensored` (`qwen4-open`) simultaneously with PNG vision enabled on a single server (`127.0.0.1:8091`). Across 14 benchmarked profiles, [daily](configs/daily/daily.json) (`256K`, `MTP spec=4`, `kv=nvfp4`, `--ple-io direct`, `vision=dynamic`) won overall: ~22 s cold start, `16.2 GiB` free RAM (vs ~6 GiB with `ple-io=ram`), full prefix-cache reuse when switching base ↔ LoRA (`33,343 / 33,371` tokens, `~0.3 s` TTFT), and 100% accuracy on needle markers + PNG up to **227.8K** context. In the live agentic Vision-QA run ([Test 20](tests/20-basalt-vision-dashboard/REPORT.md): 122 turns, **38 PNGs** inspected via `read`, 136.9K peak context with `OpenUncensored`), decode stayed at **`110.2 tok/s` median (`155.6 tok/s` live peak, `0.0%` PCIe)** while the model spotted and fixed 4 real visual bugs between `v1` and `v2`.
 - **Best desktop setup on 8 GB VRAM + 48 GB RAM:** `Basalt v0.7.3` (`B5`: 256K, `NVFP4`, `DFlash 2`, `--ple-io ram`) + `pi 1.9.0` + LSP (`gopls`/`rust-analyzer`) + `thinking: medium`. Delivers steady `78-87 tok/s` up to `180K+` context, 26 s cold load, and `3,600-5,780 tok/s` cold prefill. Across 748 logged Basalt requests (Test 14), decode speed barely depends on prompt length (`r = -0.0689`, `p = 0.06`) and is driven primarily by `DFlash 2` acceptance (`r = 0.7991`, `R² = 63.9%`). `Strata A5` stays ~10% faster on long code decode (`86.5 tok/s`) and faster on short Russian prose.
 - **Runtime LoRA + prefix caching on 8 GB VRAM ([basalt-qwen4-lora](https://github.com/ReGo2552/basalt-qwen4-lora), Test 16):** native Windows build (`48 GB RAM`, `--ple-io ram`, `--lora-vram-mib 4`, coalesced routed LoRA `B`, live `DFlash 2` retention) eliminates the WSL2 256K slowdown completely: 0 experts on SSD, `1,338` VRAM expert slots, `2,070 tok/s` cold prefill, and `92.5-112.6 tok/s` decode on a 32.5K multi-turn dialog (`0.35-0.36 s` warm TTFT) with `OpenUncensored` (inside WSL2's ~23 GiB cap, `128K + MTP` remains best at `74-114 tok/s`).
 - **Where local Qwen4-35B-A3B reliably replaces cloud coding:** greenfield and brownfield engineering up to ~20K LOC in Go, Rust, TypeScript, C, Python, and Docker Compose whenever the agent has compiler, linter, unit test, and live-execution feedback. Moving from `OpenCode 128K high` to `pi 256K + gopls + medium` cut brownfield GPU time by 4.0x while producing 4.5x more code (Test 07 vs Test 06).
@@ -55,7 +56,7 @@ Session telemetry from `qwen4-agent.engine.log`:
 
 After testing the app in a browser, we sent a plain user-facing bug report (no file names or code hints) at ~95K context. The model independently fixed 4.5 of 5 reported issues on the first pass (swapped ray-tracer arguments, Gray-coded empirical BER and `Es/N0` theoretical BER alignment, mast-height LOS geometry, Canvas auto-scaling and unit formatting) and resolved the final ray-bounce multiplier bug in one short follow-up.
 
-## Summary of All 16 Tests (Full Reports in Russian)
+## Summary of All 19 Tests (Full Reports in Russian)
 
 | # | Test & artifacts | Engine / agent | GPU time | Peak ctx | Median decode | Short verdict |
 |---|---|---|---:|---:|---:|---|
@@ -75,3 +76,6 @@ After testing the app in a browser, we sent a plain user-facing bug report (no f
 | 14 | [Self-telemetry log analytics](tests/14-lab-logs-analytics-basalt/REPORT.md) ([app](tests/14-lab-logs-analytics-basalt/app/)) | Basalt `B5` / `pi -p` (no vision) | 12.36 min | 103.8K (0 comp.) | 78.5 tok/s | Best DS run: 748/748 requests parsed, 4.6 s auto-report rebuild, 9-10/12 clean PNGs |
 | 15 | [Basalt routed LoRA (`aa33b0f`)](tests/15-basalt-routed-lora-8gb/REPORT.md) | `basalt-qwen4-lora` (WSL2, no cache) | bench | 8K / 45K / 81K | 76-90 tok/s (8K) | Initial routed LoRA benchmark on 8 GB; documented 7.28 s warm TTFT penalty before prefix caching |
 | 16 | [LoRA + prefix cache (Windows vs WSL2)](tests/16-basalt-lora-prefix-cache-8gb/REPORT.md) | `basalt-qwen4-lora` `main` (`91473ce`) | bench | 128K / 256K (33K warm) | 92-113 tok/s (Win 256K) | Native Windows 256K + `--ple-io ram` + `--lora-vram-mib 4`: 0 SSD spill, 1,338 slots, 0.35 s TTFT |
+| 18 | [Vision + LoRA](tests/18-basalt-vision-multimodal/REPORT.md) | Basalt / pi | bench | 33.1K | see report | Windows base 9/9, fork rejects images with LoRA. Upstream with adapter 8/9 after restart |
+| 19 | [Windows daily profiles](tests/19-windows-daily-profiles/REPORT.md) | Upstream Basalt `55b688b` / `pi` | bench | 227.8K (PNG+LoRA) | 107-168 tok/s (32K) | Selected `daily`: `MTP spec=4`, `kv=nvfp4`, `ple-io=direct`, `vision=dynamic` (`16.2 GiB` free RAM, 100% pass at `227K`) |
+| 20 | [Vision + LoRA dashboard QA](tests/20-basalt-vision-dashboard/REPORT.md) ([app](tests/20-basalt-vision-dashboard/app/)) | Upstream `daily` (`OpenUncensored`) / `pi` | 13.71 min | 136.9K (38 PNGs, 0 comp.) | 110.2 tok/s (155.6 peak) | Closed-loop headless Chromium Vision QA: caught & fixed 4 visual bugs `v1→v2`; minor `1440px` table overflow left |

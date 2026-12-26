@@ -2,6 +2,8 @@
 
 Короткая шпаргалка для домашнего стенда (RTX 5060 8 ГБ + 48 ГБ RAM, нативный Windows-билд `basalt-qwen4-lora`).
 
+> **Актуальный повседневный вариант с Vision + LoRA (Тест 19):** если нужны одновременно изображения (`PNG`) и `OpenUncensored`, используйте нативный Windows upstream Basalt `55b688b` — команды `qwen-day` / `qwen-day-lora` (`http://127.0.0.1:8091/v1`, профиль [daily.json](../configs/daily/daily.json), лаунчер [qwen-day.ps1](../configs/launchers/qwen-day.ps1)). Подробности — в [Тесте 19](../tests/19-windows-daily-profiles/REPORT.md). Ниже описан запасной вариант на форке `basalt-qwen4-lora` (`8080`, с горячей подгрузкой нескольких адаптеров через `/v1/load_lora_adapter`, но без Vision при активной LoRA).
+
 ## 1. Запуск сервера (PowerShell)
 
 Из корня репозитория `e:\Dev\Projects\llm\qwen4-35b-a3b-8gb-lab`:

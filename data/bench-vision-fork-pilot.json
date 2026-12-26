@@ -1,0 +1,188 @@
+{
+  "settings": {
+    "name": "fork-pilot",
+    "model": "qwen",
+    "port": 18081,
+    "lora": false,
+    "long": false,
+    "text_only": false
+  },
+  "health": {
+    "status": "ok",
+    "max_context": 262144,
+    "model": "qwen",
+    "images": true,
+    "api_key": false,
+    "loaded": true,
+    "loading": false,
+    "service": "basalt",
+    "percent": null,
+    "swap": null
+  },
+  "runs": [
+    {
+      "case": "go",
+      "ram_free_mib": 5534,
+      "status": 200,
+      "ttft_s": 0.708,
+      "usage": {
+        "prompt_tokens": 60,
+        "completion_tokens": 256,
+        "total_tokens": 316,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "total_s": 4.323,
+      "answer": "# Потокобезопасный LRU-кэш с TTL на Go 1.22\n\n```go\npackage lrucache\n\nimport (\n\t\"container/list\"\n\t\"sync\"\n\t\"time\"\n)\n\n// entry — элемент кэша.\ntype entry[K comparable, V any] struct {\n\tkey       K\n\tvalue     V\n\texpiry    time.Time // time.Time{} означает «без TTL»\n\tlastAccess time.Time\n}\n\n// Cache — потокобезопасный LRU-кэш с TTL.\ntype Cache[K comparable, V any] struct {\n\tmu       sync.Mutex\n\tcapacity int\n\tdefaultTTL time.Duration\n\titems    map[K]*list.Element // ключ → элемент двусвязного списка\n\torder    *list.List          // передний = MRU, задний = LRU\n}\n\n// Option — функциональная опция для New.\ntype Option[K comparable, V any] func(*Cache[K, V])\n\n// WithDefaultTTL задаёт TTL по умолчанию для всех записей.\nfunc WithDefaultTTL[K comparable, V any](ttl time.Duration) Option[K, V] {\n\treturn func(c *Cache[K, V",
+      "server": "[server] s1 done  pp=60/0c 0.7s  tg=256 70.5t/s acc=56% dl=2.5  ttft=0.7s  end=length  hit=68.4%  pcie=0.0%  ssd=5.2%"
+    },
+    {
+      "case": "bars0",
+      "ram_free_mib": 5813,
+      "status": 200,
+      "ttft_s": 3.393,
+      "usage": {
+        "prompt_tokens": 562,
+        "completion_tokens": 12,
+        "total_tokens": 574,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "total_s": 3.557,
+      "answer": "40,80,20,60",
+      "expected": "40,80,20,60",
+      "correct": true,
+      "media": "[server] images=1 videos=0 image_tokens=510 vision_mode=dynamic media_ms=1726.6",
+      "server": "[server] s1 done  pp=562/0c 1.6s 346t/s  tg=12 67.5t/s acc=100% dl=4.0  ttft=1.7s  end=stop  hit=17.4%  pcie=0.0%  ssd=7.2%"
+    },
+    {
+      "case": "bars1",
+      "ram_free_mib": 4320,
+      "status": 200,
+      "ttft_s": 1.704,
+      "usage": {
+        "prompt_tokens": 562,
+        "completion_tokens": 12,
+        "total_tokens": 574,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "total_s": 1.855,
+      "answer": "60,20,80,40",
+      "expected": "60,20,80,40",
+      "correct": true,
+      "media": "[server] images=1 videos=0 image_tokens=510 vision_mode=dynamic media_ms=394.0",
+      "server": "[server] s1 done  pp=562/0c 1.3s 445t/s  tg=12 72.7t/s acc=91% dl=4.0  ttft=1.3s  end=stop  hit=31.7%  pcie=0.0%  ssd=6.3%"
+    },
+    {
+      "case": "ui0",
+      "ram_free_mib": 4102,
+      "status": 200,
+      "ttft_s": 2.237,
+      "usage": {
+        "prompt_tokens": 852,
+        "completion_tokens": 14,
+        "total_tokens": 866,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "total_s": 2.436,
+      "answer": "worker,LK-482,14:15",
+      "expected": "worker,LK-482,14:15",
+      "correct": true,
+      "media": "[server] images=1 videos=0 image_tokens=798 vision_mode=dynamic media_ms=763.2",
+      "server": "[server] s1 done  pp=852/0c 1.4s 594t/s  tg=14 64.8t/s acc=100% dl=3.5  ttft=1.5s  end=stop  hit=36.9%  pcie=0.0%  ssd=7.5%"
+    },
+    {
+      "case": "ui1",
+      "ram_free_mib": 4294,
+      "status": 200,
+      "ttft_s": 2.05,
+      "usage": {
+        "prompt_tokens": 852,
+        "completion_tokens": 14,
+        "total_tokens": 866,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "total_s": 2.231,
+      "answer": "auth,AN-294,14:21",
+      "expected": "auth,AN-294,14:21",
+      "correct": true,
+      "media": "[server] images=1 videos=0 image_tokens=798 vision_mode=dynamic media_ms=671.1",
+      "server": "[server] s1 done  pp=852/0c 1.3s 641t/s  tg=14 71.9t/s acc=92% dl=3.5  ttft=1.4s  end=stop  hit=44.5%  pcie=0.0%  ssd=6.7%"
+    },
+    {
+      "case": "line0",
+      "ram_free_mib": 4118,
+      "status": 200,
+      "ttft_s": 1.876,
+      "usage": {
+        "prompt_tokens": 556,
+        "completion_tokens": 3,
+        "total_tokens": 559,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "total_s": 1.925,
+      "answer": "НЕТ",
+      "expected": "НЕТ",
+      "correct": true,
+      "media": "[server] images=1 videos=0 image_tokens=510 vision_mode=dynamic media_ms=461.2",
+      "server": "[server] s1 done  pp=556/0c 1.4s 408t/s  tg=3 47.7t/s acc=100% dl=1.5  ttft=1.4s  end=stop  hit=58.3%  pcie=0.0%  ssd=6.3%"
+    },
+    {
+      "case": "line1",
+      "ram_free_mib": 4945,
+      "status": 200,
+      "ttft_s": 1.719,
+      "usage": {
+        "prompt_tokens": 556,
+        "completion_tokens": 5,
+        "total_tokens": 561,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "total_s": 1.778,
+      "answer": "2024",
+      "expected": "2024",
+      "correct": true,
+      "media": "[server] images=1 videos=0 image_tokens=510 vision_mode=dynamic media_ms=578.9",
+      "server": "[server] s1 done  pp=556/0c 1.1s 508t/s  tg=5 76.8t/s acc=100% dl=2.5  ttft=1.1s  end=stop  hit=60.8%  pcie=0.0%  ssd=5.0%"
+    }
+  ],
+  "startup": [
+    "[server] qwen  ctx=262144 kv=nvfp4 kv-resident=20480 ple-io=ram ram-reserve=3072MiB pool=4 drafter=dflash2 prompt-cache=6 lora-root=G:/models/Qwen4-35B-A3B-Basalt/adapters lora-vram=4MiB max-running=1 spec=8 temp=1.0 top_p=0.95 top_k=20 vision=gpu0",
+    "[server] ram      floor 9.6 GiB (3.6 file cache) of 17.3 GiB free, 7.1 GiB experts on SSD, RAM copy target 7.7 GiB",
+    "[server] loaded   23.1GiB 17.2s  cuda0=4.3GiB ram=8.1GiB n-gram table=10.7GiB",
+    "[server] weights  loaded, ctx=262144 images=on"
+  ]
+}

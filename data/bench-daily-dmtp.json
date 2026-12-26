@@ -1,0 +1,48 @@
+{
+  "profile": "dmtp",
+  "config": {
+    "version": 2,
+    "server": {
+      "host": "127.0.0.1",
+      "port": 18512
+    },
+    "models": [
+      {
+        "alias": "qwen4-local",
+        "model": "G:\\models\\Qwen4-35B-A3B-Basalt\\Qwen4-35B-A3B-NVFP4.basalt",
+        "max-running": 1,
+        "max-context": 262144,
+        "kv": "nvfp4",
+        "kv-resident": 20480,
+        "ple-io": "ram",
+        "pool-workers": 4,
+        "ram-reserve-mib": 3072,
+        "drafter": "dmtp",
+        "spec": 8,
+        "prompt-cache": 6,
+        "vision": "dynamic"
+      },
+      {
+        "alias": "qwen4-open",
+        "base": "qwen4-local",
+        "adapter": "G:\\models\\Qwen4-35B-A3B-Basalt\\adapters\\OpenUncensored\\adapter_model.safetensors"
+      }
+    ]
+  },
+  "before": {
+    "vram_free_mib": 7389,
+    "ram_free_mib": 40006
+  },
+  "runs": [],
+  "error": "startup failed",
+  "tail": [
+    "[server] legend   pp=prompt read  tg=generation  c=cached  acc=drafts accepted  dl=tokens per window  hit=expert cache  pcie=routed experts over PCIe",
+    "[server] ready    http://127.0.0.1:18512/v1  openai+anthropic  stats http://127.0.0.1:18512/",
+    "[server] qwen4-local  ctx=262144 kv=nvfp4 kv-resident=20480 ple-io=ram pool=4 ram-reserve=3072MiB drafter=dmtp prompt-cache=6 max-running=1 verify-window=8 temp=1.0 top_p=0.95 top_k=20 vision=gpu0",
+    "[server] engine log: C:\\Users\\erik\\.cache\\basalt\\2b6e2668d86e1b56\\engine.log",
+    "[server] adapter  qwen4-open, on qwen4-local: adapter_model.safetensors",
+    "[server] error: qwen4-local did not load: G:\\models\\Qwen4-35B-A3B-Basalt\\Qwen4-35B-A3B-NVFP4.basalt has no dmtp section",
+    "[server] engine log: C:\\Users\\erik\\.cache\\basalt\\2b6e2668d86e1b56\\engine.log",
+    "[server] stopped"
+  ]
+}

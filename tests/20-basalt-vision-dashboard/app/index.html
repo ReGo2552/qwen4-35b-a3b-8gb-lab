@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Basalt Telemetry Explorer</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <h1>Basalt Telemetry Explorer</h1>
+    <p class="sub">Qwen4-35B-A3B · RTX 8GB · bench-daily-*.json</p>
+  </div>
+  <div class="controls">
+    <div class="filter-group" id="drafterFilter" role="group" aria-label="Фильтр по драфтеру">
+      <button data-group="all" class="chip active">Все</button>
+      <button data-group="MTP" class="chip">MTP</button>
+      <button data-group="DFlash 2" class="chip">DFlash 2</button>
+      <button data-group="DMTP" class="chip">DMTP</button>
+    </div>
+    <button id="themeToggle" class="chip theme-btn" title="Переключить тему">🌙 Тёмная</button>
+  </div>
+</header>
+
+<main>
+  <section id="failedNote" class="note" hidden></section>
+
+  <section class="kpi-grid" id="kpiGrid" aria-label="KPI"></section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <h2>Время 5 ходов: LoRA vs база</h2>
+      <div class="legend" id="barLegend"></div>
+    </div>
+    <div class="chart" id="barChart"></div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <h2>Длинные прогоны: deep 97K · stretch 227K</h2>
+      <div class="legend" id="dualLegend"></div>
+    </div>
+    <div class="chart" id="dualChart"></div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <h2>Свободная RAM после загрузки vs время 5 ходов (LoRA)</h2>
+      <div class="legend" id="scatterLegend"></div>
+    </div>
+    <div class="chart" id="scatterChart"></div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head"><h2>Все профили</h2><span class="hint">клик по заголовку — сортировка</span></div>
+    <div class="table-wrap">
+      <table id="dataTable"></table>
+    </div>
+  </section>
+</main>
+
+<footer>Данные: <code>bench-daily-*.json</code> · сборка <code>build_data.py → data.js</code></footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

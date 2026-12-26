@@ -1,0 +1,20 @@
+{
+  "providers": {
+    "local18": {
+      "baseUrl": "http://127.0.0.1:18081/v1",
+      "api": "openai-completions",
+      "apiKey": "basalt-local",
+      "models": [
+        {
+          "id": "qwen",
+          "name": "Qwen4 vision test",
+          "input": ["text", "image"],
+          "contextWindow": 131072,
+          "maxTokens": 2048,
+          "reasoning": true,
+          "compat": {"supportsDeveloperRole": false, "supportsReasoningEffort": true}
+        }
+      ]
+    }
+  }
+}

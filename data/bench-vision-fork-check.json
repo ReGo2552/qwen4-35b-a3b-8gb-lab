@@ -1,0 +1,60 @@
+{
+  "settings": {
+    "name": "fork-check",
+    "model": "qwen",
+    "port": 18081,
+    "lora": true,
+    "long": false,
+    "text_only": false
+  },
+  "health": {
+    "status": "ok",
+    "max_context": 262144,
+    "model": "qwen",
+    "images": true,
+    "api_key": false,
+    "loaded": true,
+    "loading": false,
+    "service": "basalt",
+    "percent": null,
+    "swap": null
+  },
+  "runs": [
+    {
+      "case": "go",
+      "ram_free_mib": 6702,
+      "status": 200,
+      "ttft_s": 1.972,
+      "usage": {
+        "prompt_tokens": 60,
+        "completion_tokens": 256,
+        "total_tokens": 316,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "total_s": 6.988,
+      "answer": "# Потокобезопасный LRU-кэш с TTL на Go 1.22\n\n```go\npackage lru\n\nimport (\n\t\"container/list\"\n\t\"sync\"\n\t\"time\"\n)\n\n// entry — элемент кэша.\ntype entry[K comparable, V any] struct {\n\tkey       K\n\tvalue     V\n\texpiry    time.Time // time.Time{} означает «без TTL»\n}\n\n// Cache — потокобезопасный LRU-кэш с TTL.\ntype Cache[K comparable, V any] struct {\n\tmu       sync.Mutex\n\tcapacity int\n\tdefaultTTL time.Duration\n\titems    map[K]*list.Element // ключ → элемент двусвязного списка\n\torder    *list.List          // передний конец = MRU, задний = LRU\n}\n\n// New создаёт кэш заданной ёмкости.\n// Если defaultTTL ≤ 0, записи живут до вытеснения по LRU.\nfunc New[K comparable, V any](capacity int, defaultTTL time.Duration) *Cache[K, V] {\n\tif capacity < 1 {\n\t\tpanic(\"lru: capacity must be >= 1",
+      "server": "[server] s1 done  pp=60/0c 1.2s  tg=256 50.7t/s acc=53% dl=2.7  ttft=1.3s  end=length  hit=57.5%  pcie=0.0%  ssd=7.9%"
+    },
+    {
+      "case": "bars0",
+      "ram_free_mib": 5555,
+      "status": 400,
+      "error": "{\"error\": {\"type\": \"invalid_request_error\", \"message\": \"LoRA requests support text only\"}}",
+      "total_s": 0.003,
+      "answer": "",
+      "expected": "40,80,20,60",
+      "correct": false
+    }
+  ],
+  "startup": [
+    "[server] qwen  ctx=262144 kv=nvfp4 kv-resident=20480 ple-io=ram ram-reserve=3072MiB pool=4 drafter=dflash2 prompt-cache=6 lora-root=G:/models/Qwen4-35B-A3B-Basalt/adapters lora-vram=4MiB max-running=1 spec=8 temp=1.0 top_p=0.95 top_k=20 vision=gpu0",
+    "[server] ram      floor 9.6 GiB (3.6 file cache) of 17.3 GiB free, 7.1 GiB experts on SSD, RAM copy target 7.7 GiB",
+    "[server] loaded   23.1GiB 17.2s  cuda0=4.3GiB ram=8.1GiB n-gram table=10.7GiB",
+    "[server] weights  loaded, ctx=262144 images=on"
+  ]
+}

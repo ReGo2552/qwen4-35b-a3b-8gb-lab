@@ -1,0 +1,318 @@
+{
+  "settings": {
+    "name": "main-base",
+    "model": "qwen",
+    "port": 18081,
+    "lora": false,
+    "long": true,
+    "text_only": false
+  },
+  "health": {
+    "status": "ok",
+    "max_context": 131072,
+    "model": "qwen",
+    "images": true,
+    "api_key": false,
+    "loaded": true,
+    "loading": false,
+    "service": "basalt",
+    "percent": null,
+    "swap": null
+  },
+  "runs": [
+    {
+      "case": "go",
+      "ram_free_mib": 14692,
+      "status": 200,
+      "ttft_s": 0.788,
+      "usage": {
+        "prompt_tokens": 60,
+        "completion_tokens": 256,
+        "total_tokens": 316,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "total_s": 3.435,
+      "answer": "# Потокобезопасный LRU-кэш с TTL на Go 1.22\n\n```go\npackage lrucache\n\nimport (\n\t\"container/list\"\n\t\"sync\"\n\t\"time\"\n)\n\n// entry — элемент кэша.\ntype entry[K comparable, V any] struct {\n\tkey       K\n\tvalue     V\n\texpiry    time.Time // time.Time{} означает «без TTL»\n\tlastAccess time.Time\n}\n\n// Cache — потокобезопасный LRU-кэш с TTL.\ntype Cache[K comparable, V any] struct {\n\tmu       sync.Mutex\n\tcapacity int\n\tdefaultTTL time.Duration\n\titems    map[K]*list.Element // ключ → элемент двусвязного списка\n\torder    *list.List          // передний конец = MRU, задний = LRU\n}\n\n// Option — функциональная опция для New.\ntype Option[K comparable, V any] func(*Cache[K, V])\n\n// WithDefaultTTL задаёт TTL по умолчанию для всех записей.\nfunc WithDefaultTTL[K comparable, V any](ttl time.Duration) Option[K, V] {\n\treturn func(c *Cache[K,",
+      "server": "[server] s1 done  pp=60/0c 0.7s  tg=256 97.9t/s acc=74% dl=2.3  ttft=0.8s  end=length  hit=65.9%  pcie=0.0%"
+    },
+    {
+      "case": "bars0",
+      "ram_free_mib": 14699,
+      "status": 200,
+      "ttft_s": 6.12,
+      "usage": {
+        "prompt_tokens": 562,
+        "completion_tokens": 12,
+        "total_tokens": 574,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "total_s": 6.282,
+      "answer": "40,80,20,60",
+      "expected": "40,80,20,60",
+      "correct": true,
+      "media": "[server] images=1 videos=0 image_tokens=510 vision_mode=dynamic media_ms=4012.1",
+      "server": "[server] s1 done  pp=562/0c 2.0s 280t/s  tg=12 70.9t/s acc=89% dl=3.0  ttft=2.5s  end=stop  hit=31.1%  pcie=0.0%"
+    },
+    {
+      "case": "bars1",
+      "ram_free_mib": 14471,
+      "status": 200,
+      "ttft_s": 2.738,
+      "usage": {
+        "prompt_tokens": 562,
+        "completion_tokens": 12,
+        "total_tokens": 574,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "total_s": 2.866,
+      "answer": "60,20,80,40",
+      "expected": "60,20,80,40",
+      "correct": true,
+      "media": "[server] images=1 videos=0 image_tokens=510 vision_mode=dynamic media_ms=897.3",
+      "server": "[server] s1 done  pp=562/0c 1.8s 316t/s  tg=12 90.6t/s acc=89% dl=3.0  ttft=1.8s  end=stop  hit=56.5%  pcie=0.0%"
+    },
+    {
+      "case": "ui0",
+      "ram_free_mib": 14449,
+      "status": 200,
+      "ttft_s": 3.234,
+      "usage": {
+        "prompt_tokens": 852,
+        "completion_tokens": 14,
+        "total_tokens": 866,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "total_s": 3.377,
+      "answer": "worker,LK-482,14:15",
+      "expected": "worker,LK-482,14:15",
+      "correct": true,
+      "media": "[server] images=1 videos=0 image_tokens=798 vision_mode=dynamic media_ms=1093.7",
+      "server": "[server] s1 done  pp=852/0c 2.1s 411t/s  tg=14 95.9t/s acc=100% dl=3.5  ttft=2.1s  end=stop  hit=53.5%  pcie=0.0%"
+    },
+    {
+      "case": "ui1",
+      "ram_free_mib": 14430,
+      "status": 200,
+      "ttft_s": 3.155,
+      "usage": {
+        "prompt_tokens": 852,
+        "completion_tokens": 14,
+        "total_tokens": 866,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "total_s": 3.27,
+      "answer": "auth,AN-294,14:21",
+      "expected": "auth,AN-294,14:21",
+      "correct": true,
+      "media": "[server] images=1 videos=0 image_tokens=798 vision_mode=dynamic media_ms=960.0",
+      "server": "[server] s1 done  pp=852/0c 2.0s 416t/s  tg=14 123.6t/s acc=100% dl=3.5  ttft=2.1s  end=stop  hit=67.8%  pcie=0.0%"
+    },
+    {
+      "case": "legend0",
+      "ram_free_mib": 14442,
+      "status": 200,
+      "ttft_s": 3.313,
+      "usage": {
+        "prompt_tokens": 931,
+        "completion_tokens": 2,
+        "total_tokens": 933,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "total_s": 3.341,
+      "answer": "ДА",
+      "expected": "ДА",
+      "correct": true,
+      "media": "[server] images=1 videos=0 image_tokens=880 vision_mode=dynamic media_ms=981.7",
+      "server": "[server] s1 done  pp=931/0c 2.2s 420t/s  tg=2 70.4t/s  ttft=2.2s  end=stop  hit=76.9%  pcie=0.0%"
+    },
+    {
+      "case": "legend1",
+      "ram_free_mib": 14421,
+      "status": 200,
+      "ttft_s": 3.048,
+      "usage": {
+        "prompt_tokens": 931,
+        "completion_tokens": 3,
+        "total_tokens": 934,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "total_s": 3.114,
+      "answer": " НЕТ",
+      "expected": "НЕТ",
+      "correct": true,
+      "media": "[server] images=1 videos=0 image_tokens=880 vision_mode=dynamic media_ms=741.8",
+      "server": "[server] s1 done  pp=931/0c 2.2s 418t/s  tg=3 46.3t/s acc=33% dl=1.5  ttft=2.2s  end=stop  hit=61.6%  pcie=0.0%"
+    },
+    {
+      "case": "showcase",
+      "ram_free_mib": 14484,
+      "status": 200,
+      "ttft_s": 3.969,
+      "usage": {
+        "prompt_tokens": 1372,
+        "completion_tokens": 14,
+        "total_tokens": 1386,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "total_s": 4.118,
+      "answer": "Тёмная тема|949-1197",
+      "expected": "Тёмная тема|949-1197",
+      "correct": true,
+      "media": "[server] images=1 videos=0 image_tokens=1305 vision_mode=dynamic media_ms=1200.3",
+      "server": "[server] s1 done  pp=1372/0c 2.7s 513t/s  tg=14 96.4t/s acc=89% dl=2.3  ttft=2.7s  end=stop  hit=65.3%  pcie=0.0%"
+    },
+    {
+      "case": "line0",
+      "ram_free_mib": 14454,
+      "status": 200,
+      "ttft_s": 2.572,
+      "usage": {
+        "prompt_tokens": 556,
+        "completion_tokens": 3,
+        "total_tokens": 559,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "total_s": 2.63,
+      "answer": "НЕТ",
+      "expected": "НЕТ",
+      "correct": true,
+      "media": "[server] images=1 videos=0 image_tokens=510 vision_mode=dynamic media_ms=643.7",
+      "server": "[server] s1 done  pp=556/0c 1.9s 298t/s  tg=3 52.0t/s acc=100% dl=1.5  ttft=1.9s  end=stop  hit=65.9%  pcie=0.0%"
+    },
+    {
+      "case": "line1",
+      "ram_free_mib": 14453,
+      "status": 200,
+      "ttft_s": 2.311,
+      "usage": {
+        "prompt_tokens": 556,
+        "completion_tokens": 5,
+        "total_tokens": 561,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "total_s": 2.365,
+      "answer": "2024",
+      "expected": "2024",
+      "correct": true,
+      "media": "[server] images=1 videos=0 image_tokens=510 vision_mode=dynamic media_ms=337.0",
+      "server": "[server] s1 done  pp=556/0c 1.9s 291t/s  tg=5 95.8t/s acc=100% dl=2.5  ttft=1.9s  end=stop  hit=71.2%  pcie=0.0%"
+    },
+    {
+      "case": "32k_t1",
+      "ram_free_mib": 14447,
+      "status": 200,
+      "ttft_s": 21.293,
+      "usage": {
+        "prompt_tokens": 32503,
+        "completion_tokens": 256,
+        "total_tokens": 32759,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "total_s": 23.839,
+      "answer": "## Структура лога\n\nКаждая строка содержит **8 полей**, разделённых пробелом:\n\n| Поле | Пример | Описание |\n|---|---|---|\n| `timestamp` | `2026-12-14T10:00:00Z` | ISO 8601, UTC, точность до секунды |\n| `worker` | `worker-0` … `worker-6` | 7 воркеров, round-robin |\n| `req_id` | `00000` … `00599` | Последовательный, без пропусков |\n| `latency_ms` | `12` … `191` | Задержка в миллисекундах |\n| `status` | `OK` / `RETRY` | Бинарный статус |\n| `module` | `sync_engine` | Всегда один и тот же |\n| `batch` | `4` … `15` | Циклический, 12 значений |\n| `bytes` | `1024` … `9199` | Размер payload |",
+      "server": "[server] s1 done  pp=32503/0c 21.0s 1546t/s  tg=256 101.8t/s acc=74% dl=2.5  ttft=21.6s  end=length  hit=72.7%  pcie=0.0%  ssd=0.1%"
+    },
+    {
+      "case": "32k_t2",
+      "ram_free_mib": 14457,
+      "status": 200,
+      "ttft_s": 0.326,
+      "usage": {
+        "prompt_tokens": 32796,
+        "completion_tokens": 256,
+        "total_tokens": 33052,
+        "prompt_tokens_details": {
+          "cached_tokens": 32758
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "total_s": 2.571,
+      "answer": "```go\npackage main\n\nimport (\n\t\"fmt\"\n\t\"time\"\n)\n\ntype LogEntry struct {\n\tTimestamp time.Time\n\tWorker    string\n\tReqID     string\n\tLatencyMs int\n\tStatus    string\n\tModule    string\n\tBatch     int\n\tBytes     int\n}\n\nfunc ParseLogLine(line string) (*LogEntry, error) {\n\tfields := strings.Fields(line)\n\tif len(fields) != 8 {\n\t\treturn nil, fmt.Errorf(\"expected 8 fields, got %d\", len(fields))\n\t}\n\n\tts, err := time.Parse(time.RFC3339, fields[0])\n\tif err != nil {\n\t\treturn nil, fmt.Errorf(\"bad timestamp: %w\", err)\n\t}\n\n\tlatency, err := strconv.Atoi(fields[3])\n\tif err != nil {\n\t\treturn nil, fmt.Errorf(\"bad latency_ms: %w\", err)\n\t}\n\n\tbatch, err := strconv.Atoi(fields[6])\n\tif err != nil {\n\t\treturn nil, fmt.Errorf(\"bad batch: %w\", err)\n\t}\n\n\tbytes, err := strconv.Atoi(fields[7])\n\tif err !=",
+      "server": "[server] s1 done  pp=32796/32758c 0.3s  tg=256 115.6t/s acc=87% dl=3.4  ttft=0.3s  end=length  hit=66.5%  pcie=0.0%  ssd=0.0%"
+    },
+    {
+      "case": "32k_t3",
+      "ram_free_mib": 14454,
+      "status": 200,
+      "ttft_s": 0.322,
+      "usage": {
+        "prompt_tokens": 33088,
+        "completion_tokens": 256,
+        "total_tokens": 33344,
+        "prompt_tokens_details": {
+          "cached_tokens": 33051
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "total_s": 2.365,
+      "answer": "```go\npackage main\n\nimport (\n\t\"bufio\"\n\t\"fmt\"\n\t\"math\"\n\t\"os\"\n\t\"sort\"\n\t\"strconv\"\n\t\"strings\"\n\t\"time\"\n)\n\n// ── Парсинг одной строки ──────────────────────────────────────────────\n\ntype LogEntry struct {\n\tTimestamp time.Time\n\tWorker    string\n\tReqID     string\n\tLatencyMs int\n\tStatus    string\n\tModule    string\n\tBatch     int\n\tBytes     int\n}\n\nfunc ParseLogLine(line string) (*LogEntry, error) {\n\tf := strings.Fields(line)\n\tif len(f) != 8 {\n\t\treturn nil, fmt.Errorf(\"expected 8 fields, got %d\", len(f))\n\t}\n\n\tts, err := time.Parse(time.RFC3339, f[0])\n\tif err != nil {\n\t\treturn nil, fmt.Errorf(\"bad timestamp: %w\", err)\n\t}\n\n\tlatency, err := strconv.Atoi(f[3])\n\tif err != nil {\n\t\treturn nil, fmt.Errorf(\"bad latency_ms: %w\", err)\n\t}\n\n\tbatch, err :=",
+      "server": "[server] s1 done  pp=33088/33051c 0.3s  tg=256 127.0t/s acc=89% dl=3.9  ttft=0.3s  end=length  hit=68.6%  pcie=0.0%  ssd=0.0%"
+    }
+  ],
+  "startup": [
+    "[server] qwen  ctx=131072 kv=nvfp4 kv-resident=20480 ple-io=direct pool=4 drafter=mtp prompt-cache=1 max-running=1 verify-window=6 requested-spec=4 temp=1.0 top_p=0.95 top_k=20 vision=gpu0",
+    "[server] adapter  qwen-open, on qwen: adapter_model.safetensors",
+    "[server] ram      floor 4.9 GiB (0.5 file cache) of 17.9 GiB free, RAM copy target 13.0 GiB",
+    "[server] loaded   16.3GiB 50.2s  cuda0=5.4GiB ram=10.9GiB",
+    "[server] weights  loaded, ctx=131072 images=on"
+  ]
+}

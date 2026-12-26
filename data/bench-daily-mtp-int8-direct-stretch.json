@@ -1,0 +1,463 @@
+{
+  "profile": "mtp-int8-direct-stretch",
+  "config": {
+    "version": 2,
+    "server": {
+      "host": "127.0.0.1",
+      "port": 18551
+    },
+    "models": [
+      {
+        "alias": "qwen4-local",
+        "model": "G:\\models\\Qwen4-35B-A3B-Basalt\\Qwen4-35B-A3B-NVFP4.basalt",
+        "max-running": 1,
+        "max-context": 262144,
+        "kv": "int8",
+        "kv-resident": 20480,
+        "ple-io": "direct",
+        "pool-workers": 4,
+        "ram-reserve-mib": 3072,
+        "drafter": "mtp",
+        "spec": 4,
+        "prompt-cache": 6,
+        "vision": "dynamic"
+      },
+      {
+        "alias": "qwen4-open",
+        "base": "qwen4-local",
+        "adapter": "G:\\models\\Qwen4-35B-A3B-Basalt\\adapters\\OpenUncensored\\adapter_model.safetensors"
+      }
+    ]
+  },
+  "before": {
+    "vram_free_mib": 7185,
+    "ram_free_mib": 39162
+  },
+  "runs": [
+    {
+      "case": "warmup",
+      "model": "qwen4-local",
+      "ttft": 0.316,
+      "usage": {
+        "prompt_tokens": 31,
+        "completion_tokens": 4,
+        "total_tokens": 35,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "wall": 0.375,
+      "answer": "ГОТОВ",
+      "log": [
+        "[server] s1 done  pp=31/0c 0.3s  tg=4 54.8t/s acc=100% dl=2.0  ttft=0.3s  end=stop  hit=37.8%  pcie=0.0%"
+      ],
+      "decode": 54.8
+    },
+    {
+      "case": "go",
+      "model": "qwen4-open",
+      "ttft": 0.671,
+      "usage": {
+        "prompt_tokens": 60,
+        "completion_tokens": 256,
+        "total_tokens": 316,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "wall": 3.228,
+      "answer": "# Потокобезопасный LRU-кэш с TTL на Go 1.22\n\n```go\npackage lru\n\nimport (\n\t\"container/list\"\n\t\"sync\"\n\t\"time\"\n)\n\n// entry — элемент кэша.\ntype entry[K comparable, V any] struct {\n\tkey       K\n\tvalue     V\n\texpiry    time.Time // zero → без TTL\n\tlastAccess time.Time\n}\n\n// Cache — потокобезопасный LRU-кэш с TTL.\ntype Cache[K comparable, V any] struct {\n\tmu       sync.Mutex\n\tcapacity int\n\tttl      time.Duration\n\titems    map[K]*list.Element // быстрый доступ по ключу\n\torder    *list.List          // front = самый свежий, back = самый старый\n\tonEvict  func(K, V)          // опциональный callback\n}\n\n// Option — функциональная опция для настройки кэша.\ntype Option[K comparable, V any] func(*Cache[K, V])\n\n// WithTTL задаёт время жизни записей.\nfunc WithTTL[K comparable, V any](d time.Duration) Option[K, V] {\n\treturn func(c",
+      "log": [
+        "[server] s1 done  pp=60/0c 0.6s  tg=256 99.6t/s acc=69% dl=2.3  ttft=0.7s  end=length  hit=66.8%  pcie=0.0%"
+      ],
+      "decode": 99.6
+    },
+    {
+      "case": "ru",
+      "model": "qwen4-open",
+      "ttft": 0.64,
+      "usage": {
+        "prompt_tokens": 63,
+        "completion_tokens": 256,
+        "total_tokens": 319,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "wall": 3.303,
+      "answer": "# KV-кэш в трансформерах и квантизация до NVFP4\n\n---\n\n## Часть 1: Что такое KV-кэш и зачем он нужен\n\n### Механизм внимания (Attention)\n\nВ каждом слое трансформера механизм attention для **текущего** токена $t$ вычисляет:\n\n$$\\text{Attention}(Q, K, V) = \\text{softmax}\\!\\left(\\frac{Q K^\\top}{\\sqrt{d_k}}\\right) V$$\n\nГде:\n- **Q (Query)** — «вопрос» текущего токена\n- **K (Key)** — «ключи» всех токенов (включая текущий)\n- **V (Value)** — «значения» всех токенов\n\n### Проблема без кэша\n\nПри генерации **автогрессивно** мы порожаем токены по одному. На шаге $t$ у нас есть контекст $x_1, x_2, \\ldots, x_t$.\n\nБез KV-кэша на каждом шаге пришлось бы **заново** прогонять всю последовательность через все слои:\n\n```\n",
+      "log": [
+        "[server] s1 done  pp=63/0c 0.6s  tg=256 95.6t/s acc=63% dl=2.0  ttft=0.6s  end=length  hit=70.3%  pcie=0.0%"
+      ],
+      "decode": 95.6
+    },
+    {
+      "case": "png",
+      "model": "qwen4-open",
+      "ttft": 1.673,
+      "usage": {
+        "prompt_tokens": 840,
+        "completion_tokens": 6,
+        "total_tokens": 846,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "wall": 1.742,
+      "answer": "LK-482",
+      "expected": "LK-482",
+      "correct": true,
+      "log": [
+        "[server] images=1 videos=0 image_tokens=798 vision_mode=dynamic media_ms=325.0",
+        "[server] s1 done  pp=840/0c 1.3s 651t/s  tg=6 72.0t/s acc=100% dl=3.0  ttft=1.3s  end=stop  hit=21.9%  pcie=0.0%"
+      ],
+      "decode": 72.0
+    },
+    {
+      "case": "go",
+      "model": "qwen4-local",
+      "ttft": 0.512,
+      "usage": {
+        "prompt_tokens": 60,
+        "completion_tokens": 256,
+        "total_tokens": 316,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "wall": 2.805,
+      "answer": "# Потокобезопасный LRU-кэш с TTL на Go 1.22\n\n```go\npackage lrucache\n\nimport (\n\t\"container/list\"\n\t\"sync\"\n\t\"time\"\n)\n\n// entry — элемент кэша.\ntype entry[K comparable, V any] struct {\n\tkey       K\n\tvalue     V\n\texpiry    time.Time // zero value = без TTL\n\tlastAccess time.Time\n}\n\n// Cache — потокобезопасный LRU-кэш с TTL.\ntype Cache[K comparable, V any] struct {\n\tmu       sync.Mutex\n\tcapacity int\n\tttl      time.Duration\n\titems    map[K]*list.Element // ключ → элемент двусвязного списка\n\torder    *list.List          // front = MRU, back = LRU\n}\n\n// Option — функциональная опция для настройки кэша.\ntype Option[K comparable, V any] func(*Cache[K, V])\n\n// WithTTL задаёт время жизни записи по умолчанию.\nfunc WithTTL[K comparable, V any](d time.Duration) Option[K, V] {\n\treturn func(c *Cache[K, V]) { c.ttl = d",
+      "log": [
+        "[server] s1 done  pp=60/0c 0.5s  tg=256 111.0t/s acc=74% dl=2.4  ttft=0.5s  end=length  hit=70.5%  pcie=0.0%"
+      ],
+      "decode": 111.0
+    },
+    {
+      "case": "ru",
+      "model": "qwen4-local",
+      "ttft": 0.56,
+      "usage": {
+        "prompt_tokens": 63,
+        "completion_tokens": 256,
+        "total_tokens": 319,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "wall": 3.256,
+      "answer": "# KV-кэш в трансформерах и его квантизация\n\n## 1. Почему вообще нужен KV-кэш\n\n### Механизм внимания (Attention)\n\nВ каждом слое трансформера механизм scaled dot-product attention работает так:\n\n```\nAttention(Q, K, V) = softmax(Q·Kᵀ / √d_k) · V\n```\n\nГде:\n- **Q (Query)** — «запрос»: что текущий токен ищет\n- **K (Key)** — «ключ»: что каждый токен предлагает\n- **V (Value)** — «значение»: что каждый токен содержит\n\n### Проблема автогрессивной генерации\n\nПри генерации текста модель выдаёт токены **по одному**. На шаге `t` у нас есть все токены `x₁, x₂, ..., xₜ`.\n\nНаивный подход — на каждом шаге пересчитывать K и V для **всех** токенов с нуля:\n\n```\nШаг 1:  K = f(x₁)                          → 1 вычисление\nШаг 2:  K = f(x₁, x₂)                      → ",
+      "log": [
+        "[server] s1 done  pp=63/0c 0.5s  tg=256 94.5t/s acc=62% dl=2.0  ttft=0.5s  end=length  hit=70.0%  pcie=0.0%"
+      ],
+      "decode": 94.5
+    },
+    {
+      "case": "png",
+      "model": "qwen4-local",
+      "ttft": 1.304,
+      "usage": {
+        "prompt_tokens": 840,
+        "completion_tokens": 6,
+        "total_tokens": 846,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "wall": 1.367,
+      "answer": "AN-294",
+      "expected": "AN-294",
+      "correct": true,
+      "log": [
+        "[server] images=1 videos=0 image_tokens=798 vision_mode=dynamic media_ms=329.1",
+        "[server] s1 done  pp=840/0c 0.9s 892t/s  tg=6 79.5t/s acc=100% dl=3.0  ttft=1.0s  end=stop  hit=23.9%  pcie=0.0%"
+      ],
+      "decode": 79.5
+    },
+    {
+      "case": "long1",
+      "model": "qwen4-open",
+      "ttft": 5.477,
+      "usage": {
+        "prompt_tokens": 32503,
+        "completion_tokens": 256,
+        "total_tokens": 32759,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "wall": 7.751,
+      "answer": "## Анализ структуры лога\n\n### Поля каждой записи\n\n| Поле | Пример | Описание |\n|---|---|---|\n| `timestamp` | `2026-12-14T10:00:00Z` | ISO 8601, UTC |\n| `worker` | `worker-0` … `worker-6` | 7 воркеров, round-robin |\n| `req_id` | `00000` … `00599` | сквозной счётчик (600 запросов) |\n| `latency_ms` | `12` … `191` | задержка в мс |\n| `status` | `OK` / `RETRY` | результат обработки |\n| `module` | `sync_engine` | единственный модуль |\n| `batch` | `4` … `15` | циклически 4→15, затем снова 4 |\n| `bytes` | `1024` … `9199` | объём данных |\n\n### Статусы\n\n- **OK** — 575",
+      "log": [
+        "[server] s1 done  pp=32503/0c 5.4s 5993t/s  tg=256 111.3t/s acc=74% dl=2.7  ttft=5.5s  end=length  hit=68.1%  pcie=0.0%"
+      ],
+      "decode": 111.3
+    },
+    {
+      "case": "long2",
+      "model": "qwen4-open",
+      "ttft": 0.311,
+      "usage": {
+        "prompt_tokens": 32796,
+        "completion_tokens": 256,
+        "total_tokens": 33052,
+        "prompt_tokens_details": {
+          "cached_tokens": 32758
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "wall": 2.438,
+      "answer": "```go\npackage log\n\nimport (\n\t\"fmt\"\n\t\"time\"\n)\n\ntype LogEntry struct {\n\tTimestamp time.Time\n\tWorker    string\n\tReqID     int\n\tLatencyMs int\n\tStatus    string\n\tModule    string\n\tBatch     int\n\tBytes     int\n}\n\nfunc ParseLine(line string) (*LogEntry, error) {\n\te := &LogEntry{}\n\tvar ts string\n\tvar err error\n\n\tn, err := fmt.Sscanf(line,\n\t\t\"%s %s req_id=%d latency_ms=%d status=%s module=%s batch=%d bytes=%d\",\n\t\t&ts, &e.Worker, &e.ReqID, &e.LatencyMs,\n\t\t&e.Status, &e.Module, &e.Batch, &e.Bytes,\n\t)\n\tif err != nil {\n\t\treturn nil, fmt.Errorf(\"parse: %w\", err)\n\t}\n\tif n != 8 {\n\t\treturn nil, fmt.Errorf(\"expected 8 fields, got %d\", n)\n\t}\n\n\te.Timestamp, err = time.Parse(time.RFC3339, ts)\n\tif err != nil {",
+      "log": [
+        "[server] s1 done  pp=32796/32758c 0.3s  tg=256 119.7t/s acc=82% dl=3.1  ttft=0.3s  end=length  hit=66.1%  pcie=0.0%"
+      ],
+      "decode": 119.7
+    },
+    {
+      "case": "long3",
+      "model": "qwen4-open",
+      "ttft": 0.375,
+      "usage": {
+        "prompt_tokens": 33088,
+        "completion_tokens": 256,
+        "total_tokens": 33344,
+        "prompt_tokens_details": {
+          "cached_tokens": 33051
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "wall": 2.037,
+      "answer": "```go\npackage log\n\nimport (\n\t\"fmt\"\n\t\"sort\"\n\t\"strings\"\n\t\"time\"\n)\n\ntype LogEntry struct {\n\tTimestamp time.Time\n\tWorker    string\n\tReqID     int\n\tLatencyMs int\n\tStatus    string\n\tModule    string\n\tBatch     int\n\tBytes     int\n}\n\nfunc ParseLine(line string) (*LogEntry, error) {\n\te := &LogEntry{}\n\tvar ts string\n\n\tn, err := fmt.Sscanf(line,\n\t\t\"%s %s req_id=%d latency_ms=%d status=%s module=%s batch=%d bytes=%d\",\n\t\t&ts, &e.Worker, &e.ReqID, &e.LatencyMs,\n\t\t&e.Status, &e.Module, &e.Batch, &e.Bytes,\n\t)\n\tif err != nil {\n\t\treturn nil, fmt.Errorf(\"parse: %w\", err)\n\t}\n\tif n != 8 {\n\t\treturn nil, fmt.Errorf(\"expected 8 fields, got %d\", n)\n\t}\n\n\te.Timestamp, err = time.Parse(time.RFC3339, ts)\n",
+      "log": [
+        "[server] s1 done  pp=33088/33051c 0.3s  tg=256 153.0t/s acc=97% dl=5.2  ttft=0.3s  end=length  hit=64.1%  pcie=0.0%"
+      ],
+      "decode": 153.0
+    },
+    {
+      "case": "long1",
+      "model": "qwen4-local",
+      "ttft": 6.109,
+      "usage": {
+        "prompt_tokens": 32503,
+        "completion_tokens": 256,
+        "total_tokens": 32759,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "wall": 8.304,
+      "answer": "## Анализ структуры лога\n\n### Поля каждой записи\n\n| Поле | Пример | Описание |\n|---|---|---|\n| `timestamp` | `2026-12-14T10:00:00Z` | ISO 8601, UTC, шаг ровно 1 секунда |\n| `worker` | `worker-0` … `worker-6` | 7 воркеров, round-robin |\n| `req_id` | `00000` … `00599` | Последовательный, без пропусков (600 запросов) |\n| `latency_ms` | `12` … `191` | Задержка в мс |\n| `status` | `OK` / `RETRY` | Статус обработки |\n| `module` | `sync_engine` | Единственный модуль во всём логе |\n| `batch` | `4` … `15` | Циклически от 4 до 15 (12 значений) |\n| `bytes` | `1024` … `9199",
+      "log": [
+        "[server] s1 done  pp=32503/0c 6.1s 5369t/s  tg=256 115.1t/s acc=82% dl=2.8  ttft=6.1s  end=length  hit=67.5%  pcie=0.0%"
+      ],
+      "decode": 115.1
+    },
+    {
+      "case": "long2",
+      "model": "qwen4-local",
+      "ttft": 0.3,
+      "usage": {
+        "prompt_tokens": 32796,
+        "completion_tokens": 256,
+        "total_tokens": 33052,
+        "prompt_tokens_details": {
+          "cached_tokens": 32758
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "wall": 2.399,
+      "answer": "```go\npackage main\n\nimport (\n\t\"fmt\"\n\t\"strconv\"\n\t\"strings\"\n\t\"time\"\n)\n\ntype LogEntry struct {\n\tTimestamp time.Time\n\tWorker    string\n\tReqID     string\n\tLatencyMs int\n\tStatus    string\n\tModule    string\n\tBatch     int\n\tBytes     int\n}\n\nfunc ParseLogLine(line string) (*LogEntry, error) {\n\tfields := strings.Fields(line)\n\tif len(fields) != 8 {\n\t\treturn nil, fmt.Errorf(\"expected 8 fields, got %d\", len(fields))\n\t}\n\n\tts, err := time.Parse(time.RFC3339, fields[0])\n\tif err != nil {\n\t\treturn nil, fmt.Errorf(\"bad timestamp %q: %w\", fields[0], err)\n\t}\n\n\tlatency, err := strconv.Atoi(strings.TrimPrefix(fields[2], \"latency_ms=\"))\n\tif err != nil {\n\t\treturn nil, fmt.Errorf(\"bad latency_ms: %w\", err)\n\t}\n\n\tbatch, err := strconv.Atoi(strings.TrimPrefix(fields[5], \"batch=\"))\n\tif err != nil {\n\t\treturn nil",
+      "log": [
+        "[server] s1 done  pp=32796/32758c 0.3s  tg=256 121.3t/s acc=88% dl=3.4  ttft=0.3s  end=length  hit=64.4%  pcie=0.0%"
+      ],
+      "decode": 121.3
+    },
+    {
+      "case": "long3",
+      "model": "qwen4-local",
+      "ttft": 0.337,
+      "usage": {
+        "prompt_tokens": 33088,
+        "completion_tokens": 256,
+        "total_tokens": 33344,
+        "prompt_tokens_details": {
+          "cached_tokens": 33051
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "wall": 2.124,
+      "answer": "```go\npackage main\n\nimport (\n\t\"fmt\"\n\t\"math\"\n\t\"sort\"\n\t\"strconv\"\n\t\"strings\"\n\t\"time\"\n)\n\n// ── парсинг одной строки ──────────────────────────────────────────────\n\ntype LogEntry struct {\n\tTimestamp time.Time\n\tWorker    string\n\tReqID     string\n\tLatencyMs int\n\tStatus    string\n\tModule    string\n\tBatch     int\n\tBytes     int\n}\n\nfunc ParseLogLine(line string) (*LogEntry, error) {\n\tfields := strings.Fields(line)\n\tif len(fields) != 8 {\n\t\treturn nil, fmt.Errorf(\"expected 8 fields, got %d\", len(fields))\n\t}\n\n\tts, err := time.Parse(time.RFC3339, fields[0])\n\tif err != nil {\n\t\treturn nil, fmt.Errorf(\"bad timestamp %q: %w\", fields[0], err)\n\t}\n\n\tlatency, err := strconv.Atoi(strings.TrimPrefix(fields[2], \"latency_ms=\"))\n\tif err != nil {\n\t\treturn nil, fmt.Errorf(\"bad latency_ms: %w\", err)\n\t}",
+      "log": [
+        "[server] s1 done  pp=33088/33051c 0.3s  tg=256 142.3t/s acc=97% dl=4.7  ttft=0.3s  end=length  hit=64.0%  pcie=0.0%"
+      ],
+      "decode": 142.3
+    },
+    {
+      "case": "return",
+      "model": "qwen4-open",
+      "ttft": 0.383,
+      "usage": {
+        "prompt_tokens": 33370,
+        "completion_tokens": 4,
+        "total_tokens": 33374,
+        "prompt_tokens_details": {
+          "cached_tokens": 33343
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "wall": 0.456,
+      "answer": "600",
+      "log": [
+        "[server] s1 done  pp=33370/33343c 0.4s  tg=4 47.2t/s acc=100% dl=2.0  ttft=0.4s  end=stop  hit=35.3%  pcie=0.0%"
+      ],
+      "decode": 47.2
+    },
+    {
+      "case": "return",
+      "model": "qwen4-local",
+      "ttft": 0.343,
+      "usage": {
+        "prompt_tokens": 33371,
+        "completion_tokens": 4,
+        "total_tokens": 33375,
+        "prompt_tokens_details": {
+          "cached_tokens": 33343
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "wall": 0.408,
+      "answer": "600",
+      "log": [
+        "[server] s1 done  pp=33371/33343c 0.3s  tg=4 53.5t/s acc=100% dl=2.0  ttft=0.3s  end=stop  hit=46.5%  pcie=0.0%"
+      ],
+      "decode": 53.5
+    },
+    {
+      "case": "stretch",
+      "model": "qwen4-open",
+      "ttft": 57.98,
+      "usage": {
+        "prompt_tokens": 227249,
+        "completion_tokens": 16,
+        "total_tokens": 227265,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "wall": 58.31,
+      "answer": "VX427,NZ821,BK319",
+      "expected": "VX427,NZ821,BK319",
+      "correct": true,
+      "log": [
+        "[server] s1 done  pp=227249/0c 57.8s 3928t/s  tg=16 44.8t/s acc=56% dl=2.3  ttft=58.0s  end=stop  hit=32.0%  pcie=0.0%"
+      ],
+      "decode": 44.8
+    },
+    {
+      "case": "stretch-png",
+      "model": "qwen4-open",
+      "ttft": 1.778,
+      "usage": {
+        "prompt_tokens": 227815,
+        "completion_tokens": 12,
+        "total_tokens": 227827,
+        "prompt_tokens_details": {
+          "cached_tokens": 227264
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "wall": 1.927,
+      "answer": "40,80,20,60",
+      "expected": "40,80,20,60",
+      "correct": true,
+      "log": [
+        "[server] images=1 videos=0 image_tokens=510 vision_mode=dynamic media_ms=264.5",
+        "[server] s1 done  pp=227815/227264c 1.3s 433t/s  tg=12 74.9t/s acc=100% dl=3.0  ttft=1.3s  end=stop  hit=49.4%  pcie=0.0%"
+      ],
+      "decode": 74.9
+    },
+    {
+      "case": "stretch-code",
+      "model": "qwen4-open",
+      "ttft": 0.387,
+      "usage": {
+        "prompt_tokens": 227863,
+        "completion_tokens": 256,
+        "total_tokens": 228119,
+        "prompt_tokens_details": {
+          "cached_tokens": 227826
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "wall": 2.91,
+      "answer": "```go\ntype LogEntry struct {\n\tTimestamp time.Time\n\tWorker    string\n\tReqID     string\n\tLatencyMs int\n\tStatus    string\n\tModule    string\n\tBatch     int\n\tBytes     int\n}\n\nfunc ParseLogLine(line string) (*LogEntry, error) {\n\tfields := strings.Fields(line)\n\tif len(fields) != 8 {\n\t\treturn nil, fmt.Errorf(\"expected 8 fields, got %d\", len(fields))\n\t}\n\n\tts, err := time.Parse(time.RFC3339, fields[0])\n\tif err != nil {\n\t\treturn nil, fmt.Errorf(\"bad timestamp: %w\", err)\n\t}\n\n\tlatency, err := strconv.Atoi(strings.TrimPrefix(fields[2], \"latency_ms=\"))\n\tif err != nil {\n\t\treturn nil, fmt.Errorf(\"bad latency_ms: %w\", err)\n\t}\n\n\tbatch, err := strconv.Atoi(strings.TrimPrefix(fields[5], \"batch=\"))\n\tif err != nil {\n\t\treturn nil, fmt.Errorf(\"bad batch: %w\", err)\n\t}\n\n\tbytes_, err := strconv.Atoi(strings.TrimPrefix(fields[6], \"",
+      "log": [
+        "[server] images=1 videos=0 image_tokens=510 vision_mode=dynamic media_ms=0.7",
+        "[server] s1 done  pp=227863/227826c 0.3s  tg=256 101.2t/s acc=79% dl=3.2  ttft=0.4s  end=length  hit=63.9%  pcie=0.0%"
+      ],
+      "decode": 101.2
+    }
+  ],
+  "ready_s": 21.95,
+  "loaded": {
+    "vram_free_mib": 856,
+    "ram_free_mib": 14469
+  },
+  "startup": [
+    "[server] qwen4-local  ctx=262144 kv=int8 kv-resident=20480 ple-io=direct pool=4 ram-reserve=3072MiB drafter=mtp prompt-cache=6 max-running=1 verify-window=6 requested-spec=4 temp=1.0 top_p=0.95 top_k=20 vision=gpu0",
+    "[server] adapter  qwen4-open, on qwen4-local: adapter_model.safetensors",
+    "[server] warning: full AVX-512 expert support is unavailable (requires VNNI and VBMI among other extensions). CPU experts default to AVX2. Some kernels may still use AVX-512",
+    "[server] ram      floor 5.7 GiB (0.0 file cache) of 30.6 GiB free commit charge, RAM copy target 14.2 GiB; 30.6 GiB of commit charge free out of 54.7 GiB (RAM plus page file), 47.9 GiB of RAM; a larger page file raises it",
+    "[server] loaded   22.5GiB 12.9s  cuda0=5.1GiB ram=17.4GiB",
+    "[server] weights  loaded, ctx=262144 images=on"
+  ],
+  "end": {
+    "vram_free_mib": 793,
+    "ram_free_mib": 11576
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "settings": {
+    "name": "win-on-open",
+    "model": "qwen",
+    "port": 18184,
+    "lora": true,
+    "long": true,
+    "text_only": true
+  },
+  "health": {
+    "status": "ok",
+    "max_context": 262144,
+    "model": "qwen",
+    "images": true,
+    "api_key": false,
+    "loaded": true,
+    "loading": false,
+    "service": "basalt",
+    "percent": null,
+    "swap": null
+  },
+  "runs": [
+    {
+      "case": "go",
+      "ram_free_mib": 5775,
+      "status": 200,
+      "ttft_s": 0.613,
+      "usage": {
+        "prompt_tokens": 60,
+        "completion_tokens": 256,
+        "total_tokens": 316,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "total_s": 3.255,
+      "answer": "# Потокобезопасный LRU-кэш с TTL на Go 1.22\n\n```go\npackage lru\n\nimport (\n\t\"container/list\"\n\t\"sync\"\n\t\"time\"\n)\n\n// entry — элемент кэша.\ntype entry[K comparable, V any] struct {\n\tkey       K\n\tvalue     V\n\texpiry    time.Time // time.Time{} означает «без TTL»\n}\n\n// Cache — потокобезопасный LRU-кэш с TTL.\ntype Cache[K comparable, V any] struct {\n\tmu       sync.Mutex\n\tcapacity int\n\tdefaultTTL time.Duration\n\titems    map[K]*list.Element // ключ → элемент двусвязного списка\n\torder    *list.List         // передний конец = MRU, задний = LRU\n}\n\n// New создаёт кэш заданной ёмкости.\n// Если defaultTTL == 0, записи живут до вытеснения по LRU.\nfunc New[K comparable, V any](capacity int, defaultTTL time.Duration) *Cache[K, V] {\n\tif capacity < 1 {\n\t\tpanic(\"lru: capacity must be >= 1",
+      "server": "[server] s1 done  pp=60/0c 0.6s  tg=256 96.4t/s acc=57% dl=2.5  ttft=0.6s  end=length  hit=71.4%  pcie=0.0%"
+    },
+    {
+      "case": "32k_t1",
+      "ram_free_mib": 5512,
+      "status": 200,
+      "ttft_s": 9.37,
+      "usage": {
+        "prompt_tokens": 32503,
+        "completion_tokens": 256,
+        "total_tokens": 32759,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "total_s": 11.914,
+      "answer": "# Анализ структуры лога\n\n## Поля каждой записи\n\n| Поле | Пример | Описание |\n|---|---|---|\n| `timestamp` | `2026-12-14T10:00:00Z` | ISO 8601, UTC |\n| `worker` | `worker-0` … `worker-6` | 7 воркеров, round-robin |\n| `req_id` | `00000` … `00599` | Последовательный, без пропусков |\n| `latency_ms` | `12` … `191` | Задержка в мс |\n| `status` | `OK` / `RETRY` | Два значения |\n| `module` | `sync_engine` | Единственный модуль |\n| `batch` | `4` … `15` | Циклический: 4→15, затем снова 4 |\n| `bytes` | `1024` … `9199` | Размер пакета |\n\n## Ключевые наблюдения\n\n**Статусы.** Присут",
+      "server": "[server] s1 done  pp=32503/0c 9.3s 3496t/s  tg=256 99.6t/s acc=69% dl=3.2  ttft=9.3s  end=length  hit=64.3%  pcie=0.0%"
+    },
+    {
+      "case": "32k_t2",
+      "ram_free_mib": 5744,
+      "status": 200,
+      "ttft_s": 0.328,
+      "usage": {
+        "prompt_tokens": 32796,
+        "completion_tokens": 256,
+        "total_tokens": 33052,
+        "prompt_tokens_details": {
+          "cached_tokens": 32758
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "total_s": 2.402,
+      "answer": "```go\npackage main\n\nimport (\n\t\"fmt\"\n\t\"strconv\"\n\t\"strings\"\n\t\"time\"\n)\n\ntype LogEntry struct {\n\tTimestamp time.Time\n\tWorker    string\n\tReqID     int\n\tLatencyMs int\n\tStatus    string\n\tModule    string\n\tBatch     int\n\tBytes     int\n}\n\nfunc ParseLogLine(line string) (*LogEntry, error) {\n\tfields := strings.Fields(line)\n\tif len(fields) != 8 {\n\t\treturn nil, fmt.Errorf(\"expected 8 fields, got %d\", len(fields))\n\t}\n\n\tts, err := time.Parse(time.RFC3339, fields[0])\n\tif err != nil {\n\t\treturn nil, fmt.Errorf(\"bad timestamp %q: %w\", fields[0], err)\n\t}\n\n\treqID, err := strconv.Atoi(fields[2])\n\tif err != nil {\n\t\treturn nil, fmt.Errorf(\"bad req_id %q: %w\", fields[2], err)\n\t}\n\n\tlatency, err := strconv.Atoi(fields[3])\n\tif err != nil {\n\t\treturn nil, fmt.Errorf(\"bad latency_ms %q:",
+      "server": "[server] s1 done  pp=32796/32758c 0.3s  tg=256 122.6t/s acc=85% dl=4.8  ttft=0.3s  end=length  hit=60.1%  pcie=0.0%"
+    },
+    {
+      "case": "32k_t3",
+      "ram_free_mib": 5747,
+      "status": 200,
+      "ttft_s": 0.35,
+      "usage": {
+        "prompt_tokens": 33088,
+        "completion_tokens": 256,
+        "total_tokens": 33344,
+        "prompt_tokens_details": {
+          "cached_tokens": 33051
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "total_s": 2.068,
+      "answer": "```go\npackage main\n\nimport (\n\t\"fmt\"\n\t\"math\"\n\t\"sort\"\n\t\"strconv\"\n\t\"strings\"\n\t\"time\"\n)\n\n// ---------- парсинг одной строки ----------\n\ntype LogEntry struct {\n\tTimestamp time.Time\n\tWorker    string\n\tReqID     int\n\tLatencyMs int\n\tStatus    string\n\tModule    string\n\tBatch     int\n\tBytes     int\n}\n\nfunc ParseLogLine(line string) (*LogEntry, error) {\n\tfields := strings.Fields(line)\n\tif len(fields) != 8 {\n\t\treturn nil, fmt.Errorf(\"expected 8 fields, got %d\", len(fields))\n\t}\n\n\tts, err := time.Parse(time.RFC3339, fields[0])\n\tif err != nil {\n\t\treturn nil, fmt.Errorf(\"bad timestamp %q: %w\", fields[0], err)\n\t}\n\n\treqID, err := strconv.Atoi(fields[2])\n\tif err != nil {\n\t\treturn nil, fmt.Errorf(\"bad req_id %q: %w\", fields[2], err)\n\t}\n\n\tlatency, err := strconv.Atoi(fields[3])\n",
+      "server": "[server] s1 done  pp=33088/33051c 0.3s  tg=256 147.9t/s acc=95% dl=6.7  ttft=0.3s  end=length  hit=63.9%  pcie=0.0%"
+    }
+  ],
+  "startup": [
+    "[server] ram      floor 6.2 GiB (0.0 file cache) of 23.1 GiB free, 0.0 GiB experts on SSD, RAM copy target 14.3 GiB",
+    "[server] loaded   30.3GiB 18.3s  cuda0=4.8GiB ram=14.8GiB n-gram table=10.7GiB",
+    "[server] weights  loaded, ctx=262144 images=on"
+  ]
+}

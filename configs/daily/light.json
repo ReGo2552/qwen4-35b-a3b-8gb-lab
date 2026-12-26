@@ -1,0 +1,29 @@
+{
+  "version": 2,
+  "server": {
+    "host": "127.0.0.1",
+    "port": 8091
+  },
+  "models": [
+    {
+      "alias": "qwen4-local",
+      "model": "G:\\models\\Qwen4-35B-A3B-Basalt\\Qwen4-35B-A3B-NVFP4.basalt",
+      "max-running": 1,
+      "max-context": 131072,
+      "kv": "nvfp4",
+      "kv-resident": 20480,
+      "ple-io": "direct",
+      "pool-workers": 4,
+      "ram-reserve-mib": 3072,
+      "drafter": "mtp",
+      "spec": 4,
+      "prompt-cache": 1,
+      "vision": "dynamic"
+    },
+    {
+      "alias": "qwen4-open",
+      "base": "qwen4-local",
+      "adapter": "G:\\models\\Qwen4-35B-A3B-Basalt\\adapters\\OpenUncensored\\adapter_model.safetensors"
+    }
+  ]
+}
